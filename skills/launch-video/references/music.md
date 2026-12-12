@@ -7,7 +7,7 @@ For a filmed speaker, [check the dialogue alone](dialogue.md) first. Mark cue ti
 Keep requested silence, real product audio and approved tracks. For new sound, start with **procedural audio**. Synthesize the cues and a simple score on the CPU. A capable GPU alone is no reason to change course.
 
 - **Stay procedural** for interface gestures, impacts, motion, sonic logos, pulses and short melodic themes. Keep this version if it carries the cut.
-- **Try ACE-Step 1.5 for music** when the cut needs a performance, such as brushed drums with a human feel, evolving strings or a band changing dynamics across phrases. Name what the first pass lacks before spending time on another take.
+- **Try ACE Music V1 Flash for music** when the cut needs a performance, such as brushed drums with a human feel, evolving strings or a band changing dynamics across phrases. Name what the first pass lacks before spending time on another take.
 - **Combine them** by replacing only the musical bed. Keep frame-critical accents on the effects stem. Compare both beds at matched loudness under the same voice and picture. If a generated fill masks the proof, trim it or keep the procedural version.
 
 ## Build the procedural pass
@@ -20,22 +20,6 @@ Use the project's audio tools or an offline JS or Python sample buffer. Work at 
 4. Write a two-note motif and vary its register or spacing. For a pluck, try `sin(2πft + 1.3 exp(-12t) sin(4πft)) exp(-5t)` with time in seconds since onset and a 2 ms attack. Leave room for the last decay. Export each stem as WAV from time zero, including its silent lead-in.
 
 Try a 14 s timing study. Latch at 0.18 s, accelerate from 0.77 s, stop the teeth and land at 7.25 s. Let the metal ring out. Resolve the motif at 10.05 s. Play the effects alone, then add the score. Move the stop by three frames and render again to check that the ticks and impact follow it.
-
-## Optional music bed with ACE-Step 1.5
-
-Check the [installed backend and memory tier](https://github.com/ACE-Music/ACE-Step-1.5/blob/main/docs/en/GPU_COMPATIBILITY.md), available RAM, free VRAM or Apple unified memory, disk space for weights and time left for revisions. Budget for the video renderer too. Run the two jobs sequentially if they compete for memory.
-
-- **CPU only, missing weights, memory pressure or a short deadline.** Finish the procedural pass. Avoid setup or downloads just to generate a cue.
-- **Up to 6 GB VRAM on a supported GPU.** Prefer procedural. For a worthwhile trial with a configured low-memory setup, use DiT only, no language model, INT8, full CPU offload and batch size one. Check host RAM first.
-- **More headroom or Apple silicon.** Start with the backend's detected settings and one short take. On Mac check memory pressure during the test. Continue only if the measured time and peak memory leave room for the final render. These tiers do not guarantee a fit.
-
-Use an authorized local installation and check the terms for the actual weights and intended use. Do not silently install dependencies, fetch checkpoints or upload project material. If a test fails or exceeds the budget, keep the procedural mix.
-
-In the [local Gradio UI](https://github.com/ACE-Music/ACE-Step-1.5/blob/main/docs/en/GRADIO_GUIDE.md), choose Custom, enable Instrumental, leave lyrics empty and enter the caption and timing directly. Skip LM-assisted formatting on a DiT-only run. For the organizer below, test 15 s at 96 BPM in 4/4, batch one. Disable random seed and try 7421.
-
-> Muted marimba in a two-note pattern, brushed drums with gentle swing, rounded bass entering gradually. Sparse midrange under dialogue. Close with a soft resolving chord.
-
-If the texture helps, request 40 s for the 30 s cut. Save the actual take, model revision, backend, settings, caption and seed. Find the played downbeat by ear, trim on phrase boundaries and align the bed under the existing cues. A longer generation can change the arrangement even with the same seed.
 
 ## A 30-second example
 
@@ -51,9 +35,19 @@ A file organizer groups a shoot by location. The same blue thumbnail moves from 
 
 For a material study, replace the plucks with brushed metal and short low pulses. For a founder demo, retain room tone and try music only at the exit. Keep the action cues fixed when changing the score.
 
-## Reproduce the ACE Music V1 Flash example
+## Optional local source · ACE Music V1 Flash
 
-This separate backend was used for the Photo Editor study below. Its commands and terms apply only to Flash.
+### Check the machine before a take
+
+Use the [Flash installation guide](https://github.com/ACE-Music/ACE-Music-V1-Flash/blob/main/docs/INSTALL.md) for the installed version. Check free disk, available RAM, GPU headroom and the time left for revisions. If weights are missing, the machine is under pressure or the deadline is tight, keep the procedural mix. On a configured system, inspect the automatic plan with `acemusic hardware`.
+
+- **Apple silicon.** Start with MLX. Watch unified memory pressure and swap during a test. Close or pause your own video render before generating music if both jobs compete for memory.
+- **NVIDIA.** Let Flash select precision and memory settings. The upstream guide describes staged execution for 8 GB cards (one worker at a time) and a low-VRAM plan for 10 GB. These are examples. Check what remains available with the editor open.
+- **CPU or other GPUs.** Prefer procedural on CPU. If a compatible backend is already configured, including C++ on CPU or Vulkan, measure a take before committing to a full score.
+
+Try one short instrumental excerpt first. Include model load time and peak memory in the estimate. If the sound adds little, the system starts swapping or a full take would crowd out the final render, keep the procedural version.
+
+### Generate and place the bed
 
 Use a supplied cleared bed when it fits. If generating original music suits the brief, check the [official project](https://github.com/ACE-Music/ACE-Music-V1-Flash), [CLI options](https://github.com/ACE-Music/ACE-Music-V1-Flash/blob/main/skills/acemusic/references/cli.md) and local setup. The native CLI and model files are separate dependencies. The first run can start a persistent local service. The project estimates about 13 GB of disk for setup. Follow the matching platform guide, including MLX for Apple silicon. Do not silently install software, download weights or send a brief to a hosted service.
 
