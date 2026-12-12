@@ -2,6 +2,25 @@
 
 For a filmed speaker, [check the dialogue alone](dialogue.md) first. Mark cue times on the storyboard before choosing music. Note the sound that must win at each point. If the request says silent, skip music generation and export without audio. For an audio demo, audition the product alone first. Never use an unrelated track as evidence of what the product produces.
 
+## Choose the source
+
+Keep requested silence, real product audio and approved tracks. For new sound, start with **procedural audio**. Synthesize the cues and a simple score on the CPU. A capable GPU alone is no reason to change course.
+
+- **Stay procedural** for interface gestures, impacts, motion, sonic logos, pulses and short melodic themes. Keep this version if it carries the cut.
+- **Try ACE Music V1 Flash for music** when the cut needs a performance, such as brushed drums with a human feel, evolving strings or a band changing dynamics across phrases. Name what the first pass lacks before spending time on another take.
+- **Combine them** by replacing only the musical bed. Keep frame-critical accents on the effects stem. Compare both beds at matched loudness under the same voice and picture. If a generated fill masks the proof, trim it or keep the procedural version.
+
+## Build the procedural pass
+
+Use the project's audio tools or an offline JS or Python sample buffer. Work at the timeline sample rate (typically 48 kHz). Render separate floating-point effects and music buffers. Seed any noise and save the seed, cue times and synthesis parameters.
+
+1. Share event times with the animation. Place a cue at `round(seconds * sampleRate)` or `round(frame * sampleRate / fps)` from the same timeline origin. Use the actual contact frame. For a sweep, subtract its time to peak so the crest lands on contact.
+2. Give related actions one timbre. For a dry latch, mix a 4 ms filtered noise burst with decaying 440 and 1194 Hz sines. For a heavier landing, add a brief sine sweep from 130 to 50 Hz. Use short attack and release ramps to prevent clicks.
+3. Follow motion. For a rotating gear, trigger a tick each time the simulated angle crosses a tooth boundary. Drive the motor pitch from speed, integrating frequency into phase each sample. For a passing object, sweep a band-pass filter over noise and pan along its path.
+4. Write a two-note motif and vary its register or spacing. For a pluck, try `sin(2πft + 1.3 exp(-12t) sin(4πft)) exp(-5t)` with time in seconds since onset and a 2 ms attack. Leave room for the last decay. Export each stem as WAV from time zero, including its silent lead-in.
+
+Try a 14 s timing study. Latch at 0.18 s, accelerate from 0.77 s, stop the teeth and land at 7.25 s. Let the metal ring out. Resolve the motif at 10.05 s. Play the effects alone, then add the score. Move the stop by three frames and render again to check that the ticks and impact follow it.
+
 ## A 30-second example
 
 A file organizer groups a shoot by location. The same blue thumbnail moves from the loose pile into the correct folder. At 96 BPM in 4/4 a bar lasts 2.5 seconds. Twelve bars fit 30 seconds **if** the recording actually holds this tempo.
@@ -14,9 +33,21 @@ A file organizer groups a shoot by location. The same blue thumbnail moves from 
 | 17.5–25 s | Open the correct folder and find the blue shot | Thin the arrangement. Hold a gap under the spoken folder name. |
 | 25–30 s | Product and next action | Resolve the opening notes. Leave room for decay before the final frame. |
 
-For a material study, replace the plucks with brushed metal and short low pulses. For a founder demo, retain room tone and try music only at the exit. These are edit instructions. Generate musical material first, then place the cues in the timeline.
+For a material study, replace the plucks with brushed metal and short low pulses. For a founder demo, retain room tone and try music only at the exit. Keep the action cues fixed when changing the score.
 
 ## Optional local source · ACE Music V1 Flash
+
+### Check the machine before a take
+
+Use the [Flash installation guide](https://github.com/ACE-Music/ACE-Music-V1-Flash/blob/main/docs/INSTALL.md) for the installed version. Check free disk, available RAM, GPU headroom and the time left for revisions. If weights are missing, the machine is under pressure or the deadline is tight, keep the procedural mix. On a configured system, inspect the automatic plan with `acemusic hardware`.
+
+- **Apple silicon.** Start with MLX. Watch unified memory pressure and swap during a test. Close or pause your own video render before generating music if both jobs compete for memory.
+- **NVIDIA.** Let Flash select precision and memory settings. The upstream guide describes staged execution for 8 GB cards (one worker at a time) and a low-VRAM plan for 10 GB. These are examples. Check what remains available with the editor open.
+- **CPU or other GPUs.** Prefer procedural on CPU. If a compatible backend is already configured, including C++ on CPU or Vulkan, measure a take before committing to a full score.
+
+Try one short instrumental excerpt first. Include model load time and peak memory in the estimate. If the sound adds little, the system starts swapping or a full take would crowd out the final render, keep the procedural version.
+
+### Generate and place the bed
 
 Use a supplied cleared bed when it fits. If generating original music suits the brief, check the [official project](https://github.com/ACE-Music/ACE-Music-V1-Flash), [CLI options](https://github.com/ACE-Music/ACE-Music-V1-Flash/blob/main/skills/acemusic/references/cli.md) and local setup. The native CLI and model files are separate dependencies. The first run can start a persistent local service. The project estimates about 13 GB of disk for setup. Follow the matching platform guide, including MLX for Apple silicon. Do not silently install software, download weights or send a brief to a hosted service.
 
@@ -38,7 +69,7 @@ acemusic run "Instrumental only, no voices. 96 BPM, 4/4. Two muted marimba notes
 ffprobe -v error -show_entries format=duration:stream=sample_rate,channels -of json location-take1.flac
 ```
 
-Record the prompt, backend, model revision and seed. Keep the audio itself because reruns can differ. If the CLI or weights are unavailable, retain the cue sheet and prompt. Continue with cleared material or a labeled temporary track. Never attribute a placeholder to the model.
+Record the prompt, backend, model revision and seed. Keep the audio itself because reruns can differ. If the CLI or weights are unavailable, retain the cue sheet and prompt. Continue with the procedural score or cleared material. Never attribute a placeholder to the model.
 
 ## Audition two scores against one edit
 

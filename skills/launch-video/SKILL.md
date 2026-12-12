@@ -67,7 +67,7 @@ Use the project's editor or renderer. Keep captures, editable timeline, stems an
 
 - Capture the real product at the target scale with clean demo data and handles on both sides. Record a full take before inserts. For hardware, lock exposure and axis across the wide view, touch and response. For UI, let the pointer arrive, act and clear the result. For code animation, derive each state from frame time, including pauses.
 - Cut the primary action first. Match the proof frame to the board before adding type, light, transitions or texture. For vertical versions, recompose the focal area, caption lines and action around platform overlays. Check actual phone size.
-- For music, use [the cue and mix guide](references/music.md), including the optional local ACE Music V1 Flash workflow. Keep speech, product sound, effects and music independently adjustable. Respect silence. Time subtitles to the final take.
+- For new effects and music, start with [procedural audio](references/music.md). Keep precise cues tied to picture. Try a local ACE Music V1 Flash music bed only if the arrangement benefits and the machine has headroom. Keep speech, product sound, effects and music independently adjustable. Respect silence. Time subtitles to the final take.
 - Export in the requested format. A common web default is H.264 MP4, yuv420p, constant frame rate matching the footage, fast start and AAC when sound is present. Omit the audio stream for silent delivery.
 
 ## Watch the export
