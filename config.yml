@@ -3,42 +3,14 @@ modelRoles:
   smol: openai-codex/gpt-6.3-astra:low
   slow: openai-codex/gpt-6.3-astra:high
   ultra: openai-codex/gpt-6.3-astra:xhigh
-  vision: openai-codex/gpt-6.3-astra:medium
-  plan: openai-codex/gpt-6.3-astra:high
-  commit: openai-codex/gpt-6.3-astra:low
-  tiny: openai-codex/gpt-6-luna:high
-  memory: openai-codex/gpt-6.3-astra:low
-  task: openai-codex/gpt-6.3-astra:medium
+  task: "@default"
+  plan: "@slow"
+  advisor: "@smol"
+  tiny: "@smol"
+  vision: "@smol"
+  commit: "@smol"
+  memory: "@smol"
   judge: openai-codex/gpt-6-luna:low
-modelPresets:
-  normal:
-    modelRoles:
-      default: openai-codex/gpt-6.2-sol:high
-      smol: openai-codex/gpt-6.1-terra:medium
-      slow: openai-codex/gpt-6.3-astra:medium
-      task: openai-codex/gpt-6.2-sol:medium
-      ultra: openai-codex/gpt-6.3-astra:xhigh
-      plan: openai-codex/gpt-6.3-astra:high
-      vision: openai-codex/gpt-6.2-sol:medium
-      commit: openai-codex/gpt-6.2-sol:low
-      memory: openai-codex/gpt-6.2-sol:low
-      tiny: openai-codex/gpt-6-luna:high
-      judge: openai-codex/gpt-6-luna:low
-    defaultThinkingLevel: auto
-  ultra:
-    modelRoles:
-      default: openai-codex/gpt-6.3-astra:medium
-      smol: openai-codex/gpt-6.3-astra:low
-      slow: openai-codex/gpt-6.3-astra:high
-      task: openai-codex/gpt-6.3-astra:medium
-      ultra: openai-codex/gpt-6.3-astra:xhigh
-      plan: openai-codex/gpt-6.3-astra:high
-      vision: openai-codex/gpt-6.3-astra:medium
-      commit: openai-codex/gpt-6.3-astra:low
-      memory: openai-codex/gpt-6.3-astra:low
-      tiny: openai-codex/gpt-6-luna:high
-      judge: openai-codex/gpt-6-luna:low
-    defaultThinkingLevel: auto
 modelRoleStorage: global
 task:
   eager: default
@@ -49,6 +21,15 @@ task:
   showResolvedModelBadge: true
   structured: true
   enableLsp: true
+enabledModels:
+  - openai-codex/*
+  - github-copilot/mai-*
+  - github-copilot/gemini-4-*
+disabledProviders:
+  - amazon-bedrock
+  - ollama-cloud
+  - bedrock-mantle
+  - apple
 symbolPreset: nerd
 theme:
   dark: light
@@ -86,6 +67,8 @@ hideThinkingBlock: false
 personality: pragmatic
 advisor:
   enabled: false
+  reviewInterval: 1
+  reviewMode: agent-end
 defaultThinkingLevel: auto
 autocompleteMaxVisible: 12
 loop:
@@ -178,12 +161,34 @@ update:
   auto: true
 marketplace:
   autoUpdate: auto
-enabledModels:
-  - openai-codex/*
-  - github-copilot/mai-*
-  - github-copilot/gemini-4-*
-disabledProviders:
-  - amazon-bedrock
-  - ollama-cloud
-  - bedrock-mantle
-  - apple
+modelPresets:
+  normal:
+    modelRoles:
+      default: openai-codex/gpt-6.2-sol:high
+      smol: openai-codex/gpt-6.1-terra:medium
+      slow: openai-codex/gpt-6.3-astra:medium
+      ultra: openai-codex/gpt-6.3-astra:xhigh
+      task: openai-codex/gpt-6.2-sol:medium
+      plan: "@slow"
+      vision: "@smol"
+      commit: "@smol"
+      memory: "@smol"
+      tiny: "@smol"
+      advisor: "@smol"
+      judge: openai-codex/gpt-6-luna:low
+    defaultThinkingLevel: auto
+  ultra:
+    modelRoles:
+      default: openai-codex/gpt-6.3-astra:medium
+      smol: openai-codex/gpt-6.3-astra:low
+      slow: openai-codex/gpt-6.3-astra:high
+      ultra: openai-codex/gpt-6.3-astra:xhigh
+      task: "@default"
+      plan: "@slow"
+      vision: "@smol"
+      commit: "@smol"
+      memory: "@smol"
+      tiny: "@smol"
+      advisor: "@smol"
+      judge: openai-codex/gpt-6-luna:low
+    defaultThinkingLevel: auto
