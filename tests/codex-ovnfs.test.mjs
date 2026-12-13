@@ -16,11 +16,13 @@ test("Codex only points to its private ovnfs skill when the executable is availa
     if (windows) Object.assign(env, { SystemRoot: process.env.SystemRoot, PATHEXT: ".EXE", TEMP: tmpdir() });
     const run = () => execFileSync(shell, args, { env, cwd: root, input: "{}", encoding: "utf8" });
     const original = run();
-    expect(original).not.toContain("ovnfs");
+    expect(original).toContain("suggest installing ovnfs once");
+    expect(original).not.toContain(join(root, "hooks", "ovnfs", "SKILL.md"));
     expect(original).toContain(join(root, "skills", "arasan01-mode", "SKILL.md"));
     writeFileSync(join(root, windows ? "ovnfs.exe" : "ovnfs"), "#!/bin/sh\necho invoked > invoked\n", { mode: 0o755 });
     const enabled = run();
-    expect(enabled).toContain(original.trim());
+    expect(enabled).not.toContain("suggest installing");
+    expect(enabled).toContain(join(root, "skills", "arasan01-mode", "SKILL.md"));
     expect(enabled).toContain(join(root, "hooks", "ovnfs", "SKILL.md"));
     expect(existsSync(join(root, "invoked"))).toBe(false);
     expect(existsSync(new URL("../hooks/ovnfs/SKILL.md", import.meta.url))).toBe(true);
