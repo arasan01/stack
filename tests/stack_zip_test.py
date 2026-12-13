@@ -1,0 +1,154 @@
+import io
+import json
+import sys
+import tarfile
+import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from zipfile import ZipFile
+
+sys.path.insert(0, 'skills/arasan01-help/scripts')
+import stack_zip as stack
+
+
+class Update(unittest.TestCase):
+    def setUp(self):
+        folder = TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.root = Path(folder.name)
+        self.zip = self.root / "stack.zip"
+        self.manifest = json.loads(Path("plugin.json").read_bytes())
+        self.version = self.manifest["version"]
+        self.files = {path: Path(path).read_bytes() for path in stack.REQUIRED}
+        self.files["skills/kept/data"] = b"new"
+        self.old = dict(self.files)
+        self.old["skills/kept/data"] = b"old"
+        self.old["skills/retired/example"] = b"retired"
+        self.old["plugin.json"] = json.dumps(dict(self.manifest, version="1.0.0")).encode()
+        self.before = self.metadata("1.0.0", "before")
+        self.after = self.metadata(self.version, "after")
+        self.pages = [{"plugins": [self.before["plugin"]], "next_cursor": None}]
+        self.files[stack.INDEX] = json.dumps({
+            "files": {p: stack.digest(b) for p, b in self.files.items()},
+            "previous": {p: [stack.digest(b)] for p, b in self.old.items() if b != self.files.get(p)},
+        }).encode()
+        with ZipFile(self.zip, "w") as z:
+            for path, content in self.files.items():
+                z.writestr(path, content)
+
+    def metadata(self, version, rid):
+        plugin = dict(plugin_id="plugins_stack", scope="USER", discoverability="PRIVATE",
+                      name="stack", current_release_id=rid, version=version)
+        return dict(plugin=plugin, release=dict(release_id=rid, is_current=True, version=version))
+
+    def stored(self, files):
+        path = self.root / "current.tar.gz"
+        with tarfile.open(path, "w:gz") as archive:
+            for name, data in files.items():
+                info = tarfile.TarInfo(name)
+                info.size = len(data)
+                archive.addfile(info, io.BytesIO(data))
+        return path
+
+    def plan(self):
+        return stack.plan("update", self.zip, self.pages, self.before, self.stored(self.old))
+
+    def test_sync_selects_once_from_complete_inventory(self):
+        empty = [{"plugins": [], "next_cursor": None}]
+        self.assertEqual(stack.plan("sync", self.zip, empty)["action"], "create_plugin")
+        pages = [{"plugins": [], "next_cursor": "page2"}, *self.pages]
+        read = stack.plan("sync", self.zip, pages)
+        self.assertEqual(read, {"action": "get_owned_plugin_archive", "args": {"plugin_id": "plugins_stack"}})
+        result = stack.plan("sync", self.zip, pages, self.before, self.stored(self.old))
+        self.assertEqual(result, self.plan())
+        for partial in [[], pages[:1], [{"plugins": []}], [{"plugins": 0, "next_cursor": None}],
+                        [dict(pages[0], plugins=pages[1]["plugins"]), pages[1]]]:
+            with self.assertRaises(ValueError):
+                stack.plan("sync", self.zip, partial)
+        with self.assertRaises(ValueError):
+            stack.plan("sync", self.zip, empty, self.before, self.stored(self.old))
+
+    def test_create_and_wrong_intent(self):
+        empty = [{"plugins": [], "next_cursor": None}]
+        self.assertEqual(stack.plan("install", self.zip, empty)["action"], "create_plugin")
+        for mode, pages in [("update", empty), ("install", self.pages), ("install", []),
+                            ("install", [dict(empty[0], next_cursor="more")])]:
+            with self.assertRaises(ValueError):
+                stack.plan(mode, self.zip, pages)
+
+    def test_ambiguous_or_stale(self):
+        self.pages[0]["plugins"] *= 2
+        with self.assertRaises(ValueError):
+            self.plan()
+        self.pages[0]["plugins"].pop()
+        self.before["release"]["release_id"] = "other"
+        with self.assertRaises(ValueError):
+            self.plan()
+
+    def test_overlay_retry_and_readback(self):
+        plan = self.plan()
+        self.assertEqual(plan, self.plan())
+        self.assertEqual(plan["args"]["delete_paths"], ["skills/retired/example"])
+        self.assertEqual(plan["args"]["expected_release_id"], "before")
+        self.assertEqual(plan["args"]["plugin_id"], "plugins_stack")
+        receipt = dict(self.after["plugin"], release_id="after", status="updated")
+        self.assertTrue(stack.verify(plan, receipt, self.after, self.stored(self.files)))
+        pages = [{"plugins": [self.after["plugin"]], "next_cursor": None}]
+        retry = stack.plan("update", self.zip, pages, self.after, self.stored(self.files))
+        self.assertEqual(retry["action"], "noop")
+        for change in [{"skills/retired/example": b"retired"}, {"skills/kept/data": b"wrong"},
+                       {stack.COMPAT: b'{"interface":{"category":"Other"}}'}]:
+            with self.assertRaises(ValueError):
+                stack.verify(plan, receipt, self.after, self.stored({**self.files, **change}))
+        with self.assertRaises(ValueError):
+            stack.verify(plan, dict(receipt, release_id="another"), self.after, self.stored(self.files))
+
+    def test_create_readback_and_unexpected_category(self):
+        plan = stack.plan("install", self.zip, [{"plugins": [], "next_cursor": None}])
+        receipt = dict(self.after["plugin"], release_id="after", status="created")
+        ui = dict(self.manifest["extensions"]["com.openai"]["interface"],
+                  longDescription=self.manifest["description"])
+        compat = dict(name="stack", version=self.version, hooks="./hooks/hooks.json",
+                      description=self.manifest["description"], skills="./skills", interface=ui)
+        self.files[stack.COMPAT] = json.dumps(compat).encode()
+        self.assertEqual(stack.verify(plan, receipt, self.after, self.stored(self.files)), 2)
+        ui["category"] = "Other"
+        self.files[stack.COMPAT] = json.dumps(compat).encode()
+        with self.assertRaises(ValueError):
+            stack.verify(plan, receipt, self.after, self.stored(self.files))
+
+    def test_downgrade_and_same_version_drift(self):
+        for value in ("999.0.0", self.version):
+            state = self.metadata(value, "before")
+            pages = [{"plugins": [state["plugin"]]}]
+            files = dict(self.old)
+            files["plugin.json"] = json.dumps(dict(self.manifest, version=value)).encode()
+            with self.assertRaises(ValueError):
+                stack.plan("update", self.zip, pages, state, self.stored(files))
+
+    def test_scope_and_settings(self):
+        self.before["plugin"]["scope"] = "WORKSPACE"
+        with self.assertRaises(ValueError):
+            self.plan()
+        self.before["plugin"]["scope"] = "USER"
+        manifest = json.loads(self.old["plugin.json"])
+        manifest["extensions"]["com.openai"]["interface"]["defaultPrompt"] = "personal"
+        self.old["plugin.json"] = json.dumps(manifest).encode()
+        with self.assertRaises(ValueError):
+            self.plan()
+
+    def test_crlf_text_and_changed_binary(self):
+        self.old["hooks/hooks.json"] = self.old["hooks/hooks.json"].replace(b"\n", b"\r\n")
+        self.assertEqual(self.plan()["action"], "update_plugin")
+        self.old["assets/stack-icon.png"] += b"\r\n"
+        with self.assertRaises(ValueError):
+            self.plan()
+
+    def test_preserve_edits(self):
+        for path in ["skills/retired/example", "skills/kept/data", "skills/my-file"]:
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                stack.plan("update", self.zip, self.pages, self.before,
+                           self.stored({**self.old, path: b"custom"}))
+
+
+unittest.main()

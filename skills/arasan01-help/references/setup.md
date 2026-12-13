@@ -1,16 +1,37 @@
 # stack の導入と更新
 
-旧版の `pstack@pstack` を使っている場合は、旧版を無効にしてから `stack@arasan01` を新しく導入してください。同じスキルが重複するため、両方を同時に有効にしないでください。`AGENTS.md` などに書いた `poteto-mode` と `poteto-help` は、それぞれ `arasan01-mode` と `arasan01-help` に置き換えます。OMP の `ttsr.disabledRules` で旧ルールを無効にしていた場合も、項目名を `arasan01-mode` に変更してください。Codex では新しいプラグインのフックを改めて確認します。
+[ChatGPT Work / Codex](#chatgpt-work--codex) は同じアカウントの個人用プラグインを共有します。[Oh My Pi（OMP）](#omp-に-stack-だけを導入する) は OMP のマーケットプレイスを使います。
 
-[ChatGPT Work](#chatgpt-work) では GitHub Releases の ZIP を使います。[Codex CLI](#codex-cli) と [ChatGPT デスクトップの Codex](#chatgpt-デスクトップの-codex) では GitHub から同じプラグインを導入できます。[Oh My Pi（OMP）](#omp-に-stack-だけを導入する) でも同じスキルを使えます。使う環境の手順だけを選んでください。
+## ChatGPT Work / Codex
 
-## ChatGPT Work
+### 個人用の stack を ChatGPT に任せる
 
-初回も更新時も [GitHub Releases](https://github.com/arasan01/stack/releases) の **Assets** から `stack-<バージョン>.zip` をダウンロードします。たとえばタグが `v1.3.0` なら `stack-1.3.0.zip` を選びます。**Source code (zip)** はリポジトリ全体のアーカイブです。アップロードには使いません。
+[README の ChatGPT Work / Codex 欄](https://github.com/arasan01/stack/blob/main/README.md#chatgpt-work--codex)から共通の依頼文をコピーして送ります。配布 ZIP は実行時に取得するため、事前のダウンロードは不要です。
 
-ZIP は展開せずに使います。導入先に合わせて操作を選んでください。
+初回導入はアカウントごとに一度です。ChatGPT Work と Codex のどちらから依頼しても、同じ個人用の非公開プラグインを更新します。片方に表示されなくても、新しく登録せず、アカウントと読み込み元を確認します。
 
-- 個人で使う場合はブラウザで ChatGPT の **Plugins** を開き、**Add ZIP file** から ZIP を選びます。
+個人用の stack が0件なら新規導入し、1件なら同じ ID で更新します。同一版で内容が一致すれば変更せず、複数件ある場合や一覧が不完全な場合は停止します。旧版から廃止したファイルは、配布時の内容と一致するものだけを削除します。個別編集や出所の分からないファイルを検出した場合は、保存前に該当パスを報告します。
+
+### 個人版の実行手順
+
+[GitHub Releases の最新安定版](https://github.com/arasan01/stack/releases/latest)を使います。GitHub API では `GET /repos/arasan01/stack/releases/latest` の `tag_name` から先頭の `v` を除き、`assets` で対応する `stack-<バージョン>.zip` を選びます。1.6.1 以降が対象です。取得した ZIP の SHA-256 がそのアセットの `digest` と一致し、ルートの `plugin.json` の `name` が `stack`、`version` がタグの版と一致することを実行前に確認します。確認できない場合は保存せず、リリース URL と理由を報告します。
+
+Plugin Creator と Python 3.9 以降を使います。配布元を確認した ZIP から `skills/arasan01-help/scripts/stack_zip.py` だけを一時ディレクトリに取り出します。以下では配布 ZIP を `stack.zip` と表記します。元の ZIP は変更しません。ツールが使えない場合やコマンドが失敗した場合は、処理を止めて理由を伝えます。
+
+1. `list_owned_personal_plugins(limit=50)` の `next_cursor` がなくなるまで全ページ取得します。各ページの `plugins` と `next_cursor` を含む結果を順に JSON 配列にして `pages.json` に保存します。取得に失敗したページを空の一覧で代用しません。
+2. `python3 stack_zip.py sync stack.zip pages.json > plan.json` を実行します。`action` が `get_owned_plugin_archive` の場合だけ、返された `args` で現行版を取得します。下記の形式で保存し、`python3 stack_zip.py sync stack.zip pages.json before.json before.tar.gz > plan.json` を実行します。更新だけを明示された場合は両コマンドの `sync` を `update` に、新規導入だけの場合は `install` に置き換えます。
+3. `plan.json` が `noop` なら照合済みの同一版です。`blocked` なら理由を報告します。どちらも送信しません。`create_plugin` または `update_plugin` のときだけ、`action` のツールに `args` をそのまま一度渡します。確認のみの依頼ならここで止めます。競合や応答不明時は再送せず、一覧と現行版を再取得して結果を報告します。
+4. 保存結果の `result` オブジェクトを `receipt.json` に保存します。返された `plugin_id` で現行版を取得し、`python3 stack_zip.py verify plan.json receipt.json after.json after.tar.gz` を実行します。`verified: true` の場合のみ照合成功です。保存先リンク、版、削除件数、スキル数を伝えます。保存後に確認できなければ、未確認の項目を明示し、再送しません。
+
+現行版の取得には `get_owned_plugin_archive` を使い、`release_id` を省きます。結果の `plugin` と `release` を1つの JSON オブジェクトとして `before.json` または `after.json` に保存します。同じ応答の `download_url` から取得したアーカイブを `before.tar.gz` または `after.tar.gz` に保存します。URL は記録しません。
+
+Plugin Creator は ZIP にないファイルを保持します。スクリプトは ZIP 内の `release-index.json` で旧版と照合し、削除が必要なパスを `delete_paths` に列挙します。生成された互換マニフェストは削除しません。削除指定に対応しない環境では、削除を省いて更新しないでください。
+
+### ブラウザで操作する
+
+[GitHub Releases](https://github.com/arasan01/stack/releases/latest) の **Assets** から `stack-<バージョン>.zip` をダウンロードします。**Source code (zip)** はリポジトリ全体を含むため、導入には使えません。
+
+- 個人で初めて使う場合は ChatGPT の **Plugins** → **Add ZIP file** から ZIP を選びます。再度追加すると別のコピーができます。
 - 管理者がワークスペースに配布する場合は [Admin console](https://admin.openai.com/) で対象のワークスペースを選び、**Plugins** → **Add** → **Upload plugin** から ZIP をアップロードします。
 - 更新時は導入済みの **stack** の詳細を開き、**Upload new version** から新しい ZIP を選びます。
 
@@ -20,9 +41,15 @@ ZIP で導入したプラグインは GitHub Releases に新版が出ても自�
 
 Work では Codex の `SessionStart` フックは動きません。必要なスキルは依頼文で指定してください。ローカルコマンドに依存する手順は、そのコマンドを実行できる環境で使います。
 
+### Codex で同じ個人版を確認する
+
+新しいセッションで `arasan01-help` と `arasan01-mode` の読み込み元、版、有効状態を確認します。個人版は `stack@created-by-me-remote` と表示される場合があります。Plugin Creator が使えない環境では、同じアカウントで使える環境から更新します。Git のマーケットプレイスやローカルフォルダから別の stack を追加しません。
+
+従来の `stack@arasan01` や `pstack@pstack` がある場合は、個人版との重複を確認します。旧版しかない場合は、移行先と既存設定を確認してから個人版に切り替えます。旧版の無効化や削除は本人の同意を得てから行います。旧版の `poteto-mode` と `poteto-help` はそれぞれ `arasan01-mode` と `arasan01-help` に対応します。[フックの信頼設定](#codex-で自動で使う場合)も確認してください。
+
 ## README の依頼を受けたら
 
-初回も更新時も、依頼を受けた Codex または OMP の個人用プロファイルで次の手順を実行します。AWS の利用予定や定期更新の希望は聞きません。「stack だけ」と指定された場合は、この下の環境別の手順で stack だけを扱います。
+ここからは OMP の依頼だけが対象です。初回も更新時も、OMP の個人用プロファイルで次の手順を実行します。AWS の利用予定や定期更新の希望は聞きません。「stack だけ」と指定された場合は、この下の環境別の手順で stack だけを扱います。
 
 1. [外部ツール一覧](https://github.com/arasan01/stack/blob/main/docs/awesome-other-plugins.md)に従い、変更前に導入済みのプラグインとスキルを調べます。配布元、バージョン、有効かどうかを記録します。配布元に掲載されているだけのものは除きます。
 2. 必須の `stack@arasan01`、`yomiyasu`、`imozuru` のうち、確認して未導入と分かったものを導入します。ほかのツールは追加を依頼されたものだけ導入します。下の環境別の手順と外部ツール一覧を使います。
@@ -31,29 +58,14 @@ Work では Codex の `SessionStart` フックは動きません。必要なス�
 
 無効化やバージョン固定などの設定は維持します。OMP ではユーザースコープを使い、`config.yml` は置き換えません。認証、フックの信頼、システムツールの追加、再起動は本人に任せます。
 
-## Codex CLI
-
-1. `codex plugin marketplace list` で登録元を確認します。未登録なら、ターミナルで `codex plugin marketplace add arasan01/stack --ref main` を実行します。同名の登録が別の配布元を指していたら、上書きせずに登録元を確認してください。
-2. 未導入ならターミナルで `codex plugin add stack@arasan01` を実行するか、Codex の `/plugins` で **arasan01** の **stack** をインストールします。導入済みなら下の更新手順を使います。
-3. 新しいセッションを開きます。[自動で使う場合](#codex-で自動で使う場合)はフックの信頼設定も確認します。
-
-更新時は `codex plugin marketplace upgrade arasan01` で Git から配布情報を取得し、[Codex の更新手順](https://github.com/arasan01/stack/blob/main/docs/awesome-other-plugins.md#codex-のプラグインを更新する)で stack 本体に更新を適用します。ローカルフォルダから登録した場合は、登録先が公式リポジトリの `main` で手元に変更がないことを確認し、そのフォルダで `git pull --ff-only origin main` を実行してから本体を更新します。
-
-## ChatGPT デスクトップの Codex
-
-各自の Codex プロファイルに `stack@arasan01` をプライベートプラグインとして導入します。公開申請やワークスペース全体への配布はしません。GitHub のリポジトリが非公開の場合は、各自のアカウントに読み取り権限が必要です。
-
-同じプロファイルで Codex CLI を使える場合は、[CLI 手順](#codex-cli)で GitHub の `main` を直接登録します。デスクトップのプラグイン管理画面で個人用の Git ソースを追加できる場合は `https://github.com/arasan01/stack` を指定しても構いません。両方で登録する必要はありません。ローカルフォルダから追加する場合は、次の操作を本人に案内してください。
-
-1. [stack](https://github.com/arasan01/stack) を手元に用意します。Codex のプラグイン管理画面でローカルマーケットプレイスを追加し、`.agents/plugins/marketplace.json` が入っているリポジトリのルートを選びます。`skills/` 単体は選びません。
-2. **arasan01** マーケットプレイスから **stack** をインストールし、新しい Codex セッションを開きます。
-
 ## GitHub からの定期更新
 
-[README の依頼](#readme-の依頼を受けたら)を定期実行すると、毎回その時点の導入状況から更新対象を決めます。前回の一覧を使い回すと、その後に追加したプラグインを更新できず、削除した任意のツールを再導入してしまいます。実行中は回答を待たず、本人の操作が必要な項目をまとめて報告します。
+ChatGPT Work / Codex の個人版は [GitHub Releases の最新安定版](https://github.com/arasan01/stack/releases/latest) と比較します。更新するときは[個人版の実行手順](#個人版の実行手順)を使います。同じアカウントには更新処理を1件だけ登録します。
+
+OMP で [README の依頼](#readme-の依頼を受けたら)を定期実行すると、毎回その時点の導入状況から更新対象を決めます。前回の一覧を使い回すと、その後に追加したプラグインを更新できず、削除した任意のツールを再導入してしまいます。実行中は回答を待たず、本人の操作が必要な項目をまとめて報告します。
 
 - 更新の適用を任された場合は、指定された範囲で導入・更新と確認まで進めます。既存の「stack だけ」の定期処理は対象を広げません。
-- 通知だけの場合は、導入済みのバージョンと配布元の公開情報を読み取って差分と未確認の項目を伝えます。stack は GitHub の `arasan01/stack` の `main` にある `VERSION` と比較します。マーケットプレイスの更新、導入、設定変更は行いません。
+- 通知だけの場合は、導入済みのバージョンと配布元の公開情報を読み取って差分と未確認の項目を伝えます。OMP の stack は GitHub の `arasan01/stack` の `main` にある `VERSION` と比較します。マーケットプレイスの更新、導入、設定変更は行いません。
 
 定期処理の作成や変更は依頼されたときだけ行います。そのときに限り、対象、通知のみか適用までか、頻度、時刻、タイムゾーンのうち不足する情報を確認します。対象のプロファイルと配布元にアクセスできる環境で既存の処理との重複を確認し、登録後に範囲と次回の予定を伝えます。定期実行機能がなければ登録できなかったことを伝えます。
 
@@ -74,6 +86,8 @@ Windows では標準の Windows PowerShell（`powershell.exe`）を使うため�
 [最初の相談例](recipes.md#最初の相談と作業依頼)で、相談と作業依頼の違いを確認できます。内部スキルが一覧に見えても異常ではありません。`agents/openai.yaml` の `allow_implicit_invocation: false` は自動選択を止める指定で、非表示にする指定ではありません。
 
 ## OMP に stack だけを導入する
+
+旧版の `pstack@pstack` を使っている場合は、旧版を無効にしてから導入します。`ttsr.disabledRules` 内の旧ルール名は `arasan01-mode` に変更します。
 
 OMP が起動し、モデルと会話できるプロファイルで作業してください。
 

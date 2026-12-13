@@ -1,11 +1,19 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "stack",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "description": "Engineering workflows, interface design skills and development principles for coding agents.",
   "extensions": {
     "com.openai": {
-      "hooks": "./hooks/hooks.json"
+      "hooks": "./hooks/hooks.json",
+      "interface": {
+        "displayName": "stack",
+        "developerName": "arasan01",
+        "shortDescription": "Engineering workflows",
+        "category": "Productivity",
+        "logo": "./assets/stack-icon.png",
+        "composerIcon": "./assets/stack-icon.png"
+      }
     }
   }
 }

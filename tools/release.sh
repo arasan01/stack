@@ -14,9 +14,11 @@ fi
 
 git archive --format=zip --output="$archive" HEAD -- \
   plugin.json skills hooks assets/stack-icon.png 'LICENSE*' 'NOTICE*'
+python3 tools/stack-zip-index.py "$archive"
+python3 skills/arasan01-help/scripts/stack_zip.py check "$archive"
 unzip -tq "$archive"
 unzip -p "$archive" plugin.json | jq -e --arg version "$VERSION" \
-  '.name == "stack" and .version == $version' >/dev/null
+  '.name == "stack" and .version == $version and .extensions["com.openai"].interface.category == "Productivity"' >/dev/null
 unzip -tq "$archive" hooks/hooks.json skills/arasan01-help/SKILL.md skills/arasan01-mode/SKILL.md
 
 if release=$(gh release view "$tag" --json isDraft,assets 2>"$RUNNER_TEMP/release-error"); then

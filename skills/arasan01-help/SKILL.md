@@ -15,9 +15,9 @@ Read the skill or playbook that answers the question. Lead with the answer, then
 
 ## Get set up
 
-Read [導入と更新](references/setup.md) before answering setup questions. ChatGPT Work uses the release ZIP for stack alone. Honor requests for stack alone on any host.
+Read [導入と更新](references/setup.md) before answering setup questions. ChatGPT Work and Codex share one personal Stack plugin per account. Use the same GitHub Release ZIP and Plugin Creator workflow on both. Never install a second copy from a Codex marketplace to fix a missing session entry. Honor requests for stack alone on any host.
 
-For the README setup in Codex or OMP, install or update stack, yomiyasu and imozuru. Inventory the current profile on every run and update all installed user plugins, including AWS. Add other tools only on request. Skip preference questions about optional tools and scheduling. Only configure a schedule or apply the OMP base configuration on explicit request. A question does not authorize installation, hook trust, or edits to settings or `AGENTS.md`.
+For the OMP README setup only, install or update stack, yomiyasu and imozuru. Inventory the current profile on every run and update all installed user plugins, including AWS. Add other tools only on request. Skip preference questions about optional tools and scheduling. Only configure a schedule or apply the OMP base configuration on explicit request. A question does not authorize installation, hook trust, or edits to settings or `AGENTS.md`.
 
 For questions about optional features, use the relevant source:
 

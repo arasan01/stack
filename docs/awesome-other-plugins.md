@@ -1,6 +1,8 @@
 # stack と一緒に使う外部ツール
 
-[README のセットアップ](../skills/arasan01-help/references/setup.md#readme-の依頼を受けたら)には日本語の推敲用の [yomiyasu](https://github.com/nanaism/yomiyasu) と資料調査用の [imozuru](https://github.com/MaryCache/imozuru) が必要です。どちらも stack とは別に導入します。
+[OMP のセットアップ](../skills/arasan01-help/references/setup.md#readme-の依頼を受けたら)には日本語の推敲用の [yomiyasu](https://github.com/nanaism/yomiyasu) と資料調査用の [imozuru](https://github.com/MaryCache/imozuru) が必要です。どちらも stack とは別に導入します。
+
+ChatGPT Work と Codex の個人版は[共通の導入・更新手順](../skills/arasan01-help/references/setup.md#chatgpt-work--codex)を使います。Codex で以下の手順を使うのは外部ツールを依頼された場合だけです。stack と旧版の pstack は対象から外します。
 
 初回も定期実行も、変更前に現在のプロファイルを調べます。下の表を各ツールに適用してください。AWS 以外のプラグインも同じ扱いです。
 
@@ -20,7 +22,7 @@
 ### Codex のプラグインを更新する
 
 1. Git から登録した配布元ごとに `codex plugin marketplace upgrade <マーケットプレイス名>` を実行します。すでに更新した配布元は省きます。
-2. 導入済みの各 ID について、配布元に新しいバージョンがあれば本体に適用します。有効で固定のない個人用プラグインを同じ配布元から更新できる CLI では `codex plugin add <プラグイン名@マーケットプレイス名> --json` を使えます。無効なものに `add` を使うと有効に戻ることがあります。無効のまま更新する場合や別の方法で管理している場合は、`/plugins` や管理画面など元の管理方法で更新します。
+2. 対象の外部ツールの各 ID について、配布元に新しいバージョンがあれば本体に適用します。有効で固定のない個人用プラグインを同じ配布元から更新できる CLI では `codex plugin add <プラグイン名@マーケットプレイス名> --json` を使えます。無効なものに `add` を使うと有効に戻ることがあります。無効のまま更新する場合や別の方法で管理している場合は、`/plugins` や管理画面など元の管理方法で更新します。
 3. 導入済みの一覧を再取得し、バージョンと有効状態を照合します。`local` と表示される場合は `add` が返す `installedPath` 内の `plugin.json` などで実際のバージョンを確認します。配布情報だけ更新できた場合は、本体の更新を保留として報告します。
 
 ### Codex の外部スキル
