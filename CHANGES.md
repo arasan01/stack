@@ -5,6 +5,7 @@ This file is the release changelog, with one `## <version> - <title>` entry per 
 ## 1.6.0 - clarify goals and resume work after compaction
 
 - [arasan01-mode](skills/arasan01-mode/SKILL.md) asks a focused question when the goal remains unclear and keeps agreed decisions across handoffs. [Examples](skills/arasan01-mode/references/partnership.md) and [project workflows](skills/arasan01-mode/workflows.md) now live alongside the working agreements.
+- OMP and Codex share the communication guidance in arasan01-mode, including Japanese by default. The OMP personality rule now points to that section. Disabling the rule alone still leaves the guidance in the full skill.
 - After automatic or manual compaction, the Codex SessionStart hook explicitly asks the agent to reread arasan01-mode before continuing.
 
 ## 1.3.0 - remove Dexter mouse assistance

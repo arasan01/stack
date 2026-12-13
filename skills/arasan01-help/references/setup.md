@@ -97,7 +97,7 @@ omp plugin upgrade --scope user --dry-run stack@arasan01
 
 ## OMP のルールと依存ツール
 
-特定のルールだけを無効にするには、対象の設定の `ttsr.disabledRules` に `personality`、`tool-routing`、`arasan01-mode`、`nuclear-review` のうち不要な名前だけを追加します。既存の項目は残してください。`personality` ルールと OMP の同名の設定は別です。`--no-rules` はほかのルールもすべて無効にします。
+特定のルールだけを無効にするには、対象の設定の `ttsr.disabledRules` に `personality`、`tool-routing`、`arasan01-mode`、`nuclear-review` のうち不要な名前だけを追加します。既存の項目は残してください。`personality` ルールは全エージェントに `arasan01-mode` の「Working together」を案内します。メインは全文を読むため、`personality` ルールだけを無効にしても共通の約束は適用されます。OMP の同名の設定は別です。`--no-rules` はほかのルールもすべて無効にします。
 
 プロバイダーの認証は別途行い、`omp models --json` で利用できるモデルを確認します。PR の監視や公開には GitHub CLI の認証（`gh auth login`）、同梱の `watch-pr` スクリプトには Bun が必要です。これらのツールは使う作業に合わせて用意します。
 
