@@ -9,16 +9,20 @@ import { inspectTrace, isolatedEnvironment, makeWorkspace, parseEvents, parseMod
 const cleanups = [];
 afterEach(() => { for (const cleanup of cleanups.splice(0)) cleanup(); });
 
-test("SessionStart resolves both installed skills outside the project without interpreting the path", () => {
+test.each(["startup", "resume", "clear", "fork", "compact"])("SessionStart %s resolves installed skills and gives one mode instruction", source => {
   const fixture = makeWorkspace();
   cleanups.push(fixture.dispose);
   const { hooks } = JSON.parse(readFileSync(new URL("../hooks/hooks.json", import.meta.url), "utf8"));
-  const [{ command, commandWindows }] = hooks.SessionStart[0].hooks;
+  const commands = hooks.SessionStart.filter(group => new RegExp(group.matcher ?? ".*").test(source))
+    .flatMap(group => group.hooks);
+  expect(commands).toHaveLength(1);
+  const [{ command, commandWindows }] = commands;
   const windows = process.platform === "win32";
   const root = (windows ? "C:\\Users\\" : "/tmp/") + "開発 & O'Brien $home";
   const context = execFileSync(windows ? "powershell.exe" : "sh",
     windows ? ["-NoProfile", "-NonInteractive", "-Command", commandWindows] : ["-c", command],
-    { cwd: fixture.workspace, env: { ...process.env, PLUGIN_ROOT: root }, encoding: "utf8", input: "{}" });
+    { cwd: fixture.workspace, env: { ...process.env, PLUGIN_ROOT: root }, encoding: "utf8", input: JSON.stringify({ source }) });
+  expect(context).toContain(source === "compact" ? "Before continuing, re-read and follow skill:arasan01-mode" : "Before starting work, read and follow skill:arasan01-mode");
   for (const name of ["arasan01-mode", "human-interface-design"]) {
     expect(context).toContain(join(root, "skills", name, "SKILL.md"));
   }

@@ -73,11 +73,11 @@ stack installs as a canonical OMP package at the repository root:
 
 ## Default session rules
 
-OMP adds the [personality rule](../rules/personality.md) and the [tool routing rule](../rules/tool-routing.md) to the main session and its `task` subagents. The personality rule sets Japanese communication and working conventions. The tool routing rule selects dedicated tools for file and data operations and tells agents to switch tools when `bash` returns `Blocked:`. It does not change `bashInterceptor`.
+The [Working together section](../skills/arasan01-mode/SKILL.md#working-together) defines communication and collaboration for both OMP and Codex. The [arasan01-mode rule](../rules/arasan01-mode.md) asks OMP’s `main` agent to read the full skill. Playbook delegates follow [worker.md](../skills/arasan01-mode/worker.md) to the shared section and keep their assigned role. Directly launched agents without that brief receive no automatic instruction to read the section.
 
-The [arasan01-mode rule](../rules/arasan01-mode.md) requires `skill:arasan01-mode` only in the `main` system prompt. Subagents do not receive this rule. They can still use `skill:arasan01-mode` when their assignment calls for it.
+The [tool routing rule](../rules/tool-routing.md) applies to both main sessions and task agents. It selects dedicated tools for file and data operations and tells agents to switch tools when `bash` returns `Blocked:`. It does not change `bashInterceptor`.
 
-The rule named `personality` is separate from the OMP setting of the same name. stack does not change `APPEND_SYSTEM.md`.
+The OMP `personality` setting is independent of these instructions. stack does not change `APPEND_SYSTEM.md`.
 
 ## Additional review criteria
 

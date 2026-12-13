@@ -2,6 +2,12 @@
 
 This file is the release changelog, with one `## <version> - <title>` entry per release, newest first.
 
+## 1.6.0 - clarify goals and resume work after compaction
+
+- [arasan01-mode](skills/arasan01-mode/SKILL.md) asks a focused question when the goal remains unclear and keeps agreed decisions across handoffs. [Examples](skills/arasan01-mode/references/partnership.md) and [project workflows](skills/arasan01-mode/workflows.md) now live alongside the working agreements.
+- OMP and Codex share the communication guidance in arasan01-mode, including Japanese by default. Playbook delegates read the shared section through worker.md. The standalone OMP personality rule has been removed.
+- After automatic or manual compaction, the Codex SessionStart hook explicitly asks the agent to reread arasan01-mode before continuing.
+
 ## 1.3.0 - remove Dexter mouse assistance
 
 - Stack now leaves mouse gestures to the host’s Computer Use tools. This release removes the optional Dexter skill and the Windows and Linux bridge. If you configured the bridge manually, remove its MCP entry before updating.
