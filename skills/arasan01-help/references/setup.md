@@ -6,15 +6,15 @@
 
 ## ChatGPT Work
 
-[GitHub Releases](https://github.com/arasan01/stack/releases) の **Assets** から `stack-<バージョン>.zip` をダウンロードします。**Source code (zip)** はリポジトリ全体を含むため、導入には使えません。
-
 ### 個人用の stack を ChatGPT に任せる
 
-1.6.1 以降の配布 ZIP を添付し、[README の ChatGPT Work 欄](https://github.com/arasan01/stack/blob/main/README.md#chatgpt-work)から初回導入または更新の依頼文をコピーして送ります。
+[README の ChatGPT Work 欄](https://github.com/arasan01/stack/blob/main/README.md#chatgpt-work)から初回導入または更新の依頼文をコピーして送ります。ChatGPT が配布 ZIP を取得するので、事前のダウンロードは不要です。
 
 個人用の非公開プラグインだけが対象です。初回は同名の登録があると停止します。更新は対象が1件のときに限ります。旧版から廃止したファイルは、配布時の内容と一致するものだけを削除します。個別編集や出所の分からないファイルを検出した場合は、保存前に該当パスを報告します。
 
 ### 個人版の実行手順
+
+[GitHub Releases の最新安定版](https://github.com/arasan01/stack/releases/latest)を使います。GitHub API では `GET /repos/arasan01/stack/releases/latest` の `tag_name` から先頭の `v` を除き、`assets` で対応する `stack-<バージョン>.zip` を選びます。1.6.1 以降が対象です。取得した ZIP の SHA-256 がそのアセットの `digest` と一致し、ルートの `plugin.json` の `name` が `stack`、`version` がタグの版と一致することを実行前に確認します。確認できない場合は保存せず、リリース URL と理由を報告します。
 
 Plugin Creator と Python 3.9 以降を使います。配布元を確認した ZIP から `skills/arasan01-help/scripts/stack_zip.py` だけを一時ディレクトリに取り出します。以下では配布 ZIP を `stack.zip` と表記します。元の ZIP は変更しません。ツールが使えない場合やコマンドが失敗した場合は、処理を止めて理由を伝えます。
 
@@ -28,6 +28,8 @@ Plugin Creator と Python 3.9 以降を使います。配布元を確認した Z
 Plugin Creator は ZIP にないファイルを保持します。スクリプトは ZIP 内の `release-index.json` で旧版と照合し、削除が必要なパスを `delete_paths` に列挙します。生成された互換マニフェストは削除しません。削除指定に対応しない環境では、削除を省いて更新しないでください。
 
 ### ブラウザで操作する
+
+[GitHub Releases](https://github.com/arasan01/stack/releases/latest) の **Assets** から `stack-<バージョン>.zip` をダウンロードします。**Source code (zip)** はリポジトリ全体を含むため、導入には使えません。
 
 - 個人で初めて使う場合は ChatGPT の **Plugins** → **Add ZIP file** から ZIP を選びます。再度追加すると別のコピーができます。
 - 管理者がワークスペースに配布する場合は [Admin console](https://admin.openai.com/) で対象のワークスペースを選び、**Plugins** → **Add** → **Upload plugin** から ZIP をアップロードします。

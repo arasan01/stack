@@ -6,18 +6,28 @@ ChatGPT Work、ChatGPT デスクトップアプリの Codex、Codex CLI、Oh My 
 
 ### ChatGPT Work
 
-[GitHub Releases](https://github.com/arasan01/stack/releases) の **Assets** から 1.6.1 以降の `stack-<バージョン>.zip` をダウンロードし、ChatGPT に添付します。初回と更新のどちらかの依頼文をそのまま送ってください。
+初回導入と更新のどちらかの依頼文をそのまま送ってください。ChatGPT が [GitHub Releases](https://github.com/arasan01/stack/releases/latest) から配布 ZIP を取得します。
 
 **初回導入**
 
 ```text
-添付 ZIP 内の skills/arasan01-help/references/setup.md の「個人版の実行手順」に従い、stack を個人用の非公開プラグインとして導入してください。既に stack がある場合は変更せずに教えてください。導入後は同梱のスクリプトで保存内容を照合し、結果を報告してください。
+ChatGPT の個人用に stack を非公開プラグインとして新規導入してください。既に stack がある場合は変更せずに教えてください。
+
+https://github.com/arasan01/stack/releases/latest から最新の安定版（v1.6.1 以降）を確認し、Assets の stack-<バージョン>.zip を取得してください。たとえば v1.6.1 なら stack-1.6.1.zip です。Source code (zip) は使わないでください。
+GitHub が示す SHA-256 と ZIP のハッシュ、タグと plugin.json の版が一致することを確認してください。取得や照合ができなければ、変更せずに理由と対象のリリース URL を教えてください。
+
+ZIP 内の skills/arasan01-help/references/setup.md の「個人版の実行手順」に従い、同梱のスクリプトで導入前の確認と保存後の照合を行ってください。導入した版とプラグインのリンク、照合結果を報告してください。
 ```
 
 **更新**
 
 ```text
-添付 ZIP 内の skills/arasan01-help/references/setup.md の「個人版の実行手順」に従い、既存の個人用 stack を更新してください。新規作成や共有範囲の変更はしないでください。同梱のスクリプトで更新対象と削除するファイルを確認し、更新後は保存内容を照合して結果を報告してください。
+ChatGPT の個人用に導入済みの stack を更新してください。新規作成や共有範囲の変更はしないでください。
+
+https://github.com/arasan01/stack/releases/latest から最新の安定版（v1.6.1 以降）を確認し、Assets の stack-<バージョン>.zip を取得してください。たとえば v1.6.1 なら stack-1.6.1.zip です。Source code (zip) は使わないでください。
+GitHub が示す SHA-256 と ZIP のハッシュ、タグと plugin.json の版が一致することを確認してください。取得や照合ができなければ、変更せずに理由と対象のリリース URL を教えてください。
+
+ZIP 内の skills/arasan01-help/references/setup.md の「個人版の実行手順」に従い、同梱のスクリプトで更新対象と削除するファイルを確認し、保存後に照合してください。更新前後の版、削除件数、プラグインのリンク、照合結果を報告してください。
 ```
 
 [実行手順とブラウザでの操作](skills/arasan01-help/references/setup.md#chatgpt-work)
