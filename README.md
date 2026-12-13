@@ -6,7 +6,9 @@ ChatGPT Work、ChatGPT デスクトップアプリの Codex、Codex CLI、Oh My 
 
 ### ChatGPT Work / Codex
 
-初回導入と更新のどちらかの依頼文をそのまま送ってください。Plugin Creator を使える環境で、[GitHub Releases](https://github.com/arasan01/stack/releases/latest) から個人用の配布 ZIP を取得します。
+同じアカウントの ChatGPT Work と Codex では、個人用の stack を共有します。どちらか一方で初回導入を済ませたら、以後は両方とも更新用の依頼文を使ってください。
+
+Plugin Creator が使える環境で、次の依頼文をそのまま送ります。配布 ZIP は [GitHub Releases](https://github.com/arasan01/stack/releases/latest) から取得します。
 
 **初回導入**
 
@@ -32,17 +34,11 @@ ZIP 内の skills/arasan01-help/references/setup.md の「個人版の実行手�
 
 [実行手順とブラウザでの操作](skills/arasan01-help/references/setup.md#chatgpt-work--codex)
 
-### Codex と OMP で GitHub から直接導入する場合
+Codex で [外部スキルや AWS プラグイン](docs/awesome-other-plugins.md) も使う場合は、必要なものだけ追加できます。
 
-初回も定期更新も、使う環境の依頼文をそのまま送れます。stack と [yomiyasu、imozuru](docs/awesome-other-plugins.md) は毎回導入状況を確認し、不足分を補います。AWS のプラグインが `aws-core` だけなら、更新するのも `aws-core` だけです。新しく入れたいときは「aws-core も追加して」と書き添えてください。
+### Oh My Pi（OMP）
 
-**ChatGPT デスクトップの Codex / Codex CLI**
-
-```text
-https://github.com/arasan01/stack/blob/main/skills/arasan01-help/references/setup.md に従い、この Codex の個人用に stack、yomiyasu、imozuru を導入・更新してください。AWS を含む導入済みの全ユーザープラグインも更新し、結果を確認してください。既存の設定を保ち、任意のツールは指定したものだけ追加してください。AWS や定期更新の希望を聞く必要はありません。
-```
-
-**Oh My Pi（OMP）**
+OMP では初回も更新も次の依頼文を使います。stack、[yomiyasu、imozuru](docs/awesome-other-plugins.md) と導入済みのユーザープラグインが対象です。
 
 ```text
 https://github.com/arasan01/stack/blob/main/skills/arasan01-help/references/setup.md に従い、今の OMP プロファイルに stack、yomiyasu、imozuru を導入・更新してください。AWS を含む導入済みの全ユーザープラグインも更新し、結果を確認してください。既存の設定を保ち、任意のツールは指定したものだけ追加してください。AWS や定期更新の希望を聞く必要はありません。
