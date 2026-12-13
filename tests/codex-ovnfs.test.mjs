@@ -16,12 +16,13 @@ test("Codex asks to install missing ovnfs only for parallel edits and prefers an
     if (windows) Object.assign(env, { SystemRoot: process.env.SystemRoot, PATHEXT: ".EXE", TEMP: tmpdir() });
     const run = () => execFileSync(shell, args, { env, cwd: root, input: "{}", encoding: "utf8" });
     const original = run();
-    expect(original).toContain("ask to install ovnfs now");
+    expect(original).toContain("Copy-on-Write virtual filesystem");
+    expect(original).toContain("opting in installs ovnfs");
     expect(original).toContain(join(root, "hooks", "ovnfs", "SKILL.md"));
     expect(original).toContain(join(root, "skills", "arasan01-mode", "SKILL.md"));
     writeFileSync(join(root, windows ? "ovnfs.exe" : "ovnfs"), "#!/bin/sh\necho invoked > invoked\n", { mode: 0o755 });
     const enabled = run();
-    expect(enabled).not.toContain("ask to install");
+    expect(enabled).not.toContain("opting in installs");
     expect(enabled).toContain("prefer ovnfs");
     expect(enabled).toContain(join(root, "skills", "arasan01-mode", "SKILL.md"));
     expect(enabled).toContain(join(root, "hooks", "ovnfs", "SKILL.md"));
