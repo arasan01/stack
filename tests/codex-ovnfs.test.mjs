@@ -4,7 +4,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "no
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 
-test("Codex only points to its private ovnfs skill when the executable is available", () => {
+test("Codex asks to install missing ovnfs only for parallel edits and prefers an existing binary", () => {
   const root = mkdtempSync(join(tmpdir(), "stack 開発 & O'Brien $test "));
   try {
     const windows = process.platform === "win32";
@@ -16,12 +16,13 @@ test("Codex only points to its private ovnfs skill when the executable is availa
     if (windows) Object.assign(env, { SystemRoot: process.env.SystemRoot, PATHEXT: ".EXE", TEMP: tmpdir() });
     const run = () => execFileSync(shell, args, { env, cwd: root, input: "{}", encoding: "utf8" });
     const original = run();
-    expect(original).toContain("suggest installing ovnfs once");
-    expect(original).not.toContain(join(root, "hooks", "ovnfs", "SKILL.md"));
+    expect(original).toContain("ask to install ovnfs now");
+    expect(original).toContain(join(root, "hooks", "ovnfs", "SKILL.md"));
     expect(original).toContain(join(root, "skills", "arasan01-mode", "SKILL.md"));
     writeFileSync(join(root, windows ? "ovnfs.exe" : "ovnfs"), "#!/bin/sh\necho invoked > invoked\n", { mode: 0o755 });
     const enabled = run();
-    expect(enabled).not.toContain("suggest installing");
+    expect(enabled).not.toContain("ask to install");
+    expect(enabled).toContain("prefer ovnfs");
     expect(enabled).toContain(join(root, "skills", "arasan01-mode", "SKILL.md"));
     expect(enabled).toContain(join(root, "hooks", "ovnfs", "SKILL.md"));
     expect(existsSync(join(root, "invoked"))).toBe(false);

@@ -7,6 +7,15 @@ description: Use ovnfs for independent local Codex workspaces and recover only t
 
 Use the current folder for ordinary edits and read-only work. Honor explicit requests for a Git worktree or another backend. For parallel writers or a disposable experiment, prefer one ovnfs checkout per independent writer.
 
+## When ovnfs is missing
+
+Check PATH again before asking. Reuse a working install, including one installed since the hook ran. Respect explicit backend choices, previous refusals and environments that cannot install software.
+
+When parallel edits first require separate local workspaces, ask directly in the user's language, for example “ビルドキャッシュを再利用しながら並列作業できるように、今この環境に ovnfs をインストールして使いますか？” Offer to handle setup yourself. If the user already requested installation, proceed without asking twice. While awaiting a decision, continue independent work.
+
+- On approval, check the host OS and the [official install instructions](https://github.com/stencil-hq/ovnfs#install). Use the official user-level installer for that OS. Verify `ovnfs version` and `ovnfs status` before assigning writers. Refresh command lookup or use the installed absolute path if PATH is stale. Do not install system drivers or change services without separate authorization.
+- On refusal, do not ask again in this conversation. On refusal or setup failure, continue with a permitted Git worktree or serialize edits. Report any setup failure briefly.
+
 ## Before editing
 
 - Reuse the workspace already assigned to this task. Check `OVNFS_CHECKOUT`, `git config --get ovnfs.checkout` or `ovnfs source` for an existing checkout. Avoid nesting checkouts or duplicating a Codex-managed worktree.
