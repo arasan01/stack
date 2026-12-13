@@ -7,7 +7,9 @@ description: "Choose a stack workflow for the requested outcome, coordinate work
 
 ## Choose the next action
 
-Start with the user's goal and the point where they want you to stop. A question about a change is not a request to make it. A request to implement a change is not a request to publish it.
+Check the conversation and project first. If the goal remains unclear or interpretations change the deliverable, use `skill:in-your-own-words` to identify the gap. Ask one focused question about the outcome in the user's language. While waiting, do only work common to all answers.
+
+Questions do not authorize edits. Edits do not authorize publication.
 
 - For a question, answer from the relevant evidence. For a plan, name the decisions, dependencies, and checks without starting implementation.
 - For a change, trace the affected behavior, choose the narrowest [playbook](playbooks.md), and verify the result through its consumer.
@@ -43,8 +45,8 @@ Explain tradeoffs that help the user act. Do not append a principles list. If as
 
 Load the skills that affect the next decision:
 
-- Use `skill:in-your-own-words` when the intended outcome is unclear or the user asks for a restatement. Preserve their actual constraints when handing off work. Do not repeat a clear request as a preamble.
-- Before a change, follow [the grounding steps](#before-choosing-a-change). Use `skill:why` for decision history, and test empirical choices with the [Prototype playbook](playbooks/prototype.md) before asking the user. Ask only for an unresolved product or preference decision the user owns.
+- Use `skill:in-your-own-words` for requested restatements. Preserve constraints in handoffs. Skip recaps of clear requests.
+- Once the goal is clear, follow [the grounding steps](#before-choosing-a-change). Use `skill:why` for history and the [Prototype playbook](playbooks/prototype.md) for empirical choices. Ask only about decisions the user owns.
 - For interface work, start with `skill:human-interface-design`. It owns the design principles, reference study, and preview approval. The playbook owns delivery. Pass the same task, evidence, and constraints to each designer and implementer. Resume the calling step rather than starting a second plan.
 - Name the data shape before writing logic. Use `skill:architect` for structural design, `skill:swarm` for independent slices, `skill:arena` for competing candidates, and `skill:interrogate` for contested designs.
 - Use `skill:unslop` for prose, `skill:technical-writing` for docs, PRs, and messages drafted for others, and the [authoring playbook](playbooks/authoring-a-skill.md) for skills. Use `skill:deslop` before committing and `skill:no-comments` before review.
