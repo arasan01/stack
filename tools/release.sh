@@ -12,8 +12,7 @@ if git show-ref --verify --quiet "refs/tags/$tag"; then
   fi
 fi
 
-git archive --format=zip --output="$archive" HEAD -- \
-  plugin.json skills hooks assets/stack-icon.png 'LICENSE*' 'NOTICE*'
+bash tools/stack-archive.sh "$archive"
 python3 tools/stack-zip-index.py "$archive"
 python3 skills/arasan01-help/scripts/stack_zip.py check "$archive"
 unzip -tq "$archive"

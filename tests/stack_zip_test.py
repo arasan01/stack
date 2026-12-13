@@ -1,5 +1,6 @@
 import io
 import json
+import subprocess
 import sys
 import tarfile
 import unittest
@@ -9,6 +10,26 @@ from zipfile import ZipFile
 
 sys.path.insert(0, 'skills/arasan01-help/scripts')
 import stack_zip as stack
+
+
+class InstallArchive(unittest.TestCase):
+    def test_omit_development_files_but_keep_examples_and_assets(self):
+        with TemporaryDirectory() as folder:
+            archive = Path(folder) / "stack.zip"
+            subprocess.run(["bash", "tools/stack-archive.sh", archive], check=True)
+            files = stack.read_files(archive)
+        for path in files:
+            self.assertFalse(path.startswith("skills/statechart/scripts/test/"), path)
+            self.assertFalse(path.endswith((".test.ts", ".test-helper.ts", "/types.compile.ts")), path)
+        for path in ("skills/statechart/scripts/statechart.ts",
+                     "skills/arasan01-mode/scripts/check-plan.mjs",
+                     "skills/arasan01-mode/scripts/watch-pr/watch-pr"):
+            self.assertTrue(path in files, path)
+        examples = subprocess.check_output([
+            "git", "ls-tree", "-rz", "--name-only", "HEAD", "--",
+            "skills/human-interface-design", "skills/launch-video/assets",
+        ]).decode().split("\0")
+        self.assertFalse(set(filter(None, examples)) - files.keys())
 
 
 class Update(unittest.TestCase):
