@@ -77,13 +77,15 @@ def personal(plugin):
 
 
 def select(mode, pages):
-    require(pages and all(p.get("next_cursor") for p in pages[:-1])
-            and not pages[-1].get("next_cursor"), "incomplete personal plugin listing")
+    require(isinstance(pages, list) and pages
+            and all(isinstance(p.get("plugins"), list) for p in pages)
+            and all(p.get("next_cursor") for p in pages[:-1])
+            and pages[-1].get("next_cursor", False) is None, "incomplete personal plugin listing")
     matches = [p for page in pages for p in page["plugins"] if p["name"] == "stack"]
-    if mode == "install":
+    if mode == "install" or (mode == "sync" and not matches):
         require(not matches, "stack already exists")
         return None
-    require(mode == "update" and len(matches) == 1, "expected exactly one stack to update")
+    require(mode in ("sync", "update") and len(matches) == 1, "expected exactly one stack to update")
     personal(matches[0])
     return matches[0]
 
@@ -165,6 +167,8 @@ def plan(mode, archive, pages, state=None, current=None):
     if not selected:
         require(not state and not current, "unexpected existing plugin")
         return dict(result, action="create_plugin", args=args)
+    if state is None and current is None:
+        return {"action": "get_owned_plugin_archive", "args": {"plugin_id": selected["plugin_id"]}}
     require(state and current, "current plugin archive required")
     old = snapshot(state, current)
     require(all(selected[k] == state["plugin"][k] for k in ("plugin_id", "current_release_id", "version")),
@@ -213,31 +217,24 @@ def load(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("select").add_argument("pages", type=Path)
     commands.add_parser("check").add_argument("zip", type=Path)
-    for mode in ("install", "update"):
+    for mode in ("sync", "install", "update"):
         cmd = commands.add_parser(mode)
         cmd.add_argument("zip", type=Path)
         cmd.add_argument("pages", type=Path)
-        if mode == "update":
-            cmd.add_argument("metadata", type=Path)
-            cmd.add_argument("current", type=Path)
+        cmd.add_argument("metadata", type=Path, nargs="?")
+        cmd.add_argument("current", type=Path, nargs="?")
     cmd = commands.add_parser("verify")
     for name in ("plan", "receipt", "metadata", "current"):
         cmd.add_argument(name, type=Path)
     a = parser.parse_args()
-    if a.command == "select":
-        plugin = select("update", load(a.pages))
-        return {"action": "get_owned_plugin_archive", "args": {"plugin_id": plugin["plugin_id"]}}
     if a.command == "check":
         files, manifest, _ = payload(a.zip)
         return {"version": manifest["version"], "files": len(files), "sha256": digest(a.zip.read_bytes())}
     if a.command == "verify":
         count = verify(load(a.plan), load(a.receipt), load(a.metadata), a.current)
         return {"verified": True, "skills": count}
-    if a.command == "install":
-        return plan("install", a.zip, load(a.pages))
-    return plan("update", a.zip, load(a.pages), load(a.metadata), a.current)
+    return plan(a.command, a.zip, load(a.pages), load(a.metadata) if a.metadata else None, a.current)
 
 
 if __name__ == "__main__":

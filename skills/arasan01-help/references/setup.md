@@ -6,11 +6,11 @@
 
 ### 個人用の stack を ChatGPT に任せる
 
-[README の ChatGPT Work / Codex 欄](https://github.com/arasan01/stack/blob/main/README.md#chatgpt-work--codex)から初回導入または更新の依頼文をコピーして送ります。配布 ZIP は実行時に取得するため、事前のダウンロードは不要です。
+[README の ChatGPT Work / Codex 欄](https://github.com/arasan01/stack/blob/main/README.md#chatgpt-work--codex)から共通の依頼文をコピーして送ります。配布 ZIP は実行時に取得するため、事前のダウンロードは不要です。
 
 初回導入はアカウントごとに一度です。ChatGPT Work と Codex のどちらから依頼しても、同じ個人用の非公開プラグインを更新します。片方に表示されなくても、新しく登録せず、アカウントと読み込み元を確認します。
 
-初回は同名の登録があると停止します。更新は対象が1件のときに限ります。旧版から廃止したファイルは、配布時の内容と一致するものだけを削除します。個別編集や出所の分からないファイルを検出した場合は、保存前に該当パスを報告します。
+個人用の stack が0件なら新規導入し、1件なら同じ ID で更新します。同一版で内容が一致すれば変更せず、複数件ある場合や一覧が不完全な場合は停止します。旧版から廃止したファイルは、配布時の内容と一致するものだけを削除します。個別編集や出所の分からないファイルを検出した場合は、保存前に該当パスを報告します。
 
 ### 個人版の実行手順
 
@@ -19,7 +19,7 @@
 Plugin Creator と Python 3.9 以降を使います。配布元を確認した ZIP から `skills/arasan01-help/scripts/stack_zip.py` だけを一時ディレクトリに取り出します。以下では配布 ZIP を `stack.zip` と表記します。元の ZIP は変更しません。ツールが使えない場合やコマンドが失敗した場合は、処理を止めて理由を伝えます。
 
 1. `list_owned_personal_plugins(limit=50)` の `next_cursor` がなくなるまで全ページ取得します。各ページの `plugins` と `next_cursor` を含む結果を順に JSON 配列にして `pages.json` に保存します。取得に失敗したページを空の一覧で代用しません。
-2. 初回は `python3 stack_zip.py install stack.zip pages.json > plan.json` を実行します。更新時は `python3 stack_zip.py select pages.json` の `action` と `args` で現行版を取得します。下記の形式で保存し、`python3 stack_zip.py update stack.zip pages.json before.json before.tar.gz > plan.json` を実行します。
+2. `python3 stack_zip.py sync stack.zip pages.json > plan.json` を実行します。`action` が `get_owned_plugin_archive` の場合だけ、返された `args` で現行版を取得します。下記の形式で保存し、`python3 stack_zip.py sync stack.zip pages.json before.json before.tar.gz > plan.json` を実行します。更新だけを明示された場合は両コマンドの `sync` を `update` に、新規導入だけの場合は `install` に置き換えます。
 3. `plan.json` が `noop` なら照合済みの同一版です。`blocked` なら理由を報告します。どちらも送信しません。`create_plugin` または `update_plugin` のときだけ、`action` のツールに `args` をそのまま一度渡します。確認のみの依頼ならここで止めます。競合や応答不明時は再送せず、一覧と現行版を再取得して結果を報告します。
 4. 保存結果の `result` オブジェクトを `receipt.json` に保存します。返された `plugin_id` で現行版を取得し、`python3 stack_zip.py verify plan.json receipt.json after.json after.tar.gz` を実行します。`verified: true` の場合のみ照合成功です。保存先リンク、版、削除件数、スキル数を伝えます。保存後に確認できなければ、未確認の項目を明示し、再送しません。
 

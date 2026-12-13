@@ -6,30 +6,15 @@ ChatGPT Work、ChatGPT デスクトップアプリの Codex、Codex CLI、Oh My 
 
 ### ChatGPT Work / Codex
 
-同じアカウントの ChatGPT Work と Codex では、個人用の stack を共有します。どちらか一方で初回導入を済ませたら、以後は両方とも更新用の依頼文を使ってください。
-
-Plugin Creator が使える環境で、次の依頼文をそのまま送ります。配布 ZIP は [GitHub Releases](https://github.com/arasan01/stack/releases/latest) から取得します。
-
-**初回導入**
+同じアカウントの ChatGPT Work と Codex では、個人用の stack を共有します。初回も更新も、Plugin Creator が使える方で次の依頼文をそのまま送ってください。
 
 ```text
-ChatGPT Work / Codex で使う個人用の stack を非公開プラグインとして新規導入してください。既に stack がある場合は変更せずに教えてください。
+ChatGPT Work / Codex で使う個人用の stack を最新版にしてください。未導入なら非公開で新規導入し、導入済みなら同じプラグインを更新してください。最新版なら変更せず、共有範囲は維持してください。
 
-https://github.com/arasan01/stack/releases/latest から最新の安定版（v1.6.1 以降）を確認し、Assets の stack-<バージョン>.zip を取得してください。たとえば v1.6.1 なら stack-1.6.1.zip です。Source code (zip) は使わないでください。
-GitHub が示す SHA-256 と ZIP のハッシュ、タグと plugin.json の版が一致することを確認してください。取得や照合ができなければ、変更せずに理由と対象のリリース URL を教えてください。
+https://github.com/arasan01/stack/releases/latest で最新の安定版（v1.6.1 以降）を確認し、Assets から stack-<バージョン>.zip を取得してください。たとえば v1.6.1 なら stack-1.6.1.zip です。Source code (zip) は使わないでください。
+GitHub が示す SHA-256 と ZIP のハッシュ、タグと plugin.json の版を照合してください。取得や照合ができなければ、変更せずに理由とリリース URL を教えてください。
 
-ZIP 内の skills/arasan01-help/references/setup.md の「個人版の実行手順」に従い、同梱のスクリプトで導入前の確認と保存後の照合を行ってください。導入した版とプラグインのリンク、照合結果を報告してください。
-```
-
-**更新**
-
-```text
-ChatGPT Work / Codex で使っている個人用の stack を更新してください。新規作成や共有範囲の変更はしないでください。
-
-https://github.com/arasan01/stack/releases/latest から最新の安定版（v1.6.1 以降）を確認し、Assets の stack-<バージョン>.zip を取得してください。たとえば v1.6.1 なら stack-1.6.1.zip です。Source code (zip) は使わないでください。
-GitHub が示す SHA-256 と ZIP のハッシュ、タグと plugin.json の版が一致することを確認してください。取得や照合ができなければ、変更せずに理由と対象のリリース URL を教えてください。
-
-ZIP 内の skills/arasan01-help/references/setup.md の「個人版の実行手順」に従い、同梱のスクリプトで更新対象と削除するファイルを確認し、保存後に照合してください。更新前後の版、削除件数、プラグインのリンク、照合結果を報告してください。
+ZIP 内の skills/arasan01-help/references/setup.md の「個人版の実行手順」に従い、同梱の stack_zip.py sync で処理を決めてください。保存後は verify で照合し、実行結果、版、削除件数、プラグインのリンクを報告してください。
 ```
 
 [実行手順とブラウザでの操作](skills/arasan01-help/references/setup.md#chatgpt-work--codex)

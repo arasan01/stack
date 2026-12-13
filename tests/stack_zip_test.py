@@ -53,6 +53,21 @@ class Update(unittest.TestCase):
     def plan(self):
         return stack.plan("update", self.zip, self.pages, self.before, self.stored(self.old))
 
+    def test_sync_selects_once_from_complete_inventory(self):
+        empty = [{"plugins": [], "next_cursor": None}]
+        self.assertEqual(stack.plan("sync", self.zip, empty)["action"], "create_plugin")
+        pages = [{"plugins": [], "next_cursor": "page2"}, *self.pages]
+        read = stack.plan("sync", self.zip, pages)
+        self.assertEqual(read, {"action": "get_owned_plugin_archive", "args": {"plugin_id": "plugins_stack"}})
+        result = stack.plan("sync", self.zip, pages, self.before, self.stored(self.old))
+        self.assertEqual(result, self.plan())
+        for partial in [[], pages[:1], [{"plugins": []}], [{"plugins": 0, "next_cursor": None}],
+                        [dict(pages[0], plugins=pages[1]["plugins"]), pages[1]]]:
+            with self.assertRaises(ValueError):
+                stack.plan("sync", self.zip, partial)
+        with self.assertRaises(ValueError):
+            stack.plan("sync", self.zip, empty, self.before, self.stored(self.old))
+
     def test_create_and_wrong_intent(self):
         empty = [{"plugins": [], "next_cursor": None}]
         self.assertEqual(stack.plan("install", self.zip, empty)["action"], "create_plugin")
