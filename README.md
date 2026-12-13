@@ -4,11 +4,25 @@ ChatGPT Work、ChatGPT デスクトップアプリの Codex、Codex CLI、Oh My 
 
 ## セットアップ
 
-**ChatGPT Work**
+### ChatGPT Work
 
-[GitHub Releases](https://github.com/arasan01/stack/releases) から `stack-<バージョン>.zip` をダウンロードし、[ZIP の導入・更新手順](skills/arasan01-help/references/setup.md#chatgpt-work)に従ってください。ZIP に含まれるのは stack だけです。
+[GitHub Releases](https://github.com/arasan01/stack/releases) の **Assets** から 1.6.1 以降の `stack-<バージョン>.zip` をダウンロードし、ChatGPT に添付します。初回と更新のどちらかの依頼文をそのまま送ってください。
 
-**Codex と OMP**
+**初回導入**
+
+```text
+添付 ZIP 内の skills/arasan01-help/references/setup.md の「個人版の実行手順」に従い、stack を個人用の非公開プラグインとして導入してください。既に stack がある場合は変更せずに教えてください。導入後は同梱のスクリプトで保存内容を照合し、結果を報告してください。
+```
+
+**更新**
+
+```text
+添付 ZIP 内の skills/arasan01-help/references/setup.md の「個人版の実行手順」に従い、既存の個人用 stack を更新してください。新規作成や共有範囲の変更はしないでください。同梱のスクリプトで更新対象と削除するファイルを確認し、更新後は保存内容を照合して結果を報告してください。
+```
+
+[実行手順とブラウザでの操作](skills/arasan01-help/references/setup.md#chatgpt-work)
+
+### Codex と OMP
 
 初回も定期更新も、使う環境の依頼文をそのまま送れます。stack と [yomiyasu、imozuru](docs/awesome-other-plugins.md) は毎回導入状況を確認し、不足分を補います。AWS のプラグインが `aws-core` だけなら、更新するのも `aws-core` だけです。新しく入れたいときは「aws-core も追加して」と書き添えてください。
 

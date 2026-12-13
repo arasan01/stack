@@ -2,6 +2,11 @@
 
 This file is the release changelog, with one `## <version> - <title>` entry per release, newest first.
 
+## 1.6.1 - verify personal ChatGPT ZIP installs and updates
+
+- The release ZIP declares the Productivity category, publisher and icons. The [personal setup guide](skills/arasan01-help/references/setup.md#chatgpt-work) uses a bundled Python script to plan Plugin Creator calls and verify saved files.
+- Updates target one private personal plugin and its current release. The release index identifies unchanged retired files for removal. Unexpected files and local changes stop the update.
+
 ## 1.6.0 - clarify goals and resume work after compaction
 
 - [arasan01-mode](skills/arasan01-mode/SKILL.md) asks a focused question when the goal remains unclear and keeps agreed decisions across handoffs. [Examples](skills/arasan01-mode/references/partnership.md) and [project workflows](skills/arasan01-mode/workflows.md) now live alongside the working agreements.

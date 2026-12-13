@@ -318,6 +318,10 @@ function validateAgentPlugin(root, version, skills) {
       entry.policy?.installation !== "AVAILABLE" || !entry.policy.authentication || !entry.category) {
     throw new Error(`${path}: expected an installable stack@arasan01 from ./`);
   }
+  const category = manifest.extensions?.["com.openai"]?.interface?.category;
+  if (category !== "Productivity" || category !== entry.category) {
+    throw new Error("plugin.json: category must match the Productivity marketplace listing");
+  }
   for (const skill of skills) {
     if (!skill.hidden) continue;
     const metadata = join(dirname(skill.filePath), "agents/openai.yaml");

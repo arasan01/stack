@@ -54,6 +54,7 @@ function createPackageFixture(mutate = () => {}) {
 
   writeFileSync(join(root, "plugin.json"), JSON.stringify({
     $schema: "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json", name: "stack", version: "0.10.0",
+    extensions: { "com.openai": { interface: { category: "Productivity" } } },
   }));
   mkdirSync(join(root, ".agents/plugins"), { recursive: true });
   writeFileSync(join(root, ".agents/plugins/marketplace.json"), JSON.stringify({
@@ -96,6 +97,15 @@ describe("OMP package validation and boundary checks", () => {
     expect(result.skillsCount).toBeGreaterThan(50);
     expect(result.publicSkillsCount).toBeGreaterThan(30);
     expect(result.agentsCount).toBeGreaterThanOrEqual(1);
+  });
+
+  test.each([undefined, "Other"])("rejects a ZIP category of %s", category => {
+    const root = createPackageFixture();
+    const path = join(root, "plugin.json");
+    const manifest = JSON.parse(readFileSync(path, "utf8"));
+    manifest.extensions["com.openai"].interface.category = category;
+    writeFileSync(path, JSON.stringify(manifest));
+    expect(() => validateAll(root)).toThrow(/category/);
   });
 
   test("a valid fixture passes validation", () => {

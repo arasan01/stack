@@ -6,11 +6,30 @@
 
 ## ChatGPT Work
 
-初回も更新時も [GitHub Releases](https://github.com/arasan01/stack/releases) の **Assets** から `stack-<バージョン>.zip` をダウンロードします。たとえばタグが `v1.3.0` なら `stack-1.3.0.zip` を選びます。**Source code (zip)** はリポジトリ全体のアーカイブです。アップロードには使いません。
+[GitHub Releases](https://github.com/arasan01/stack/releases) の **Assets** から `stack-<バージョン>.zip` をダウンロードします。**Source code (zip)** はリポジトリ全体を含むため、導入には使えません。
 
-ZIP は展開せずに使います。導入先に合わせて操作を選んでください。
+### 個人用の stack を ChatGPT に任せる
 
-- 個人で使う場合はブラウザで ChatGPT の **Plugins** を開き、**Add ZIP file** から ZIP を選びます。
+1.6.1 以降の配布 ZIP を添付し、[README の ChatGPT Work 欄](https://github.com/arasan01/stack/blob/main/README.md#chatgpt-work)から初回導入または更新の依頼文をコピーして送ります。
+
+個人用の非公開プラグインだけが対象です。初回は同名の登録があると停止します。更新は対象が1件のときに限ります。旧版から廃止したファイルは、配布時の内容と一致するものだけを削除します。個別編集や出所の分からないファイルを検出した場合は、保存前に該当パスを報告します。
+
+### 個人版の実行手順
+
+Plugin Creator と Python 3.9 以降を使います。配布元を確認した ZIP から `skills/arasan01-help/scripts/stack_zip.py` だけを一時ディレクトリに取り出します。以下では配布 ZIP を `stack.zip` と表記します。元の ZIP は変更しません。ツールが使えない場合やコマンドが失敗した場合は、処理を止めて理由を伝えます。
+
+1. `list_owned_personal_plugins(limit=50)` の `next_cursor` がなくなるまで全ページ取得します。各ページの `plugins` と `next_cursor` を含む結果を順に JSON 配列にして `pages.json` に保存します。取得に失敗したページを空の一覧で代用しません。
+2. 初回は `python3 stack_zip.py install stack.zip pages.json > plan.json` を実行します。更新時は `python3 stack_zip.py select pages.json` の `action` と `args` で現行版を取得します。下記の形式で保存し、`python3 stack_zip.py update stack.zip pages.json before.json before.tar.gz > plan.json` を実行します。
+3. `plan.json` が `noop` なら照合済みの同一版です。`blocked` なら理由を報告します。どちらも送信しません。`create_plugin` または `update_plugin` のときだけ、`action` のツールに `args` をそのまま一度渡します。確認のみの依頼ならここで止めます。競合や応答不明時は再送せず、一覧と現行版を再取得して結果を報告します。
+4. 保存結果の `result` オブジェクトを `receipt.json` に保存します。返された `plugin_id` で現行版を取得し、`python3 stack_zip.py verify plan.json receipt.json after.json after.tar.gz` を実行します。`verified: true` の場合のみ照合成功です。保存先リンク、版、削除件数、スキル数を伝えます。保存後に確認できなければ、未確認の項目を明示し、再送しません。
+
+現行版の取得には `get_owned_plugin_archive` を使い、`release_id` を省きます。結果の `plugin` と `release` を1つの JSON オブジェクトとして `before.json` または `after.json` に保存します。同じ応答の `download_url` から取得したアーカイブを `before.tar.gz` または `after.tar.gz` に保存します。URL は記録しません。
+
+Plugin Creator は ZIP にないファイルを保持します。スクリプトは ZIP 内の `release-index.json` で旧版と照合し、削除が必要なパスを `delete_paths` に列挙します。生成された互換マニフェストは削除しません。削除指定に対応しない環境では、削除を省いて更新しないでください。
+
+### ブラウザで操作する
+
+- 個人で初めて使う場合は ChatGPT の **Plugins** → **Add ZIP file** から ZIP を選びます。再度追加すると別のコピーができます。
 - 管理者がワークスペースに配布する場合は [Admin console](https://admin.openai.com/) で対象のワークスペースを選び、**Plugins** → **Add** → **Upload plugin** から ZIP をアップロードします。
 - 更新時は導入済みの **stack** の詳細を開き、**Upload new version** から新しい ZIP を選びます。
 
