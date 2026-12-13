@@ -2,13 +2,13 @@
 
 旧版の `pstack@pstack` を使っている場合は、旧版を無効にしてから `stack@arasan01` を新しく導入してください。同じスキルが重複するため、両方を同時に有効にしないでください。`AGENTS.md` などに書いた `poteto-mode` と `poteto-help` は、それぞれ `arasan01-mode` と `arasan01-help` に置き換えます。OMP の `ttsr.disabledRules` で旧ルールを無効にしていた場合も、項目名を `arasan01-mode` に変更してください。Codex では新しいプラグインのフックを改めて確認します。
 
-[ChatGPT Work](#chatgpt-work) では GitHub Releases の ZIP を使います。[Codex CLI](#codex-cli) と [ChatGPT デスクトップの Codex](#chatgpt-デスクトップの-codex) では GitHub から同じプラグインを導入できます。[Oh My Pi（OMP）](#omp-に-stack-だけを導入する) でも同じスキルを使えます。使う環境の手順だけを選んでください。
+[ChatGPT Work / Codex](#chatgpt-work--codex) では GitHub Releases の ZIP を使います。[Codex CLI](#codex-cli) と [ChatGPT デスクトップの Codex](#chatgpt-デスクトップの-codex) では GitHub から同じプラグインを導入できます。[Oh My Pi（OMP）](#omp-に-stack-だけを導入する) でも同じスキルを使えます。使う環境の手順だけを選んでください。
 
-## ChatGPT Work
+## ChatGPT Work / Codex
 
 ### 個人用の stack を ChatGPT に任せる
 
-[README の ChatGPT Work 欄](https://github.com/arasan01/stack/blob/main/README.md#chatgpt-work)から初回導入または更新の依頼文をコピーして送ります。ChatGPT が配布 ZIP を取得するので、事前のダウンロードは不要です。
+[README の ChatGPT Work / Codex 欄](https://github.com/arasan01/stack/blob/main/README.md#chatgpt-work--codex)から初回導入または更新の依頼文をコピーして送ります。配布 ZIP は実行時に取得するため、事前のダウンロードは不要です。
 
 個人用の非公開プラグインだけが対象です。初回は同名の登録があると停止します。更新は対象が1件のときに限ります。旧版から廃止したファイルは、配布時の内容と一致するものだけを削除します。個別編集や出所の分からないファイルを検出した場合は、保存前に該当パスを報告します。
 
