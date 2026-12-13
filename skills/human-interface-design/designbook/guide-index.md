@@ -40,4 +40,4 @@ Read both guides when a task crosses platforms or runs inside a host. Use Web an
 - A source appears in preview and program: [OBS action scope](obs.md).
 - Automation changes a band during a drag: [EQ coordinates and gesture ownership](daw.md).
 
-[Architect](../../architect/SKILL.md) covers software boundaries and data ownership beyond the UI. [Deslop](../../deslop/SKILL.md) covers code and prose cleanup.
+[Architect](../../architect/SKILL.md) covers software boundaries and data ownership beyond the UI. [Unslop](../../unslop/SKILL.md) covers code and prose cleanup.

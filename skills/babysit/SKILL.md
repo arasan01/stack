@@ -29,9 +29,9 @@ Inside arasan01-mode, use the [Babysit playbook](../arasan01-mode/playbooks/baby
    - For `mergeStateStatus == DIRTY`, use `skill:fix-merge-conflicts` only if branch integration is in scope. Otherwise, report the conflict to the branch owner.
    - For failing checks, use `skill:fix-ci` to identify failures the PR caused. Count each fix, push, and recheck against the three-round limit below.
    - Use `skill:get-pr-comments` to find outstanding requests. Check each against the current head. Make mechanical changes you agree with and quote the relevant comment in the commit message. A local rename may be mechanical. Renaming a public field requires a compatibility decision.
-   - For automated reviews, follow [Bugbot triage](../arasan01-mode/references/bugbot-triage.md). Ask by default on security, data, and high-severity findings. Leave ambiguous requests unresolved and explain the proposed response.
+   - For automated reviews, follow [Bugbot triage](../arasan01-mode/references/bugbot-triage.md).
 
-   Verify the fixes before committing. Push only to the authorized head branch. Reply and resolve threads only when authorized. Cite the pushed SHA or the evidence that disproves the claim. If publication is outside scope, return the local changes and proposed replies.
+   For CI and human review fixes, verify before committing. Push only to the authorized head branch. Reply and resolve threads only when authorized. Cite the pushed SHA or the evidence that disproves the claim. If publication is outside scope, return the local changes and proposed replies.
 
 3. **Watch pending work.** Use `gh pr checks <number> --watch` while CI runs. Refresh the PR and threads when the watch returns. While waiting for a reviewer, check every 20 to 30 minutes with an available scheduler. If you cannot continue watching, report what is pending.
 

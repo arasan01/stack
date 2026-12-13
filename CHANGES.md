@@ -2,6 +2,12 @@
 
 This file is the release changelog, with one `## <version> - <title>` entry per release, newest first.
 
+## 1.7.0 - unify cleanup and simplify resuming work
+
+- Use `skill:unslop` for writing and code cleanup. The standalone `skill:deslop` entry is removed. Update direct callers to request code cleanup through `skill:unslop`. Writing requests alone never authorize source edits.
+- After compaction, arasan01-mode checks the latest decisions, scope and unfinished step. Shorter indexes retain all 24 principles and 22 playbooks.
+- Codex defers ovnfs setup guidance until isolated workspaces are needed. Both Babysit workflows share automated review triage.
+
 ## 1.6.1 - verify personal ChatGPT ZIP installs and updates
 
 - The release ZIP declares the Productivity category, publisher and icons. The [personal setup guide](skills/arasan01-help/references/setup.md#chatgpt-work--codex) uses a bundled Python script to plan Plugin Creator calls and verify saved files.

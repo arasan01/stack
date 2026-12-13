@@ -1,15 +1,19 @@
 ---
 name: unslop
-description: Remove filler and stock phrasing while preserving the author's meaning, voice, and level of certainty. Use for skill:unslop or a prose style pass.
+description: Clean up prose, including Japanese writing and review, or a code diff. Use for skill:unslop, a style pass, or pre-commit cleanup.
 ---
 
 # Unslop
+
+For a requested code cleanup, code cleanup review, or pre-commit pass, follow [code cleanup](references/code.md) for the scoped diff. Apply the prose rules to related writing. A reply, PR description, or writing request alone never authorizes source edits.
+
+## Prose
 
 Use these patterns to spot sentences worth revising. Do not treat a word match as proof of authorship or a reason to edit. Follow the requested language, tone, and format. For a critique, explain the specific problem without rewriting the text. For an edit, return the revised passage unless the user requests notes.
 
 Keep quotations, identifiers, commands, paths, URLs, and logs intact. Preserve technical terms, conditions, exceptions, units, and the strength of a claim. For example, cut "It is important to note that" from "It is important to note that only admins may export logs." Keep "only" and "may".
 
-For Japanese prose, read and apply [deslop's Japanese prose rules](../deslop/references/japanese-prose.md). Do not run code cleanup for a writing request.
+For Japanese prose, read and apply [Japanese prose rules](references/japanese-prose.md).
 
 Other skills cite these rule numbers. If you remove a rule, leave its number unused.
 

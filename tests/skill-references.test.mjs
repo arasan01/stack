@@ -105,3 +105,16 @@ test("Studio launcher entries and Markdown links resolve to local apps with visu
   }
   expect(broken).toEqual([]);
 });
+
+test("mode indexes route to each bundled principle and playbook exactly once", () => {
+  const mode = join(skillsDir, "arasan01-mode");
+  const entries = index => readFileSync(join(mode, index), "utf8").split("\n")
+    .filter(line => line.startsWith("- **"));
+  const stem = line => line.split("**")[1].replace(/\.$/, "").toLowerCase().replaceAll(" ", "-");
+  const principles = entries("principles.md").map(line =>
+    line.match(/\*\*(principle-[a-z-]+)\*\*/)?.[1] ?? `principle-${stem(line)}`);
+  const playbooks = entries("playbooks.md").map(line =>
+    line.match(/playbooks\/([a-z-]+\.md)/)?.[1] ?? `${stem(line)}.md`);
+  expect(principles.sort()).toEqual([...names].filter(name => name.startsWith("principle-")).sort());
+  expect(playbooks.sort()).toEqual(readdirSync(join(mode, "playbooks")).filter(name => name.endsWith(".md")).sort());
+});

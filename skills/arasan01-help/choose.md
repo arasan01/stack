@@ -26,7 +26,7 @@ Recommend the narrowest skill that fits. For a broader task, use `skill:arasan01
 | Fix a bug with a failing test first | `skill:tdd` |
 | Work on TypeScript | `skill:typescript-best-practices` |
 | Review comments in source code | `skill:no-comments` |
-| Edit prose, clean a diff, or edit Japanese | `skill:unslop` for prose, `skill:deslop` for code or Japanese |
+| Edit prose, clean a diff, or edit Japanese | `skill:unslop` |
 | Write docs, PR descriptions, or commit messages | `skill:technical-writing` |
 | Restate the last answer in plain language | `skill:bro` |
 | Build or update a project driver and feature map | `skill:create-verification-skill` or `skill:maintain-verification-skill` |
