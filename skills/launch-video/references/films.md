@@ -2,6 +2,27 @@
 
 The first eight are finished films. The ninth is a discussion about making them. These are notes from sampled frames and listening windows. Times are approximate landmarks, not an edit decision list. Use the links to study the originals. The **Try** paragraphs are suggestions for a different product.
 
+## Direct from a reference
+
+Start with the moment that has to work. A viewer might need to recognize a result inside the tool that made it, follow an action across a change of scale or hear a change of voice. Choose a lead film for that moment. Use a second or third film only for a specific decision the lead leaves open. The interview in study 9 is a rehearsal guide.
+
+1. **Watch the join.** Play a few seconds before and after the change at normal speed. Follow one detail with the sound off. Listen again for the cut, breath or change in level. For a new link, record the same evidence. If playback fails, use the notes below or supplied frames and say which parts you could verify. A thumbnail cannot establish movement. Captions cannot establish sound.
+2. **Give the technique a job.** Record the source and time beside the affected beat. Separate what you saw and heard from your interpretation. Describe what the viewer follows into the new shot, where it lands and what they learn. Design original imagery, words and music. Keep reference footage out of the export.
+3. **Test the transition in motion.** For a render, play a short cut with the real capture and temporary sound before finishing the sequence. For a board, show the entry, change and exit with timing. If the brief calls for flight, let a foreground edge pass the lens while the destination approaches from depth. A zoom on successive stills leaves the viewer outside each scene.
+4. **Compare the export.** Replay the same passage and your cut at viewing size. Mute both. Can the eye follow the detail through the change? Listen for what makes the result audible. If the effect competes with the action, move it earlier or let it settle. Check that the last frame of the move leaves the result readable.
+
+### Worked example: a conversation becomes a document
+
+A recording app needs to connect a human exchange to a readable note. Keep the conversation in view until the recording control takes over. These are choices for the new film. The source times refer to the studies below.
+
+| Reference and observation | Original shot and sound | Check at the cut |
+| --- | --- | --- |
+| [Surface, opening](https://www.youtube.com/watch?v=fm6VQgCkj20&t=4s). The waterfall fills the frame, then appears inside the working display. | Pull back from the active recording control to reveal its place in the full app. Let the processing sound end as the note appears. | The control stays identifiable and the actual result appears in the capture. |
+| [OneDrive, 16–30 s](https://www.youtube.com/watch?v=DzXBdc8Dfmg&t=16s). A translucent pointer crosses from the interface through an abstract space toward the files. | Carry a glass bead from the sound motif to the record button. Land a short note on the real state change. | The bead clears the label and never obscures the response. |
+| [Chimera, 17–25 s](https://www.youtube.com/watch?v=InsqQFUWyXI&t=17s). A single circle holds a face and a changing field of color. | Hold the conversation inside a lens as a ribbon of sound crosses it. Leave a pause before the product name. | The shared outline survives the change. The ribbon reads as editorial art, separate from recorded product behavior. |
+
+Use the same test with a quieter brief. For a voice comparison, hold the frame through the breath as in study 4. For hardware, follow the same edge through rotation as in study 5. Drop a technique if removing it makes the demonstration clearer.
+
 ## 1. Reveal the instrument through the work
 
 [Microsoft Surface · Surface Laptop Ultra | Stepping into the future](https://www.youtube.com/watch?v=fm6VQgCkj20) · 82 s

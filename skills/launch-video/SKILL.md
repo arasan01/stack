@@ -21,7 +21,7 @@ Write one sentence in the viewer's words. Sketch two different openings, such as
 
 ## Choose a direction
 
-Read the matching sections of [the nine film studies](references/films.md) for shot and sound cues. Choose one organizing idea. Borrow a second technique only if it solves a specific transition.
+[Study the references](references/films.md#direct-from-a-reference) before boarding. Watch relevant passages from two or three films. Follow the brief if it names a specific film.
 
 | What must come across? | Start here | What holds the film together? |
 | --- | --- | --- |
@@ -31,7 +31,7 @@ Read the matching sections of [the nine film studies](references/films.md) for s
 | A voice, sound or performance | 4 Eleven v4 or 7 Chimera | Follow the breath or pass a line from host to sample |
 | Credibility of a live interaction | 9 Y Combinator | Show the constraint and response in a continuous view |
 
-For new references, inspect actual frames and sound where available. Log time, visible change, audible cue, interpretation and what to try. Separate observation from inference and disclose gaps. Design original shots, words and music.
+Choose one idea to carry through the film. Mark the source time, movement, sound cue and intended effect on the relevant beat. Distinguish playback from notes. Disclose gaps.
 
 Define the look in shootable terms. Pick a focal object, scale, lighting direction, palette, type hierarchy, movement rule and sound perspective. State what stays still. Prove the look on the hardest frame at delivery size. A busy backdrop behind a small result usually needs lower contrast or less motion.
 
@@ -61,18 +61,33 @@ Read [the worked scripts and timed board](references/board.md) when turning a br
 3. Capture or sketch each available state. Pair the frame with in/out times, viewer question, framing, start and end positions, source, sound and the cue for the next shot. Show both sides of a decisive change. Tie each cut to gaze, motion, shape, sound or a deliberate break.
 4. Play the frames at their planned durations with temporary sound. Remove a beat and check what becomes unclear. Cut redundant beats. If the proof is rushed, drop a secondary claim before speeding up the action.
 
+## Soundtrack
+
+Respect silence. Keep voice, product sound, effects and music separate. Sync subtitles to speech.
+
+### Japanese narration
+
+Use [Irodori-TTS](../ketchup-video/narration.md#set-up-once). Fit one WAV per line to the film.
+
+### Effects and music
+
+Start with [procedural audio](references/music.md#build-the-procedural-pass). Sync cues to frames.
+
+### Optional score
+
+Try [ACE Music V1 Flash](references/music.md#optional-local-source--ace-music-v1-flash) locally if a performance helps and resources allow.
+
 ## Produce the cut
 
 Use the project's editor or renderer. Keep captures, editable timeline, stems and exports separate. Write new outputs to a fresh work area. Never overwrite originals. For a runnable timing study see [the loop example](scripts/loop.py). It illustrates one fictional release, with its own art direction.
 
 - Capture the real product at the target scale with clean demo data and handles on both sides. Record a full take before inserts. For hardware, lock exposure and axis across the wide view, touch and response. For UI, let the pointer arrive, act and clear the result. For code animation, derive each state from frame time, including pauses.
 - Cut the primary action first. Match the proof frame to the board before adding type, light, transitions or texture. For vertical versions, recompose the focal area, caption lines and action around platform overlays. Check actual phone size.
-- For new effects and music, start with [procedural audio](references/music.md). Keep precise cues tied to picture. Try a local ACE Music V1 Flash music bed only if the arrangement benefits and the machine has headroom. Keep speech, product sound, effects and music independently adjustable. Respect silence. Time subtitles to the final take.
 - Export in the requested format. A common web default is H.264 MP4, yuv420p, constant frame rate matching the footage, fast start and AAC when sound is present. Omit the audio stream for silent delivery.
 
 ## Watch the export
 
-Decode the file. Check dimensions, duration, frame rate, audio streams and the first and last frames. Play through every transition at normal speed. Check for clipped text, missing glyphs, black flashes, drift, clicks and buried speech. Watch muted for comprehension and listen without the picture for pacing. For sound-led products, ensure the muted view signals what to listen for. Check reduced motion when requested.
+Compare the key transition with its reference at speed. Decode the file. Check dimensions, duration, frame rate, audio streams and the first and last frames. Play through every transition at normal speed. Check for clipped text, missing glyphs, black flashes, drift, clicks and buried speech. Watch muted for comprehension and listen without the picture for pacing. For sound-led products, ensure the muted view signals what to listen for. Check reduced motion when requested.
 
 If the destination has a size cap, keep the master and [check the smaller copy](references/showcase.md#check-the-copy-people-will-watch) at its actual dimensions.
 
