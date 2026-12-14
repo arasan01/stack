@@ -2,7 +2,9 @@
 
 This file is the release changelog, with one `## <version> - <title>` entry per release, newest first.
 
-## 1.7.1 - clarify when to read arasan01-mode
+## 1.7.2 - synchronize package versions
+
+- Align the OMP marketplace version with the package and plugin manifests. Version 1.7.1 did not pass package validation.
 
 - The [arasan01-mode](skills/arasan01-mode/SKILL.md) description now asks agents to read it before starting a task or using other skills.
 
