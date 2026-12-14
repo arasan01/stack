@@ -22,7 +22,7 @@ function fixture(mutate = () => {}) {
   const root = mkdtempSync(join(tmpdir(), "omp-invariants-"));
   fixtures.push(root);
   skill(root, "good", "");
-  skill(root, "principle-good", "hide: true\n");
+  skill(root, "principle-good", "");
   mutate(root);
   return root;
 }
@@ -38,13 +38,8 @@ describe("static skill and package invariants", () => {
     expect(() => agentSkills(join(root, "skills"))).toThrow(/contains legacy disable-model-invocation key/);
   });
 
-  test("a principle leaf missing native visibility metadata fails", () => {
-    const root = fixture((r) => skill(r, "principle-visible", ""));
-    expect(() => agentSkills(join(root, "skills"))).toThrow(/hide: true/);
-  });
-
   test("a principle leaf carrying disable-model-invocation fails", () => {
-    const root = fixture((r) => skill(r, "principle-dead", "hide: true\ndisable-model-invocation: true\n"));
+    const root = fixture((r) => skill(r, "principle-dead", "disable-model-invocation: true\n"));
     expect(() => agentSkills(join(root, "skills"))).toThrow(/contains legacy disable-model-invocation key/);
   });
 

@@ -1,7 +1,6 @@
 ---
 name: principle-foundational-thinking
 description: "Apply before writing logic. Choose core types and data structures, identify who can change the data, and order work by actual dependencies."
-hide: true
 ---
 
 # Foundational Thinking

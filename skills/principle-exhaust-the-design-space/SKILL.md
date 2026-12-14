@@ -1,7 +1,6 @@
 ---
 name: principle-exhaust-the-design-space
 description: "Apply when no precedent settles a novel interaction or architecture choice and a trial can distinguish the alternatives. Compare two or three competing prototypes before committing to a design."
-hide: true
 ---
 
 # Exhaust the Design Space

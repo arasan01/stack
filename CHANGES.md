@@ -2,6 +2,10 @@
 
 This file is the release changelog, with one `## <version> - <title>` entry per release, newest first.
 
+## 1.7.5 - make principles and interface design workflows discoverable in OMP
+
+- OMP now lists these skills so `skill://` reads can find them by name. Codex still requires explicit selection.
+
 ## 1.7.4 - tolerate Plugin Creator display changes
 
 - Ignore uploader details and the plugin icon when checking saved copies and planning ZIP updates. Continue verifying the entire release ZIP, hooks, skills and their assets.

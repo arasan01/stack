@@ -1,7 +1,6 @@
 ---
 name: principle-sequence-verifiable-units
 description: "Group work into independently verifiable changes for sweeps, migrations, and stacked commits or PRs."
-hide: true
 ---
 
 # Sequence work into verifiable units

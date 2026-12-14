@@ -1,7 +1,6 @@
 ---
 name: interface-design-workflow-review-preview
 description: "Package and verify a working HTML preview with its reference and layout comparison. Share it for review and record explicit approval before a new visual direction replaces production UI."
-hide: true
 ---
 
 # Review an HTML preview

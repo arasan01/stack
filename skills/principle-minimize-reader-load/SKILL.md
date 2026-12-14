@@ -1,7 +1,6 @@
 ---
 name: principle-minimize-reader-load
 description: "Apply when code is hard to trace. Remove indirection that hides where a value comes from and narrow the scope of mutable state."
-hide: true
 ---
 
 # Minimize Reader Load

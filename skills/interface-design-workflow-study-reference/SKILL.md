@@ -1,7 +1,6 @@
 ---
 name: interface-design-workflow-study-reference
 description: "Study a design reference before sketching or implementation. Operate a comparable worked example, read its source, and use the parts of its design that fit the new task. Research live products without changing them."
-hide: true
 ---
 
 # Study a design reference
