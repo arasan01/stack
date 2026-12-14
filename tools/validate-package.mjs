@@ -322,11 +322,9 @@ function validateOpenCodePackage(root, pkg) {
       throw new Error(`OpenCode context file is empty: ${path}`);
     }
   }
-  for (const name of ["@opencode/plugin", "yaml"]) {
-    const version = pkg.dependencies?.[name];
-    if (typeof version !== "string" || !version.trim()) {
-      throw new Error(`package.json: missing OpenCode runtime dependency "${name}"`);
-    }
+  const yaml = pkg.dependencies?.yaml;
+  if (typeof yaml !== "string" || !yaml.trim()) {
+    throw new Error('package.json: missing OpenCode runtime dependency "yaml"');
   }
 }
 

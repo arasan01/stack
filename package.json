@@ -36,7 +36,6 @@
     "test:smoke:opencode": "bun tools/opencode-smoke.mjs"
   },
   "dependencies": {
-    "@opencode/plugin": "2.5.1",
     "yaml": "^2.7.0"
   },
   "devDependencies": {

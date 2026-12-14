@@ -1,7 +1,6 @@
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { Plugin, Skill } from "@opencode/plugin";
 import { internalSkill, parseFrontmatter } from "./frontmatter.js";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -29,10 +28,10 @@ async function readSkills() {
     });
     if (source === null) return null;
     return {
-      id: Skill.ID.make(id),
-      name: Skill.Name.make(id),
+      id,
+      name: id,
       description: source.description,
-      path: Skill.Info.fields.path.make(path),
+      path,
       content: source.body.trim(),
       autoinvoke: !internalSkill.test(id),
     };
@@ -55,7 +54,7 @@ async function readContext(name) {
 const reviewerSystem = "Review only the assigned change. Do not edit, run commands, or delegate. Lead with findings in order of impact. Cite the file and line, triggering conditions, and observable consequence for each finding. Distinguish regressions from pre-existing issues. If you find no defects, say so. Report any evidence you could not inspect.";
 const reviewerTools = new Set(["read", "glob", "grep", "skill"]);
 
-export default Plugin.define({
+export default {
   id: "arasan01.stack",
   async setup(ctx) {
     const [skills, common, main, reviewer, compaction, ...agents] = await Promise.all([
@@ -116,4 +115,4 @@ export default Plugin.define({
       event.system.push({ type: "text", text: compaction });
     });
   },
-});
+};

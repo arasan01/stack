@@ -37,7 +37,7 @@ function createPackageFixture(mutate = () => {}) {
         version: "0.10.0",
         type: "module",
         exports: { ".": "./opencode/index.js" },
-        dependencies: { "@opencode/plugin": "2.5.1", yaml: "^2.8.0" },
+        dependencies: { yaml: "^2.8.0" },
         omp: {
           extensions: ["./omp/index.ts"],
         },
@@ -163,12 +163,12 @@ describe("OMP package validation and boundary checks", () => {
     expect(() => validateAll(root)).toThrow(/OpenCode/);
   });
 
-  test.each(["@opencode/plugin", "yaml"])("rejects a dev-only OpenCode dependency: %s", dependency => {
+  test("rejects yaml as a dev-only OpenCode dependency", () => {
     const root = createPackageFixture();
     const path = join(root, "package.json");
     const pkg = JSON.parse(readFileSync(path, "utf8"));
-    pkg.devDependencies = { [dependency]: pkg.dependencies[dependency] };
-    delete pkg.dependencies[dependency];
+    pkg.devDependencies = { yaml: pkg.dependencies.yaml };
+    delete pkg.dependencies.yaml;
     writeFileSync(path, JSON.stringify(pkg));
     expect(() => validateAll(root)).toThrow(/OpenCode/);
   });
