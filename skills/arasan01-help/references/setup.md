@@ -35,6 +35,8 @@ Plugin Creator と Python 3.9 以降を使います。配布元を確認した Z
 
 現行版の取得には `get_owned_plugin_archive` を使い、`release_id` を省きます。結果の `plugin` と `release` を1つの JSON オブジェクトとして `before.json` または `after.json` に保存します。同じ応答の `download_url` から取得したアーカイブを `before.tar.gz` または `after.tar.gz` に保存します。URL は記録しません。
 
+配布 ZIP のハッシュと内容はすべて検証します。保存後の照合と次回の同期では、Plugin Creator が変更することのある作者情報（`author`、`developerName`）、アイコンの参照（`logo`、`composerIcon`）、`assets/stack-icon.png` の差分を無視します。更新時にこのアイコンは配布版で上書きされる場合があります。スキル内の画像やフックは引き続き照合します。
+
 Plugin Creator は ZIP にないファイルを保持します。スクリプトは ZIP 内の `release-index.json` で旧版と照合し、削除が必要なパスを `delete_paths` に列挙します。生成された互換マニフェストは削除しません。削除指定に対応しない環境では、削除を省いて更新しないでください。
 
 ### ブラウザで操作する

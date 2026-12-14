@@ -11,7 +11,8 @@ from zipfile import BadZipFile, ZipFile, is_zipfile
 
 INDEX = "skills/arasan01-help/references/release-index.json"
 COMPAT = ".codex-plugin/plugin.json"
-REQUIRED = {"plugin.json", "hooks/hooks.json", "assets/stack-icon.png",
+ICON = "assets/stack-icon.png"
+REQUIRED = {"plugin.json", "hooks/hooks.json", ICON,
             "skills/arasan01-help/SKILL.md", "skills/arasan01-mode/SKILL.md",
             "skills/arasan01-help/scripts/stack_zip.py"}
 
@@ -117,7 +118,7 @@ def snapshot(state, path, target):
     files = read_files(path)
     manifest = json.loads(files["plugin.json"])
     require(manifest["name"] == "stack" and manifest["version"] == plugin["version"]
-            and REQUIRED - {"skills/arasan01-help/scripts/stack_zip.py"} <= files.keys(),
+            and REQUIRED - {ICON, "skills/arasan01-help/scripts/stack_zip.py"} <= files.keys(),
             "wrong or incomplete Stack archive")
     return files
 
@@ -128,15 +129,24 @@ def text_bytes(path, data):
     return data
 
 
+def comparable_ui(ui):
+    return {k: v for k, v in ui.items() if k not in {"developerName", "logo", "composerIcon"}}
+
+
+def comparable_manifest(data):
+    manifest = json.loads(data)
+    manifest.pop("author", None)
+    ext = manifest["extensions"]["com.openai"]
+    ext["interface"] = comparable_ui(ext["interface"])
+    return manifest
+
+
 def check_saved(files, expected):
-    different = sorted(p for p in (files.keys() | expected.keys()) - {COMPAT, "plugin.json"}
+    different = sorted(p for p in (files.keys() | expected.keys()) - {COMPAT, "plugin.json", ICON}
                        if p not in files or p not in expected
                        or text_bytes(p, files[p]) != text_bytes(p, expected[p]))
     require(not different, f"file mismatch: {different}")
-    actual, wanted = (json.loads(data["plugin.json"]) for data in (files, expected))
-    # Plugin Creator can supply the account's author on import.
-    if "author" not in wanted:
-        actual.pop("author", None)
+    actual, wanted = (comparable_manifest(data["plugin.json"]) for data in (files, expected))
     require(actual == wanted, "saved plugin.json differs")
     check_settings(files, wanted)
     if COMPAT in files:
@@ -156,19 +166,16 @@ def check_settings(files, target):
             and current["$schema"] == target["$schema"]
             and current["description"] == target["description"] and settings["hooks"] == ext["hooks"],
             "custom manifest settings")
-    old_ui = settings.get("interface", {})
-    publishers = {"arasan01", "Workspace upload", current.get("author", {}).get("name")}
-    require(old_ui.keys() <= ext["interface"].keys() and old_ui.get("developerName", "arasan01") in publishers
-            and all(old_ui.get(k, v) == v for k, v in ext["interface"].items() if k != "developerName"),
-            "custom interface settings")
+    old_ui = comparable_ui(settings.get("interface", {}))
+    target_ui = comparable_ui(ext["interface"])
+    require(old_ui.items() <= target_ui.items(), "custom interface settings")
     if COMPAT in files:
         legacy = json.loads(files[COMPAT])
-        ui = legacy["interface"]
+        ui = comparable_ui(legacy["interface"])
         require(legacy.keys() <= {"name", "version", "hooks", "skills", "description", "author", "interface", "keywords"}
                 and legacy.get("description") == current["description"]
-                and ui.get("developerName") in publishers and ui.get("displayName") == "stack" and ui.get("longDescription") == current["description"]
+                and ui.get("displayName") == "stack" and ui.get("longDescription") == current["description"]
                 and ui.get("shortDescription") in (current["description"], ext["interface"]["shortDescription"])
-                and all(ui.get(k, v) == v for k, v in ext["interface"].items() if k in ("logo", "composerIcon"))
                 and legacy["name"] == "stack" and legacy["version"] == current["version"]
                 and legacy.get("skills") == "./skills" and legacy.get("hooks") == ext["hooks"]
                 and not legacy.get("keywords") and not ui.get("defaultPrompt")
@@ -197,7 +204,7 @@ def plan(mode, archive, pages, state=None, current=None):
         return dict(result, action="noop", skills=check_saved(old, files))
     check_settings(old, manifest)
     delete, conflicts = [], []
-    for path in sorted(old.keys() - {"plugin.json", COMPAT, INDEX}):
+    for path in sorted(old.keys() - {"plugin.json", COMPAT, INDEX, ICON}):
         known = previous.get(path, [])
         if path not in files:
             if digest(old[path]) in known:

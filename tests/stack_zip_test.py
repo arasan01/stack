@@ -42,6 +42,7 @@ class Update(unittest.TestCase):
         self.version = self.manifest["version"]
         self.files = {path: Path(path).read_bytes() for path in stack.REQUIRED}
         self.files["skills/kept/data"] = b"new"
+        self.files["skills/kept/example.png"] = b"image"
         self.old = dict(self.files)
         self.old["skills/kept/data"] = b"old"
         self.old["skills/retired/example"] = b"retired"
@@ -210,9 +211,48 @@ class Update(unittest.TestCase):
     def test_crlf_text_and_changed_binary(self):
         self.old["hooks/hooks.json"] = self.old["hooks/hooks.json"].replace(b"\n", b"\r\n")
         self.assertEqual(self.plan()["action"], "update_plugin")
-        self.old["assets/stack-icon.png"] += b"\r\n"
+        self.old["skills/kept/example.png"] += b"\r\n"
         with self.assertRaises(ValueError):
             self.plan()
+
+    def test_creator_metadata_and_icon_do_not_block_verify_or_sync(self):
+        plan = self.plan()
+        receipt = dict(self.after["plugin"], release_id="after", status="updated")
+        manifest = json.loads(self.files["plugin.json"])
+        manifest["author"] = {"name": "Workspace member"}
+        ui = manifest["extensions"]["com.openai"]["interface"]
+        ui.update(developerName="Workspace member", logo="./other.png")
+        del ui["composerIcon"]
+        compat = dict(name="stack", version=self.version, hooks="./hooks/hooks.json",
+                      description=manifest["description"], skills="./skills",
+                      interface=dict(ui, longDescription=manifest["description"],
+                                     developerName="Uploader", composerIcon="./generated.png"))
+        files = dict(self.files)
+        files["plugin.json"] = json.dumps(manifest).encode()
+        files[stack.COMPAT] = json.dumps(compat).encode()
+        pages = [{"plugins": [self.after["plugin"]], "next_cursor": None}]
+        for icon in (None, b"reencoded"):
+            if icon is None:
+                del files["assets/stack-icon.png"]
+            else:
+                files["assets/stack-icon.png"] = icon
+            saved = self.stored(files)
+            self.assertEqual(stack.verify(plan, receipt, self.after, saved), 2)
+            self.assertEqual(stack.plan("sync", self.zip, pages, self.after, saved)["action"], "noop")
+        for path in ("hooks/hooks.json", "skills/kept/example.png", "skills/kept/data"):
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                stack.verify(plan, receipt, self.after, self.stored({**files, path: b"changed"}))
+        compat["interface"]["defaultPrompt"] = "unexpected"
+        files[stack.COMPAT] = json.dumps(compat).encode()
+        with self.assertRaises(ValueError):
+            stack.verify(plan, receipt, self.after, self.stored(files))
+
+    def test_update_accepts_display_changes(self):
+        m = json.loads(self.old["plugin.json"])
+        m["extensions"]["com.openai"]["interface"].update(developerName="Uploader", logo="other.png")
+        self.old["plugin.json"] = json.dumps(m).encode()
+        self.old["assets/stack-icon.png"] = b"custom"
+        self.assertEqual(self.plan()["action"], "update_plugin")
 
     def test_preserve_edits(self):
         for path in ["skills/retired/example", "skills/kept/data", "skills/my-file"]:
