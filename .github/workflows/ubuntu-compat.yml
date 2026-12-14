@@ -53,6 +53,28 @@ jobs:
           file package/bin/*
       - uses: arasan01/setup-darling@eda7de4230e3e8bb738ee3b7a952de45f7bbba45 # v1.0.0
         if: matrix.os == 'darwin'
+      - name: Prepare macOS Git and Node
+        if: matrix.os == 'darwin'
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL https://github.com/desktop/dugite-native/releases/download/v2.56.1-1/dugite-native-v2.56.1-43cd244-macOS-x64.tar.gz -o git.tgz
+          curl -fsSL https://nodejs.org/dist/v22.23.2/node-v22.23.2-darwin-x64.tar.gz -o node.tgz
+          sha256sum -c <<'SUMS'
+          4522e2bdcc52c8f205f5fe561d337a24fa0a16d190ac47eb85fcc09a5fdb9da4  git.tgz
+          58e99022c2ff89395576cc7fd4d98cea24bb68081475d5f88b801ee8729fb026  node.tgz
+          SUMS
+          mkdir git node
+          tar -xzf git.tgz -C git
+          tar -xzf node.tgz -C node --strip-components=1
+          guest="/Volumes/SystemRoot$RUNNER_TEMP"
+          cat > darwin-bun <<EOF
+          #!/bin/sh
+          export PATH="$guest/git/bin:$guest/node/bin:\$PATH"
+          export GIT_EXEC_PATH="$guest/git/libexec/git-core"
+          export GIT_TEMPLATE_DIR="$guest/git/share/git-core/templates"
+          exec "$guest/package/bin/bun" "\$@"
+          EOF
+          chmod +x darwin-bun
       - uses: arasan01/setup-wine@3a3109306ee0204eefa8201362814f9061e52f5f # v1.0.0
         if: matrix.os == 'win32'
         with:
@@ -68,7 +90,25 @@ jobs:
           console.log('Verified target runtime');
           JS
           if [[ $TARGET == darwin ]]; then
-            guest=(darling shell "/Volumes/SystemRoot$RUNNER_TEMP/package/bin/bun")
+            guest=(darling shell "/Volumes/SystemRoot$RUNNER_TEMP/darwin-bun")
+            cat >> "$probe" <<'JS'
+          for (const cmd of [["git", "--version"], ["node", "-p", "process.platform"]]) {
+            const result = Bun.spawnSync(cmd, { stderr: "inherit" });
+            console.log(cmd[0], result.exitCode, result.stdout.toString());
+            if (!result.success) process.exit(1);
+          }
+          import fs from "node:fs";
+          const root = fs.mkdtempSync("/tmp/perm-");
+          fs.mkdirSync(root + "/sealed");
+          fs.writeFileSync(root + "/sealed/file", "");
+          fs.chmodSync(root + "/sealed", 0);
+          for (const path of ["sealed/file", "sealed/.."]) {
+            try { fs.statSync(root + "/" + path); console.log(path, "accessible"); }
+            catch (error) { console.log(path, error.code); }
+          }
+          fs.chmodSync(root + "/sealed", 0o700);
+          fs.rmSync(root, { recursive: true });
+          JS
             probe="/Volumes/SystemRoot$probe"
           else
             guest=(wine "$RUNNER_TEMP/package/bin/bun.exe")
