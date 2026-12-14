@@ -24,6 +24,15 @@ const repoRoot = fileURLToPath(new URL("..", import.meta.url));
 const skillsDir = join(repoRoot, "skills");
 
 describe("shared Agent Skills tree", () => {
+  test("skill entry points keep Japanese text in separate user guides", () => {
+    const mixed = agentSkills(skillsDir).filter(({ name }) =>
+      /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u.test(
+        readFileSync(join(skillsDir, name, "SKILL.md"), "utf8")
+      )
+    );
+    expect(mixed.map(({ name }) => name)).toEqual([]);
+  });
+
   test("OMP lists the entry points and their referenced principles and workflows", () => {
     const skills = agentSkills(skillsDir);
     const pub = publicSkills(skillsDir);
