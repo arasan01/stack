@@ -34,7 +34,7 @@ Allow npm to run the CLI's `postinstall` script. If `opencode` 2.5.1 is already 
 
 The runner starts a private OpenCode server and a local OpenAI-compatible endpoint on loopback. It uses a temporary home, configuration, data directory, and project. Only the local provider is enabled. The check needs no account or paid model.
 
-The server must load this checkout as `arasan01.stack`. The runner checks every skill ID, source path, and automatic invocation policy, plus the `architect` and `comment-sicko` subagents. It activates `arasan01-mode` in a fresh session and checks that the model request contains the skill body and the startup instructions for mode and UI work. It checks the reply in the session context, requests compaction, and verifies the summary instructions and mode guidance on the next turn.
+The server must load this checkout as `arasan01.stack`. The runner checks every skill ID, source path, and automatic invocation policy, plus the `architect` and `comment-sicko` subagents. It activates `arasan01-mode` in a fresh session and checks that the model request contains the skill body and the startup instructions for mode and UI work. After manual compaction, it checks that the original request remains in session history, activates `resume`, and verifies that the model receives the recovery instructions and the correct session ID.
 
 The runner allows edits, shell commands, and delegation globally, then inspects the tools in the model request for stack's default `reviewer` subagent. It expects `read` and `skill` but no `edit`, `patch`, `write`, `shell`, or `subagent`. It checks tool availability without executing a shell command.
 

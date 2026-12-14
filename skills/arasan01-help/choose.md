@@ -10,6 +10,7 @@ Recommend the narrowest skill that fits. For a broader task, use `skill:arasan01
 | Trace current code, explain a decision, or teach both together | `skill:how`, `skill:why`, or `skill:teach` |
 | Read public Twitter/X posts, threads, replies or profiles | `skill:twitter` |
 | Resume a topic across sessions | `skill:recall` |
+| Continue the current conversation after compaction | `skill:resume` |
 | Catch up on this chat in text or a subtitled video (narrated in Japanese) | `skill:ketchup` or `skill:ketchup-video` |
 | Script, storyboard, or render a product introduction or release demo | [`skill:launch-video`](../launch-video/SKILL.md) |
 | Compare designs before implementation | `skill:architect` |

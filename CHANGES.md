@@ -2,6 +2,11 @@
 
 This file is the release changelog, with one `## <version> - <title>` entry per release, newest first.
 
+## 1.10.0 - resume the current task after compaction
+
+- Use `skill:resume` to check the original request, later corrections and unfinished work in the current conversation. Use `skill:recall` for work across sessions.
+- OMP and OpenCode now remind the main agent to use `resume` once after each compaction.
+
 ## 1.9.0 - use stack in OpenCode v2
 
 - Use the OpenCode setup prompt in the README to load stack skills and the `architect`, `comment-sicko` and read-only `reviewer` subagents. If you already have a `reviewer`, set `options.reviewer` to `false` to keep its definition.
