@@ -14,7 +14,7 @@ jobs:
   compatibility:
     name: ${{ matrix.layer }} / ${{ matrix.os }} Bun
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: ${{ matrix.minutes }}
     defaults:
       run:
         shell: bash
@@ -23,17 +23,19 @@ jobs:
       matrix:
         include:
           - layer: Darling
+            minutes: 180
             os: darwin
             archive: bun-darwin-x64-baseline
             integrity: OSfsTZstc898HHElhU4NccaBGOSSDn5VfahiVTnidZ9B/+wb7WTyfZJaBeJcfjwJ9H2W9uTh2TGtl3UfcXgV9g==
           - layer: Wine
+            minutes: 25
             os: win32
             archive: bun-windows-x64-baseline
             integrity: uIjLUC1S9DWgICzuoMba7vurBJnBruE4S5CxnvmZkdqWVXRzx1Rgu636HoH+k0qeaQCFh3jeG3JQ1y6fRHv0sw==
     env:
       TARGET: ${{ matrix.os }}
       WINEDEBUG: -all,err+all
-      WINEDLLOVERRIDES: mscoree,mshtml=
+      WINEDLLOVERRIDES: powershell.exe=n;mshtml=
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -53,29 +55,17 @@ jobs:
           tar -xzf bun.tgz
           file package/bin/*
           sudo apt-get update -qq
-      - name: Install Darling and check Darwin shell
+      - name: Build Darling from pinned master
         if: matrix.os == 'darwin'
-        working-directory: ${{ runner.temp }}
+        run: bash tools/ci/build-darling.sh
+      - name: Check Darwin shell
+        if: matrix.os == 'darwin'
         run: |
-          curl -fsSL https://github.com/darlinghq/darling/releases/download/v0.1.20260608/debs_20260608.zip -o darling.zip
-          echo '27469ef3932da2e91dd7fb34b70e3628a3e54b7af9fb5480051f44af35eca1fd  darling.zip' | sha256sum -c -
-          unzip -q darling.zip
-          sudo apt-get install -y --no-install-recommends ./debs_*/*.deb
-          timeout 60 darling shell uname -s
+          timeout -k 5 60 darling shell uname -s
           echo "GUEST_BUN=darling shell /Volumes/SystemRoot$RUNNER_TEMP/package/bin/bun" >> "$GITHUB_ENV"
-      - name: Install Wine and MinGit
+      - name: Install Wine 12, MinGit, du, Node and PowerShell
         if: matrix.os == 'win32'
-        working-directory: ${{ runner.temp }}
-        run: |
-          sudo apt-get install -y --no-install-recommends wine64
-          curl -fsSL https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2/MinGit-2.56.1.2-64-bit.zip -o git.zip
-          echo 'e9a9cad9be796c049d2bf709aadb728d85615011675b8e0c67548bda66f30d28  git.zip' | sha256sum -c -
-          unzip -q git.zip -d mingit
-          export WINEPATH="Z:${RUNNER_TEMP//\//\\}\\mingit\\cmd"
-          echo "WINEPATH=$WINEPATH" >> "$GITHUB_ENV"
-          /usr/lib/wine/wine64 --version
-          timeout 60 /usr/lib/wine/wine64 cmd /c ver
-          echo "GUEST_BUN=/usr/lib/wine/wine64 $RUNNER_TEMP/package/bin/bun.exe" >> "$GITHUB_ENV"
+        run: bash tools/ci/setup-wine.sh
       - name: Verify target platform and checkout
         id: runtime
         run: |
@@ -93,9 +83,14 @@ jobs:
       - name: Worktree audit
         run: |
           read -ra guest <<< "$GUEST_BUN"
-          timeout -k 5s 240s "${guest[@]}" test --timeout 30000 tests/worktree-audit.test.mjs
+          timeout -k 5s 900s "${guest[@]}" test --timeout 90000 tests/worktree-audit.test.mjs
       - name: Hooks and subprocess safety
         if: ${{ !cancelled() && steps.runtime.outcome == 'success' }}
         run: |
-          read -ra guest <<< "$GUEST_BUN"
-          timeout -k 5s 120s "${guest[@]}" test --timeout 30000 tests/omp-smoke.test.mjs
+          if [[ $TARGET == win32 ]]; then
+            # PowerShell's ConsoleHost needs a terminal even when Bun captures its output.
+            timeout -k 5s 120s script -qefc 'wine "$RUNNER_TEMP/package/bin/bun.exe" test --timeout 90000 tests/omp-smoke.test.mjs' /dev/null
+          else
+            read -ra guest <<< "$GUEST_BUN"
+            timeout -k 5s 120s "${guest[@]}" test --timeout 30000 tests/omp-smoke.test.mjs
+          fi
