@@ -1,6 +1,6 @@
 # Project workflows
 
-The parent owns the plan, native task list and outcome. Track later decisions with the original requirements. Workers stop at their assigned artifact or verdict. Without a task tool, follow the playbook directly.
+The parent owns the plan, outcome, and native task list when available. Track later decisions with the original requirements. Workers stop at their assigned artifact or verdict. Without a task-tracking tool, follow the playbook directly.
 
 ## Project scope
 

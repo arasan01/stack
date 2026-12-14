@@ -6,7 +6,6 @@ import { fileURLToPath } from "node:url";
 
 import {
   agentSkills,
-  parseFrontmatter,
   publicSkills,
   syncVersion,
   validateAgentDefinitions,
@@ -37,6 +36,8 @@ function createPackageFixture(mutate = () => {}) {
         name: "stack",
         version: "0.10.0",
         type: "module",
+        exports: { ".": "./opencode/index.js" },
+        dependencies: { yaml: "^2.8.0" },
         omp: {
           extensions: ["./omp/index.ts"],
         },
@@ -66,6 +67,11 @@ function createPackageFixture(mutate = () => {}) {
   }));
   mkdirSync(join(root, "omp"), { recursive: true });
   writeFileSync(join(root, "omp", "index.ts"), "export default function() {}\n");
+  mkdirSync(join(root, "opencode/context"), { recursive: true });
+  writeFileSync(join(root, "opencode", "index.js"), "export default async function() { return {}; }\n");
+  for (const name of ["common", "main", "reviewer", "compaction"]) {
+    writeFileSync(join(root, "opencode/context", `${name}.md`), `# ${name}\n`);
+  }
 
   mkdirSync(join(root, "skills", "good-skill"), { recursive: true });
   writeFileSync(
@@ -82,10 +88,12 @@ function createPackageFixture(mutate = () => {}) {
   mkdirSync(join(root, "skills/principle-good/agents"));
   writeFileSync(join(root, "skills/principle-good/agents/openai.yaml"), "policy:\n  allow_implicit_invocation: false\n");
   mkdirSync(join(root, "agents"), { recursive: true });
-  writeFileSync(
-    join(root, "agents", "comment-sicko.md"),
-    "---\nname: comment-sicko\ndescription: Semantic specialist agent.\n---\n\n# Specialist\n",
-  );
+  for (const name of ["architect", "comment-sicko"]) {
+    writeFileSync(
+      join(root, "agents", `${name}.md`),
+      `---\nname: ${name}\ndescription: Semantic specialist agent.\n---\n\n# Specialist\n`,
+    );
+  }
 
   mutate(root);
   return root;
@@ -96,7 +104,7 @@ describe("OMP package validation and boundary checks", () => {
     const result = validateAll(repoRoot);
     expect(result.skillsCount).toBeGreaterThan(50);
     expect(result.publicSkillsCount).toBeGreaterThan(30);
-    expect(result.agentsCount).toBeGreaterThanOrEqual(1);
+    expect(result.agentsCount).toBeGreaterThanOrEqual(2);
   });
 
   test.each([undefined, "Other"])("rejects a ZIP category of %s", category => {
@@ -113,7 +121,56 @@ describe("OMP package validation and boundary checks", () => {
     const result = validateAll(root);
     expect(result.skillsCount).toBe(2);
     expect(result.publicSkillsCount).toBe(2);
-    expect(result.agentsCount).toBe(1);
+    expect(result.agentsCount).toBe(2);
+  });
+
+  test.each(["architect", "comment-sicko"])("only full validation requires agents/%s.md", name => {
+    const root = createPackageFixture();
+    const path = join(root, "agents", `${name}.md`);
+    rmSync(path);
+    expect(validateOmpPackage(root).name).toBe("stack");
+    expect(() => validateAll(root)).toThrow(path);
+  });
+
+  test("rejects a missing OpenCode root export", () => {
+    const root = createPackageFixture();
+    const path = join(root, "package.json");
+    const pkg = JSON.parse(readFileSync(path, "utf8"));
+    delete pkg.exports["."];
+    writeFileSync(path, JSON.stringify(pkg));
+    expect(() => validateAll(root)).toThrow(/OpenCode/);
+  });
+
+  test("rejects a missing OpenCode entry file", () => {
+    const root = createPackageFixture();
+    rmSync(join(root, "opencode/index.js"));
+    expect(() => validateAll(root)).toThrow(/OpenCode/);
+  });
+
+  test("only full validation rejects blank OpenCode context", () => {
+    const root = createPackageFixture();
+    const path = join(root, "opencode/context/reviewer.md");
+    writeFileSync(path, " \n");
+    expect(validateOmpPackage(root).name).toBe("stack");
+    expect(() => validateAll(root)).toThrow(path);
+  });
+
+  test("rejects an OpenCode entry symlink outside the package", () => {
+    const root = createPackageFixture();
+    const entry = join(root, "opencode/index.js");
+    rmSync(entry);
+    symlinkSync(join(repoRoot, "opencode/index.js"), entry);
+    expect(() => validateAll(root)).toThrow(/OpenCode/);
+  });
+
+  test("rejects yaml as a dev-only OpenCode dependency", () => {
+    const root = createPackageFixture();
+    const path = join(root, "package.json");
+    const pkg = JSON.parse(readFileSync(path, "utf8"));
+    pkg.devDependencies = { yaml: pkg.dependencies.yaml };
+    delete pkg.dependencies.yaml;
+    writeFileSync(path, JSON.stringify(pkg));
+    expect(() => validateAll(root)).toThrow(/OpenCode/);
   });
 
   test("a release updates both plugin versions and the OMP catalog together", () => {
@@ -174,7 +231,8 @@ describe("OMP package validation and boundary checks", () => {
 
   test("extension-free package passes with a metadata-only omp manifest", () => {
     const root = createPackageFixture((r) => {
-      const pkg = { name: "stack", version: "0.10.0", omp: {} };
+      const pkg = JSON.parse(readFileSync(join(r, "package.json"), "utf8"));
+      pkg.omp = {};
       writeFileSync(join(r, "package.json"), JSON.stringify(pkg));
       rmSync(join(r, "omp"), { recursive: true });
     });
@@ -183,7 +241,8 @@ describe("OMP package validation and boundary checks", () => {
 
   test("extension-free package passes with an empty extension list", () => {
     const root = createPackageFixture((r) => {
-      const pkg = { name: "stack", version: "0.10.0", omp: { extensions: [] } };
+      const pkg = JSON.parse(readFileSync(join(r, "package.json"), "utf8"));
+      pkg.omp.extensions = [];
       writeFileSync(join(r, "package.json"), JSON.stringify(pkg));
       rmSync(join(r, "omp"), { recursive: true });
     });

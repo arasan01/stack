@@ -37,7 +37,7 @@ Use `scripts/log.sh <logfile> <phase> <decision> <why> <evidence> <result>` to a
 
 Log decisions and checkpoints, not every action. Record which approach you chose, completed units and their verification results, changes of approach or reverts and their causes, blockers you found, and checks you fixed. For a run with a repeated loop, log one row per iteration. Skip minor or self-evident actions.
 
-A run is one agent conversation, including later turns and any summary of the conversation. A pickup, a replacement agent, a new chat, or a switch between OMP and Codex starts a new run. In the first evidence cell for a new log, include the host and a nonprivate run label alongside the evidence.
+A run is one agent conversation, including later turns and any summary of the conversation. A pickup, a replacement agent, a new chat, or a change of host starts a new run. In the first evidence cell for a new log, include the host and a nonprivate run label alongside the evidence.
 
 If a run adds to a log with existing rows, use phase `start` for the first row you add. Also use `start` for the first row you add after another run's `start` row. If you return to the log in a later turn, read the last rows before you append anything to see whether another run has written to it. In the `start` row, give the `ts` range of the preceding rows you did not write in this run. Identify the current host and run in its evidence cell. Do not use phase `start` for any other purpose.
 
@@ -59,7 +59,7 @@ Before handoff, compare this run's rows with its conversation and tool results. 
 - For OMP, use `history://<id>` or `archive.transcript` in `eval` with the current session ID when available.
 - For Codex desktop or CLI, use the visible conversation and any thread or tool results the host exposes for this run.
 
-When a task spans both hosts, use authorized records from either host to check a handoff. Distinguish prior evidence from checks performed in this run. Do not expand the audit to other runs or workspaces. Never guess history paths, scan private stores, parse session JSONL, or copy raw conversations between hosts.
+When a task spans hosts, check the handoff against authorized records from each. For OpenCode, use `skill:recall` to locate the relevant session. Distinguish prior evidence from checks performed in this run. Do not expand the audit to other runs or workspaces. Never guess history paths, scan private stores, parse session JSONL, or copy raw conversations between hosts.
 
 Start at each of this run's `start` rows, or the first row if this run created the log. Stop each range before another run's `start` row or at the end of the log. Check the following:
 
@@ -84,7 +84,7 @@ Give the log path and end with an "Attention" section. Identify the actual revie
 
 ## Reviewing the trail
 
-Read the log in order and follow the evidence references to spot-check entries. For a requested review across runs, use both OMP and Codex records where supported and authorized. Attribute each finding to its run and report missing coverage by host. GitHub displays a committed TSV file as a table. To display the table in a terminal, run `column -s$'\t' -t decisions.tsv`.
+Read the log in order and follow the evidence references to spot-check entries. For a requested review across runs, use records from each host where supported and authorized. Attribute each finding to its run and report missing coverage by host. GitHub displays a committed TSV file as a table. To display the table in a terminal, run `column -s$'\t' -t decisions.tsv`.
 
 ## Composing this skill
 

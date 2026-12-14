@@ -8,6 +8,16 @@
 https://github.com/arasan01/stack/blob/main/skills/arasan01-help/references/setup-omp.md に従って、今の OMP プロファイルをセットアップしてください。導入状況を調べ、足りない必須プラグインを導入し、導入済みの全ユーザープラグインを更新してください。未導入の推奨プラグインは希望を聞かず、備考で紹介するだけにしてください。
 ```
 
+[設定例（omp-config.yml）](omp-config.yml) を参考に、プロファイルの `config.yml` を編集できます。
+
+### OpenCode v2
+
+```text
+https://github.com/arasan01/stack/blob/main/skills/arasan01-help/references/setup-opencode.md に従って、OpenCode v2 に stack と外部スキルの yomiyasu、imozuru を導入してください。外部スキルは未導入なら OpenCode 専用にし、共有先にあれば更新せずそのまま使ってください。それ以外の導入済みの対象は同じ配布元から更新し、無効化やバージョン固定、手元の変更は維持してください。他のプラグインやスキルは変更せず、reviewer の登録と各スキルの読み込みを確認して結果を教えてください。
+```
+
+[ローカル版を試す](skills/arasan01-help/references/setup-opencode.md#開発中のチェックアウトを使う)
+
 ### ChatGPT Work / Codex
 
 ```text

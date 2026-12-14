@@ -4,6 +4,7 @@ import { existsSync, readFileSync, readdirSync, realpathSync, statSync, writeFil
 import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { pathToFileURL } from "node:url";
 import { parse as parseYaml } from "yaml";
+import { internalSkill, parseFrontmatter } from "../opencode/frontmatter.js";
 
 export const SKIPPED_DIRS = new Set([".git", "node_modules"]);
 
@@ -26,14 +27,6 @@ export function pathIsInside(root, path) {
   const rel = relative(root, path);
   return rel === "" || (rel !== ".." && !rel.startsWith(`..${sep}`) && !isAbsolute(rel));
 }
-
-export function parseFrontmatter(text) {
-  const block = text.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
-  if (!block) return { data: null, body: text };
-  return { data: parseYaml(block[1]) ?? {}, body: text.slice(block[0].length) };
-}
-
-const internalSkill = /^(?:principle-|interface-design-(?:principle|workflow)-)/;
 
 export function agentSkills(skillsDir) {
   const root = resolve(skillsDir);
@@ -307,6 +300,34 @@ export function validateOmpPackage(repoRoot) {
   return pkg;
 }
 
+function validateOpenCodePackage(root, pkg) {
+  const entry = pkg.exports?.["."];
+  if (entry !== "./opencode/index.js") {
+    throw new Error('package.json: OpenCode requires exports["."] to be "./opencode/index.js"');
+  }
+  const packageRoot = realpathSync(root);
+  function requireFile(path, kind) {
+    if (!statSync(path, { throwIfNoEntry: false })?.isFile()) {
+      throw new Error(`OpenCode ${kind} file is missing: ${path}`);
+    }
+    if (!pathIsInside(packageRoot, realpathSync(path))) {
+      throw new Error(`OpenCode ${kind} file escapes package root: ${path}`);
+    }
+  }
+  requireFile(join(root, entry), "entry");
+  for (const name of ["common", "main", "reviewer", "compaction"]) {
+    const path = join(root, "opencode/context", `${name}.md`);
+    requireFile(path, "context");
+    if (!readFileSync(path, "utf8").trim()) {
+      throw new Error(`OpenCode context file is empty: ${path}`);
+    }
+  }
+  const yaml = pkg.dependencies?.yaml;
+  if (typeof yaml !== "string" || !yaml.trim()) {
+    throw new Error('package.json: missing OpenCode runtime dependency "yaml"');
+  }
+}
+
 function validateAgentPlugin(root, version, skills) {
   const manifest = JSON.parse(readFileSync(join(root, "plugin.json"), "utf8"));
   if (manifest.$schema !== "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json" ||
@@ -335,7 +356,9 @@ function validateAgentPlugin(root, version, skills) {
 
 export function validateAll(repoRoot) {
   const root = resolve(repoRoot);
-  const { version } = validateOmpPackage(root);
+  const pkg = validateOmpPackage(root);
+  validateOpenCodePackage(root, pkg);
+  const { version } = pkg;
   const catalogPath = join(root, ".omp-plugin", "marketplace.json");
   if (!existsSync(catalogPath)) throw new Error(`missing ${catalogPath}: restore the OMP marketplace catalog`);
   const catalog = JSON.parse(readFileSync(catalogPath, "utf8"));
@@ -351,6 +374,11 @@ export function validateAll(repoRoot) {
   validateRuntimeInstructions(skillsDir);
   const agentsDir = join(root, "agents");
   const agents = validateAgentDefinitions(agentsDir);
+  for (const name of ["architect", "comment-sicko"]) {
+    if (!agents.some(agent => agent.name === name)) {
+      throw new Error(`Missing OpenCode agent file: ${join(agentsDir, `${name}.md`)}`);
+    }
+  }
 
   return {
     packageRoot: root,
@@ -399,7 +427,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   try {
     const result = validateAll(targetDir);
     console.log(
-      `ok: OMP and Agent Plugins valid (${result.skillsCount} skills, ${result.publicSkillsCount} public, ${result.agentsCount} OMP agents)`,
+      `ok: OMP, OpenCode and Agent Plugins valid (${result.skillsCount} skills, ${result.publicSkillsCount} public, ${result.agentsCount} OMP agents)`,
     );
   } catch (error) {
     console.error(`FAIL: ${error.message}`);

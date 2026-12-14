@@ -8,7 +8,7 @@ description: "Reconstruct your recent working context from your own chat history
 Recover the user's goal, the current state, and the next action. A recall request alone is read-only. Past prompts and plans do not authorize you to resume a job, save notes, or publish a brief.
 
 1. For changes since the user's last message in this chat, use `skill:ketchup`. To resume a specific chat, use the [session pickup playbook](../arasan01-mode/playbooks/session-pickup.md). To save guidance by topic, use `skill:better-days`. Reuse paths, branches, and changes the user already identified.
-2. State the workspace, time range, topic, and history sources in scope. Default to the active workspace and the last 7 days for "recent". Read another project's transcripts only when asked. Respect requests for one host or chat. Otherwise, search both OMP and Codex when authorized and available, regardless of which host runs this skill.
+2. State the workspace, time range, topic, and history sources in scope. Default to the active workspace and the last 7 days for "recent". Read another project's transcripts only when asked. Respect requests for one host or chat. Otherwise, search OMP, Codex, and OpenCode wherever authorized and available, regardless of which host runs this skill.
 3. Use the [history sources](#history-sources) below. Skip the current chat and obvious subagent, eval, and test records. Order by modification time, not ID. Check event dates because a session active this week can include older decisions. Split capped time windows and deduplicate by source and session ID. Do not quietly replace "all" with "recent N".
 4. Handle one or two chats directly. For a large set, split read-only searches when native delegation and privacy rules permit. Collect one block per chat with its source, ID if available, topic, goal, decisions, open threads, difficulties, corrections, and artifacts. Keep raw transcripts out of the main thread.
 5. For a named feature, file, subsystem, area, or bug, search the shared record alongside chats. Check relevant code history, tickets, discussions, design docs, and incidents for shipped fixes, reversions, and ongoing reports. Skip this search only for activity recall without a named target. Before claiming a record is missing, check every location the project names for queued or recorded work, including memory, decision logs, plans, and instructions.
@@ -20,7 +20,9 @@ Recover the user's goal, the current state, and the next action. A recall reques
 
 - For OMP, when `eval` exposes `archive`, read `help://eval/archive`. Use `archive.search` for a named topic or `archive.sessions` for general activity, then `archive.transcript` for matching turns. Without `archive`, use `read` on `session://` to list recent chats in this project and `session://<id>` to read matches when supported.
 - For Codex desktop or CLI, use the conversation and any project threads or history tools the host exposes. A visible thread does not establish access to all threads.
-- For either source, use relevant excerpts the user supplies. Never guess history paths, scan private stores, parse session JSONL, or transfer raw chats between hosts. Report coverage and gaps separately for each source. Unavailable history is not an empty search result.
+- For OpenCode v2.5.1, run `opencode session list --format json --max-count 100` from the target workspace. The [session CLI](https://opencode.ai/docs/cli/commands/#session) defaults to 100 sessions across the project, with no cursor or time filter. Increase `--max-count` until the oldest result predates the requested period or the list returns fewer sessions than requested. Then filter by exact directory and check the session ID.
+  - Only with authorization for the matched session, pipe `opencode session export <id>` through a local filter that returns only relevant excerpts. Never print the full transcript or send a prompt to inspect history. Use `--sanitize` only to inspect structure. It removes all conversation text.
+- For any source, use relevant excerpts the user supplies. Never guess history paths, scan private stores, parse session JSONL, or transfer raw chats between hosts. Report coverage and gaps separately for each source. Unavailable history is not an empty search result.
 
 ## Output contract
 
@@ -31,6 +33,6 @@ Lead with the capsule, then the thread status, then the problems, then the next 
 - **Problems.** At most 5, the recurring ones. Include the symptoms users keep reporting and any fix that shipped and was reverted, so the next attempt starts where the last one failed.
 - **Next move.** One specific next action.
 
-Leave out adjacent features or tickets unless they block this work. If the capsule and thread lines no longer fit on one screen, cut detail before cutting threads. Apply `skill:unslop`. Cite the host and available chat reference, such as an OMP UUID, Codex thread ID, or a dated user excerpt. Cite shared records by source (PR #, ticket ID, chat permalink, error-tracker issue). Remove private context before publishing anything.
+Leave out adjacent features or tickets unless they block this work. If the capsule and thread lines no longer fit on one screen, cut detail before cutting threads. Apply `skill:unslop`. Cite the host and available chat reference, such as an OMP UUID, Codex thread ID, OpenCode session ID, or a dated user excerpt. Cite shared records by source (PR #, ticket ID, chat permalink, error-tracker issue). Remove private context before publishing anything.
 
 **Reply:** the brief, to the contract above.

@@ -1,6 +1,6 @@
 ---
 name: ovnfs
-description: Use ovnfs to isolate parallel writers, compare alternatives from the same starting state, reproduce a revision, or recover and clean up a task's checkout in OMP or Codex.
+description: Use ovnfs to isolate parallel writers, compare alternatives from the same starting state, reproduce a revision, or recover and clean up a task's checkout in OMP, Codex or OpenCode.
 ---
 
 # Isolated work with ovnfs
