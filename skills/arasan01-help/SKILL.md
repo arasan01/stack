@@ -17,7 +17,7 @@ Read the skill or playbook that answers the question. Lead with the answer, then
 
 Read only the setup guide for the requested host: [OMP](references/setup-omp.md) or [ChatGPT Work / Codex](references/setup-chatgpt.md). ChatGPT Work and Codex share a personal stack plugin when the account and workspace match. Never install a second copy from a Codex marketplace to fix a missing session entry. Honor requests for stack alone on any host.
 
-For the OMP README setup only, install or update stack, yomiyasu and imozuru. Inventory the current profile on every run and update all installed user plugins, including AWS. Add other tools only on request. Skip preference questions about optional tools and scheduling. Only configure a schedule or apply the OMP base configuration on explicit request. A question does not authorize installation, hook trust, or edits to settings or `AGENTS.md`.
+For OMP setup, inspect the current profile and decide per plugin whether to install, update or leave it unchanged. Install missing required plugins and update all installed user plugins unless the user narrows the scope. Mention missing recommendations only in a brief note with the results. Do not ask about them or install them without an explicit request. Preserve existing settings and schedules. A question does not authorize installation, hook trust, or edits to settings or `AGENTS.md`.
 
 For questions about optional features, use the relevant source:
 

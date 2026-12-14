@@ -91,7 +91,7 @@ See [verification](verification.md#check-changed-skill-behavior) for the loading
 
 ## Configuration and dependencies
 
-The README setup keeps the current profile's settings. The [optional OMP configuration procedure](../skills/arasan01-help/references/setup-omp.md#omp-に環境全体のセットアップと更新を依頼する) requires separate approval before replacing the profile's configuration with [arasan01's settings](../config.yml).
+[OMP setup](../skills/arasan01-help/references/setup-omp.md) preserves the current profile's settings. It installs missing required plugins, updates installed user plugins and lists optional additions in the results without prompting.
 
 Dependencies vary by workflow:
 

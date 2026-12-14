@@ -5,7 +5,7 @@
 ### Oh My Pi（OMP）
 
 ```text
-https://github.com/arasan01/stack/blob/main/skills/arasan01-help/references/setup-omp.md の「README の依頼を受けたら」に従って、今の OMP プロファイルに stack、yomiyasu、imozuru を導入・更新してください。導入済みの全ユーザープラグインも更新し、既存の設定は保ってください。
+https://github.com/arasan01/stack/blob/main/skills/arasan01-help/references/setup-omp.md に従って、今の OMP プロファイルをセットアップしてください。導入状況を調べ、足りない必須プラグインを導入し、導入済みの全ユーザープラグインを更新してください。未導入の推奨プラグインは希望を聞かず、備考で紹介するだけにしてください。
 ```
 
 ### ChatGPT Work / Codex
