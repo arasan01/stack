@@ -31,7 +31,7 @@ For longer work, outline the approach and share meaningful developments at natur
 
 ## Native operations
 
-Follow the active host's permissions and [OMP](references/omp-tools.md) or [Codex](references/codex-tools.md) instructions. Resolve `skill:name` through that host. Read each required skill before using it. Resume the calling step when a helper refers back here.
+Follow the active host's permissions and instructions: [OMP](references/omp-tools.md), [Codex](references/codex-tools.md), or [OpenCode v2](references/opencode-tools.md). Resolve `skill:name` through that host. Read each required skill before using it. Resume the calling step when a helper refers back here.
 
 For a second working directory, parallel writers with overlapping files, or a disposable revision check, use `skill:ovnfs` before creating, integrating or removing checkouts. Keep ordinary edits in the assigned workspace.
 

@@ -1,10 +1,10 @@
 # stack reference
 
-Start with [arasan01-help](../skills/arasan01-help/SKILL.md) for setup on [OMP](../skills/arasan01-help/references/setup-omp.md) or [ChatGPT Work / Codex](../skills/arasan01-help/references/setup-chatgpt.md) and [your first request](../skills/arasan01-help/references/recipes.md#最初の相談と作業依頼).
+Start with [arasan01-help](../skills/arasan01-help/SKILL.md) for setup on [OMP](../skills/arasan01-help/references/setup-omp.md), [OpenCode v2](../skills/arasan01-help/references/setup-opencode.md), or [ChatGPT Work / Codex](../skills/arasan01-help/references/setup-chatgpt.md) and [your first request](../skills/arasan01-help/references/recipes.md#最初の相談と作業依頼).
 
 ## Skills
 
-`skill:name` is a logical ID in the shared [skills tree](../skills/), not a command. Oh My Pi (OMP), Codex CLI, and Codex in ChatGPT desktop each control discovery, available tools, permissions, and model selection.
+`skill:name` is a logical ID in the shared [skills tree](../skills/), not a command. Oh My Pi (OMP), OpenCode v2, Codex CLI, and Codex in ChatGPT desktop each control discovery, available tools, permissions, and model selection.
 
 | Skill ID | Use it when |
 | --- | --- |
@@ -52,6 +52,25 @@ Start with [arasan01-help](../skills/arasan01-help/SKILL.md) for setup on [OMP](
 | `skill:get-pr-comments` | fetch and summarize review comments from the active PR |
 | `skill:what-did-i-get-done` | summarize authored commits over a user-chosen period |
 
+## OpenCode v2
+
+The `arasan01.stack` [server plugin](https://opencode.ai/docs/build/plugins/server/) registers the shared skills under their original IDs and adds `architect` and `comment-sicko` as subagents. By default, it also supplies a read-only `reviewer` subagent. At runtime, stack exposes only `read`, `glob`, `grep`, and `skill` to this reviewer, subject to OpenCode permissions. It blocks edits, shell commands, and delegation even when global settings allow them.
+
+If you already have a `reviewer`, [set `options.reviewer` to `false` when installing stack](../skills/arasan01-help/references/setup-opencode.md#既存の-reviewer-を使う場合). OpenCode 2.5.1 applies your agent settings after plugin defaults. A custom `system` replaces the default prompt and uses native permissions, but an omitted `mode` can still inherit `subagent` instead of `primary`. Opting out preserves your definition and keeps the extra review criteria.
+
+The plugin reads its own instructions from `opencode/context/` at setup, not from OMP's `rules/` or Codex's `hooks/`. These instructions do not load skill bodies or grant permissions.
+
+| File | When OpenCode receives it |
+| --- | --- |
+| [common.md](../opencode/context/common.md) | Every agent turn, including delegated work |
+| [main.md](../opencode/context/main.md) | Only sessions without a parent, regardless of agent name |
+| [reviewer.md](../opencode/context/reviewer.md) | Only the agent named `reviewer`, whether supplied by stack or defined by you |
+| [compaction.md](../opencode/context/compaction.md) | Summary requests only |
+
+Mention `@arasan01-help` in a prompt or ask the agent to use the `skill` tool with `{"id":"arasan01-help"}`. Principles and interface design workflows set `autoinvoke` to `false`. OpenCode omits them from the model's advertised list but can still load them by ID if permitted.
+
+[OpenCode setup](../skills/arasan01-help/references/setup-opencode.md) covers the GitHub package, local development, updates, removal, and checks in a session.
+
 ## Codex CLI and ChatGPT desktop
 
 The marketplace entry in `.agents/plugins/marketplace.json` points to `./`. The root Agent Plugins 1.0.0 manifest, `plugin.json`, exposes the same `skills/` as OMP. Internal skills use `policy.allow_implicit_invocation: false` in their own `agents/openai.yaml`. This disables implicit selection. It does not hide them.
@@ -73,7 +92,7 @@ stack installs as a canonical OMP package at the repository root:
 
 ## Default session rules
 
-The [Working together section](../skills/arasan01-mode/SKILL.md#working-together) defines communication and collaboration for both OMP and Codex. The [arasan01-mode rule](../rules/arasan01-mode.md) asks OMP’s `main` agent to read the full skill. Playbook delegates follow [worker.md](../skills/arasan01-mode/worker.md) to the shared section and keep their assigned role. Directly launched agents without that brief receive no automatic instruction to read the section.
+The [Working together section](../skills/arasan01-mode/SKILL.md#working-together) defines communication and collaboration across hosts. The [arasan01-mode rule](../rules/arasan01-mode.md) asks OMP’s `main` agent to read the full skill. Playbook delegates follow [worker.md](../skills/arasan01-mode/worker.md) to the shared section and keep their assigned role. Directly launched OMP agents without that brief receive no automatic instruction to read the section.
 
 The [tool routing rule](../rules/tool-routing.md) applies to both main sessions and task agents. It selects dedicated tools for file and data operations and tells agents to switch tools when `bash` returns `Blocked:`. It does not change `bashInterceptor`.
 
@@ -107,7 +126,9 @@ Dependencies vary by workflow:
 ### Repository layout
 
 ```text
-package.json                 OMP package manifest
+package.json                 OMP package manifest and OpenCode server export
+opencode/index.js            OpenCode v2 server plugin
+omp-config.yml               OMP profile example only
 plugin.json                  Agent Plugins 1.0.0 manifest
 .agents/plugins/marketplace.json  Codex marketplace pointing to the root
 hooks/                       Codex session hook
@@ -123,4 +144,4 @@ assets/                      Diagrams and package icons
 
 ### Checks and verification
 
-[Verification](verification.md) distinguishes package checks, Codex host checks, and live OMP scenarios.
+[Verification](verification.md) covers package and host checks. [OpenCode setup](../skills/arasan01-help/references/setup-opencode.md#読み込みを確認する) explains how to check an installed plugin.

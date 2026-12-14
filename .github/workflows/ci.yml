@@ -78,6 +78,8 @@ jobs:
         run: |
           bun install --cwd tools/smoke --frozen-lockfile --ignore-scripts
           CODEX_BIN="$PWD/tools/smoke/node_modules/.bin/codex" bun run test:smoke:codex
+      - name: Verify plugin installation with OpenCode CLI on Linux
+        run: npm exec --yes --package=@opencode/cli@2.5.1 -- bun run test:smoke:opencode
 
   runtime-compatibility:
     needs: package-and-skills

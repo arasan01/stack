@@ -1,6 +1,6 @@
 # Verify stack
 
-Follow the setup guide for [OMP](../skills/arasan01-help/references/setup-omp.md) or [ChatGPT Work / Codex](../skills/arasan01-help/references/setup-chatgpt.md). Record the host and version with each result. An OMP trace does not qualify Codex CLI or ChatGPT desktop, and a CLI result does not qualify the desktop app.
+Follow the setup guide for [OMP](../skills/arasan01-help/references/setup-omp.md), [OpenCode](../skills/arasan01-help/references/setup-opencode.md), or [ChatGPT Work / Codex](../skills/arasan01-help/references/setup-chatgpt.md). Record the host and version with each result. A trace qualifies only the host you tested. A CLI result does not qualify a desktop app.
 
 Run the package checks before live model scenarios:
 
@@ -21,6 +21,26 @@ Use a disposable project and an isolated profile where available. Test the revis
 | Hook delivery | Compare new sessions with and without the trusted `SessionStart` hook and no project fallback. Inspect the delivered context for the instruction to load `skill:arasan01-mode` and, for UI work, `skill:human-interface-design`. Separate the host's trust record from changes made by the hook itself. The hook must not edit settings or project files. |
 | Skill use | In separate fresh sessions, request a plan and a UI review without naming skills. Look for actual reads of `skill:arasan01-mode` and, for the review, `skill:human-interface-design`. Check that neither request changed the fixture. Hook output alone does not prove either read. |
 | Optional fallback | With the hook disabled, use only the [project instruction](../skills/arasan01-help/references/setup-chatgpt.md#codex-で自動で使う場合) in a disposable `AGENTS.md`. Repeat the UI case. Attribute the instruction to the project, not the hook. |
+
+## Check OpenCode 2.5.1
+
+On pull requests and pushes to `main`, Ubuntu CI runs the OpenCode check alongside the Codex CLI check. After installing the root dependencies, run the same command locally without a global OpenCode installation:
+
+```sh
+npm exec --yes --package=@opencode/cli@2.5.1 -- bun run test:smoke:opencode
+```
+
+Allow npm to run the CLI's `postinstall` script. If `opencode` 2.5.1 is already on `PATH`, run `bun run test:smoke:opencode` directly.
+
+The runner starts a private OpenCode server and a local OpenAI-compatible endpoint on loopback. It uses a temporary home, configuration, data directory, and project. Only the local provider is enabled. The check needs no account or paid model.
+
+The server must load this checkout as `arasan01.stack`. The runner checks every skill ID, source path, and automatic invocation policy, plus the `architect` and `comment-sicko` subagents. It activates `arasan01-mode` in a fresh session and checks that the model request contains the skill body and the startup instructions for mode and UI work. It checks the reply in the session context, requests compaction, and verifies the summary instructions and mode guidance on the next turn.
+
+The runner allows edits, shell commands, and delegation globally, then inspects the tools in the model request for stack's default `reviewer` subagent. It expects `read` and `skill` but no `edit`, `patch`, `write`, `shell`, or `subagent`. It checks tool availability without executing a shell command.
+
+The runner checks that a `reviewer` subagent with a custom `system` keeps its prompt and shell access. With `options.reviewer` set to `false`, a user-defined `reviewer` without a `mode` must remain `primary`. The runner also compares instructions for a top-level session, an ordinary child, and a `reviewer` child. Only `reviewer` should receive the extra review criteria.
+
+The runner cancels the check after 30 seconds and removes the temporary profile on exit. A pass demonstrates delivery to the model, not whether a model chooses to load skills or follows their instructions.
 
 ## Check OMP discovery
 

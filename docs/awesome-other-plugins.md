@@ -2,9 +2,11 @@
 
 [OMP のセットアップ](../skills/arasan01-help/references/setup-omp.md#readme-の依頼を受けたら)には日本語の推敲用の [yomiyasu](https://github.com/nanaism/yomiyasu) と資料調査用の [imozuru](https://github.com/MaryCache/imozuru) が必要です。どちらも stack とは別に導入します。
 
+[OpenCode v2 のセットアップ](../skills/arasan01-help/references/setup-opencode.md#外部スキルを導入更新する)でも `yomiyasu` と `imozuru` を使います。「stack だけ」の場合はどちらも対象外です。未導入なら配布元のアーカイブから OpenCode のユーザー設定内の `skills/` に配置します。共有先にあればそのまま使います。`skills@1.11.0` は `-g -a opencode --copy` でも Codex などと共有する `~/.agents/skills/` に書き込むため、共有先の変更を依頼された場合だけ使います。下の一括更新手順は OpenCode には適用しません。
+
 ChatGPT Work と Codex の個人版は[共通の導入・更新手順](../skills/arasan01-help/references/setup-chatgpt.md)を使います。Codex で以下の手順を使うのは外部ツールを依頼された場合だけです。stack と旧版の pstack は対象から外します。
 
-初回も定期実行も、変更前に現在のプロファイルを調べます。下の表を各ツールに適用してください。AWS 以外のプラグインも同じ扱いです。
+OMP と Codex では、初回も定期実行も、変更前に現在のプロファイルを調べます。下の表を各ツールに適用してください。AWS 以外のプラグインも同じ扱いです。
 
 | 実行前の状態 | 実行すること |
 |---|---|

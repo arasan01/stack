@@ -2,6 +2,12 @@
 
 This file is the release changelog, with one `## <version> - <title>` entry per release, newest first.
 
+## 1.9.0 - use stack in OpenCode v2
+
+- Use the OpenCode setup prompt in the README to load stack skills and the `architect`, `comment-sicko` and read-only `reviewer` subagents. If you already have a `reviewer`, set `options.reviewer` to `false` to keep its definition.
+- OpenCode now receives separate instructions for main sessions, subagents and compaction without loading OMP rules.
+- The OMP configuration example is now `omp-config.yml`. Keep the name `config.yml` in your OMP profile.
+
 ## 1.8.0 - share ovnfs workflows across OMP and Codex
 
 - Use `skill:ovnfs` to compare alternatives, isolate parallel edits and reproduce failures without disturbing local changes. It replaces the Git worktree audit and cleanup guide.

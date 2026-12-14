@@ -14,7 +14,6 @@ import { fileURLToPath } from "node:url";
 
 import {
   agentSkills,
-  parseFrontmatter,
   publicSkills,
   validateProsePaths,
   validateSkillsTree,

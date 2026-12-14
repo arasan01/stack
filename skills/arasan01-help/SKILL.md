@@ -5,7 +5,7 @@ description: "Start here for stack. Use skill:arasan01-help for installation, up
 
 # arasan01-help
 
-[OMP setup](references/setup-omp.md) · [ChatGPT Work / Codex setup](references/setup-chatgpt.md) · [Example requests](references/recipes.md) · [Skills and default rules](https://github.com/arasan01/stack/blob/main/docs/reference.md)
+[OMP setup](references/setup-omp.md) · [OpenCode v2 setup](references/setup-opencode.md) · [ChatGPT Work / Codex setup](references/setup-chatgpt.md) · [Example requests](references/recipes.md) · [Skills and default rules](https://github.com/arasan01/stack/blob/main/docs/reference.md)
 
 Help the user choose a workflow and draft a request they can send, even if they do not know the skill name.
 
@@ -15,7 +15,9 @@ Read the skill or playbook that answers the question. Lead with the answer, then
 
 ## Get set up
 
-Read only the setup guide for the requested host: [OMP](references/setup-omp.md) or [ChatGPT Work / Codex](references/setup-chatgpt.md). ChatGPT Work and Codex share a personal stack plugin when the account and workspace match. Never install a second copy from a Codex marketplace to fix a missing session entry. Honor requests for stack alone on any host.
+Read only the setup guide for the requested host: [OMP](references/setup-omp.md), [OpenCode v2](references/setup-opencode.md), or [ChatGPT Work / Codex](references/setup-chatgpt.md). ChatGPT Work and Codex share a personal stack plugin when the account and workspace match. Never install a second copy from a Codex marketplace to fix a missing session entry. Honor requests for stack alone on any host.
+
+For a full OpenCode v2 setup, include stack and the external skills `yomiyasu` and `imozuru`. For stack alone, skip both external skills. Distinguish the global GitHub package from a local plugin directory. Preserve pins and disabled entries. Check plugin registration separately from loading a skill in a session.
 
 For OMP setup, inspect the current profile and decide per plugin whether to install, update or leave it unchanged. Install missing required plugins and update all installed user plugins unless the user narrows the scope. Mention missing recommendations only in a brief note with the results. Do not ask about them or install them without an explicit request. Preserve existing settings and schedules. A question does not authorize installation, hook trust, or edits to settings or `AGENTS.md`.
 
@@ -24,7 +26,7 @@ For questions about optional features, use the relevant source:
 - [External tools](https://github.com/arasan01/stack/blob/main/docs/awesome-other-plugins.md) lists the sources and installation commands for each host.
 - [Development and verification](https://github.com/arasan01/stack/blob/main/docs/verification.md) covers testing a checkout rather than updating a user profile.
 
-`skill:name` identifies a skill, not a command. When OMP skill commands are enabled, start a user prompt with `/skill:name`. Otherwise, or in Codex, ask for the skill by name in plain language. In Codex, distinguish installing the plugin from trusting its optional `SessionStart` hook. The hook supplies an instruction to load skills, not their contents.
+`skill:name` identifies a skill, not a command. When OMP skill commands are enabled, start a user prompt with `/skill:name`. In OpenCode v2, mention `@arasan01-help` to load this skill. You can also ask for a skill by name in plain language. In Codex, distinguish installing the plugin from trusting its optional `SessionStart` hook. The hook supplies an instruction to load skills, not their contents.
 
 Use the host's available tools, permissions, and model settings. For OMP, see the [native operations reference](../arasan01-mode/references/omp-tools.md), `modelRoles`, agent settings, and `task.agentModelOverrides`. For cost questions, explain which workers and reviews the task needs. There is no separate stack budget.
 
@@ -57,6 +59,6 @@ Use the [general principles index](../arasan01-mode/SKILL.md#principles) for eng
 
 ## Make stack my own
 
-- `skill:better-days` proposes changes from recent work. It saves only after approval. New personal skills go in `~/.agents/skills/better-days-<topic>/`. Only an explicit request to contribute a skill upstream starts a version bump and PR for `arasan01/stack`.
+- `skill:better-days` proposes changes from recent work. It saves only after you approve the edits and paths. Existing skills stay in place, including shared skills. New `better-days-<topic>/` skills go in OMP's configured personal directory, `~/.agents/skills/` for Codex, or the active OpenCode global skills directory (normally `~/.config/opencode/skills/`). Only an explicit request to contribute a skill upstream starts a version bump and PR for `arasan01/stack`.
 - `skill:correct` starts with mistakes agents keep making. `skill:no-prose` starts with instructions already in the repository. It replaces enforceable rules with checks and compares blinded results with and without the remaining text. For an audit only, ask for findings without edits.
 - Use the [authoring playbook](../arasan01-mode/playbooks/authoring-a-skill.md) to write a skill and [Eval](../arasan01-mode/playbooks/eval.md) to compare its behavior with the original. Keep skill fixes separate from unrelated feature changes.

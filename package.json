@@ -1,8 +1,8 @@
 {
   "name": "stack",
   "private": true,
-  "version": "1.8.0",
-  "description": "Engineering workflows, skills and principles for Oh My Pi and Codex.",
+  "version": "1.9.0",
+  "description": "Engineering workflows, skills and principles for Oh My Pi, Codex and OpenCode.",
   "author": {
     "name": "arasan01",
     "url": "https://github.com/arasan01"
@@ -11,10 +11,14 @@
   "repository": "https://github.com/arasan01/stack",
   "license": "MIT",
   "type": "module",
+  "exports": {
+    ".": "./opencode/index.js"
+  },
   "keywords": [
     "omp-package",
     "stack",
     "oh-my-pi",
+    "opencode",
     "skills",
     "workflows",
     "principles",
@@ -28,10 +32,14 @@
     "test": "bun test tests/",
     "test:unit": "bun test tests/",
     "test:smoke": "bun tools/omp-smoke.mjs",
-    "test:smoke:codex": "bun tools/codex-smoke.mjs"
+    "test:smoke:codex": "bun tools/codex-smoke.mjs",
+    "test:smoke:opencode": "bun tools/opencode-smoke.mjs"
+  },
+  "dependencies": {
+    "@opencode/plugin": "2.5.1",
+    "yaml": "^2.7.0"
   },
   "devDependencies": {
-    "@oh-my-pi/pi-natives": "18.13.2",
-    "yaml": "^2.7.0"
+    "@oh-my-pi/pi-natives": "18.13.2"
   }
 }

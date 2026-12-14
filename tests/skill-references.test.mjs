@@ -25,6 +25,7 @@ const BUILT_IN_SLASH = new Set([
   "fleet",
   "add-dir",
   "resume",
+  "sessions",
   "review",
   "help",
   "stack",
