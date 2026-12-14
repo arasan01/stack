@@ -89,6 +89,55 @@ class Update(unittest.TestCase):
         with self.assertRaises(ValueError):
             stack.plan("sync", self.zip, empty, self.before, self.stored(self.old))
 
+    def test_workspace_create_and_readback(self):
+        inventory = dict(scope="WORKSPACE", ownership_confirmed=True, owned_stack=[])
+        plan = stack.plan("sync", self.zip, inventory)
+        self.assertEqual(plan["action"], "create_plugin")
+        self.assertEqual(plan["args"], {"archive": str(self.zip.resolve())})
+        self.after["plugin"].update(scope="WORKSPACE", workspace_id="team")
+        receipt = dict(self.after["plugin"], release_id="after", status="created")
+        saved = self.stored(self.files)
+        self.assertEqual(stack.verify(plan, receipt, self.after, saved), 2)
+        for change in [dict(scope="USER"), dict(workspace_id="other"), dict(discoverability="LISTED")]:
+            with self.assertRaises(ValueError):
+                stack.verify(plan, dict(receipt, **change), self.after, saved)
+        for bad in [{}, dict(inventory, ownership_confirmed=False), dict(inventory, scope="USER"),
+                    dict(inventory, owned_stack=[self.before["plugin"]]),
+                    dict(inventory, plugins=[]), dict(plugins=[], next_cursor=None)]:
+            with self.assertRaises(ValueError):
+                stack.plan("sync", self.zip, bad)
+        with self.assertRaises(ValueError):
+            stack.plan("update", self.zip, inventory)
+
+    def test_workspace_update_keeps_destination(self):
+        for state in (self.before, self.after):
+            state["plugin"].update(scope="WORKSPACE", workspace_id="team", discoverability="UNLISTED")
+        plugin = self.before["plugin"]
+        inventory = dict(scope="WORKSPACE", ownership_confirmed=True, owned_stack=[dict(plugin)])
+        read = stack.plan("sync", self.zip, inventory)
+        self.assertEqual(read["action"], "get_owned_plugin_archive")
+        self.assertEqual(read["args"]["plugin_id"], plugin["plugin_id"])
+        current = self.stored(self.old)
+        for change in [dict(workspace_id="other"), dict(discoverability="PRIVATE"),
+                       dict(plugin_id="plugins_other"), dict(scope="USER")]:
+            with self.assertRaises(ValueError):
+                stack.plan("sync", self.zip, inventory, dict(self.before, plugin=dict(plugin, **change)), current)
+        for matches in [[plugin, plugin], [dict(plugin, workspace_id="")], [dict(plugin, name="other")]]:
+            with self.assertRaises(ValueError):
+                stack.plan("sync", self.zip, dict(inventory, owned_stack=matches))
+        plan = stack.plan("sync", self.zip, inventory, self.before, current)
+        self.assertEqual(plan["action"], "update_plugin")
+        self.assertEqual(plan["args"]["delete_paths"], ["skills/retired/example"])
+        self.assertEqual(plan["args"]["expected_release_id"], "before")
+        receipt = dict(self.after["plugin"], release_id="after", status="updated")
+        saved = self.stored(self.files)
+        self.assertEqual(stack.verify(plan, receipt, self.after, saved), 2)
+        retry = dict(inventory, owned_stack=[self.after["plugin"]])
+        self.assertEqual(stack.plan("sync", self.zip, retry, self.after, saved)["action"], "noop")
+        self.after["plugin"]["workspace_id"] = "other"
+        with self.assertRaises(ValueError):
+            stack.verify(plan, dict(receipt, workspace_id="other"), self.after, saved)
+
     def test_create_and_wrong_intent(self):
         empty = [{"plugins": [], "next_cursor": None}]
         self.assertEqual(stack.plan("install", self.zip, empty)["action"], "create_plugin")

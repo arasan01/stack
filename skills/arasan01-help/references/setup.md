@@ -1,27 +1,37 @@
 # stack の導入と更新
 
-[ChatGPT Work / Codex](#chatgpt-work--codex) は同じアカウントの個人用プラグインを共有します。[Oh My Pi（OMP）](#omp-に-stack-だけを導入する) は OMP のマーケットプレイスを使います。
+[ChatGPT Work / Codex](#chatgpt-work--codex) は同じアカウント・同じ保存先のプラグインを共有します。[Oh My Pi（OMP）](#omp-に-stack-だけを導入する) は OMP のマーケットプレイスを使います。
 
 ## ChatGPT Work / Codex
 
-### 個人用の stack を ChatGPT に任せる
+### 自分用の stack を ChatGPT に任せる
 
 [README の ChatGPT Work / Codex 欄](https://github.com/arasan01/stack/blob/main/README.md#chatgpt-work--codex)から共通の依頼文をコピーして送ります。配布 ZIP は実行時に取得するため、事前のダウンロードは不要です。
 
-初回導入はアカウントごとに一度です。ChatGPT Work と Codex のどちらから依頼しても、同じ個人用の非公開プラグインを更新します。片方に表示されなくても、新しく登録せず、アカウントと読み込み元を確認します。
+Plugin Creator は選択中のワークスペースに非公開で新規作成します。ワークスペースを選択していない場合は個人アカウントに保存します。ChatGPT Work と Codex の片方に表示されない場合は、両方のアカウントと保存先を確認します。
 
-個人用の stack が0件なら新規導入し、1件なら同じ ID で更新します。同一版で内容が一致すれば変更せず、複数件ある場合や一覧が不完全な場合は停止します。旧版から廃止したファイルは、配布時の内容と一致するものだけを削除します。個別編集や出所の分からないファイルを検出した場合は、保存前に該当パスを報告します。
+同じ保存先で自分が作成した stack が 0 件なら新規作成し、1 件なら同じ ID で更新します。他の人が作成した共有版は対象外です。複数件ある場合や所有状況が不明な場合は保存しません。同一版で内容が一致すれば変更しません。旧版で廃止したファイルは配布時と一致するものだけを削除します。個別編集や出所不明のファイルは保存前に該当パスを報告します。
 
-### 個人版の実行手順
+### 自分用の実行手順
 
-[GitHub Releases の最新安定版](https://github.com/arasan01/stack/releases/latest)を使います。GitHub API では `GET /repos/arasan01/stack/releases/latest` の `tag_name` から先頭の `v` を除き、`assets` で対応する `stack-<バージョン>.zip` を選びます。1.6.1 以降が対象です。取得した ZIP の SHA-256 がそのアセットの `digest` と一致し、ルートの `plugin.json` の `name` が `stack`、`version` がタグの版と一致することを実行前に確認します。確認できない場合は保存せず、リリース URL と理由を報告します。
+[GitHub Releases の最新安定版](https://github.com/arasan01/stack/releases/latest)を使います。GitHub API では `GET /repos/arasan01/stack/releases/latest` の `tag_name` から先頭の `v` を除き、`assets` で対応する `stack-<バージョン>.zip` を選びます。取得した ZIP の SHA-256 がそのアセットの `digest` と一致し、ルートの `plugin.json` の `name` が `stack`、`version` がタグの版と一致することを実行前に確認します。確認できない場合は保存せず、リリース URL と理由を報告します。
 
 Plugin Creator と Python 3.9 以降を使います。配布元を確認した ZIP から `skills/arasan01-help/scripts/stack_zip.py` だけを一時ディレクトリに取り出します。以下では配布 ZIP を `stack.zip` と表記します。元の ZIP は変更しません。ツールが使えない場合やコマンドが失敗した場合は、処理を止めて理由を伝えます。
 
-1. `list_owned_personal_plugins(limit=50)` の `next_cursor` がなくなるまで全ページ取得します。各ページの `plugins` と `next_cursor` を含む結果を順に JSON 配列にして `pages.json` に保存します。取得に失敗したページを空の一覧で代用しません。
-2. `python3 stack_zip.py sync stack.zip pages.json > plan.json` を実行します。`action` が `get_owned_plugin_archive` の場合だけ、返された `args` で現行版を取得します。下記の形式で保存し、`python3 stack_zip.py sync stack.zip pages.json before.json before.tar.gz > plan.json` を実行します。更新だけを明示された場合は両コマンドの `sync` を `update` に、新規導入だけの場合は `install` に置き換えます。
-3. `plan.json` が `noop` なら照合済みの同一版です。`blocked` なら理由を報告します。どちらも送信しません。`create_plugin` または `update_plugin` のときだけ、`action` のツールに `args` をそのまま一度渡します。確認のみの依頼ならここで止めます。競合や応答不明時は再送せず、一覧と現行版を再取得して結果を報告します。
-4. 保存結果の `result` オブジェクトを `receipt.json` に保存します。返された `plugin_id` で現行版を取得し、`python3 stack_zip.py verify plan.json receipt.json after.json after.tar.gz` を実行します。`verified: true` の場合のみ照合成功です。保存先リンク、版、削除件数、スキル数を伝えます。保存後に確認できなければ、未確認の項目を明示し、再送しません。
+#### 保存先を確認して pages.json を作る
+
+現在のアカウントとワークスペースの選択状態を確認します。ツールの有無や取得エラーだけで保存先を推測しません。保存完了まで選択を変えません。
+
+- **個人アカウント**では `list_owned_personal_plugins(limit=50)` の `next_cursor` がなくなるまで全ページ取得します。各ページの `plugins` と `next_cursor` を含む結果を順に JSON 配列にして `pages.json` に保存します。欠けたページを空の一覧で代用しません。
+- **ワークスペース**では個人一覧を使いません。ChatGPT の Plugins で自分が作成した stack の全件を確認します。画面で確認できない場合は本人にこのワークスペースで作成済みかを聞き、作成済みなら対象のリンクも確認します。`search_plugins` は ID を探すために使えますが、検索結果は網羅的ではありません。検索 0 件は未導入の証拠になりません。`PRIVATE`、編集権限、インストール済みの表示だけでは作成者を判別できません。
+  - 自分が作成したものが 0 件と確認できた場合だけ、`{"scope":"WORKSPACE","ownership_confirmed":true,"owned_stack":[]}` を `pages.json` に保存します。
+  - 1 件なら検索結果の `id` または過去の Plugin Creator の `plugin_id` をそのまま使って `get_plugin_metadata` を呼びます。現在のワークスペースの対象と一致することを確認し、上記の `owned_stack` 配列に応答の `result` オブジェクトを 1 件入れます。ID を特定できない場合や取得失敗時は新規作成せず停止します。
+
+#### 保存と照合
+
+1. `python3 stack_zip.py sync stack.zip pages.json > plan.json` を実行します。`action` が `get_owned_plugin_archive` の場合だけ、返された `args` で現行版を取得します。下記の形式で保存し、`python3 stack_zip.py sync stack.zip pages.json before.json before.tar.gz > plan.json` を実行します。更新だけを明示された場合は両コマンドの `sync` を `update` に、新規導入だけの場合は `install` に置き換えます。
+2. `plan.json` が `noop` なら照合済みの同一版です。`blocked` なら理由を報告します。どちらも送信しません。`create_plugin` または `update_plugin` のときだけ、`action` のツールに `args` をそのまま一度渡します。確認のみの依頼ならここで止めます。競合や応答不明時は再送せず、一覧と現行版を再取得して結果を報告します。
+3. 保存結果の `result` オブジェクトを `receipt.json` に保存します。返された `plugin_id` で現行版を取得し、`python3 stack_zip.py verify plan.json receipt.json after.json after.tar.gz` を実行します。`verified: true` の場合のみ照合成功です。保存先リンク、保存先の種別、版、削除件数、スキル数を伝えます。保存後に確認できなければ、未確認の項目を明示し、再送しません。
 
 現行版の取得には `get_owned_plugin_archive` を使い、`release_id` を省きます。結果の `plugin` と `release` を1つの JSON オブジェクトとして `before.json` または `after.json` に保存します。同じ応答の `download_url` から取得したアーカイブを `before.tar.gz` または `after.tar.gz` に保存します。URL は記録しません。
 
@@ -41,11 +51,11 @@ ZIP で導入したプラグインは GitHub Releases に新版が出ても自�
 
 Work では Codex の `SessionStart` フックは動きません。必要なスキルは依頼文で指定してください。ローカルコマンドに依存する手順は、そのコマンドを実行できる環境で使います。
 
-### Codex で同じ個人版を確認する
+### Codex で同じ自分用の stackを確認する
 
-新しいセッションで `arasan01-help` と `arasan01-mode` の読み込み元、版、有効状態を確認します。個人版は `stack@created-by-me-remote` と表示される場合があります。Plugin Creator が使えない環境では、同じアカウントで使える環境から更新します。Git のマーケットプレイスやローカルフォルダから別の stack を追加しません。
+新しいセッションで `arasan01-help` と `arasan01-mode` の読み込み元、版、有効状態を確認します。自分で作成したものは `stack@created-by-me-remote` と表示される場合があります。Plugin Creator が使えない環境では、同じアカウントで使える環境から更新します。Git のマーケットプレイスやローカルフォルダから別の stack を追加しません。
 
-従来の `stack@arasan01` や `pstack@pstack` がある場合は、個人版との重複を確認します。旧版しかない場合は、移行先と既存設定を確認してから個人版に切り替えます。旧版の無効化や削除は本人の同意を得てから行います。旧版の `poteto-mode` と `poteto-help` はそれぞれ `arasan01-mode` と `arasan01-help` に対応します。[フックの信頼設定](#codex-で自動で使う場合)も確認してください。
+従来の `stack@arasan01` や `pstack@pstack` がある場合は、自分用の stack との重複を確認します。旧版しかない場合は、移行先と既存設定を確認してから自分用の stack に切り替えます。旧版の無効化や削除は本人の同意を得てから行います。旧版の `poteto-mode` と `poteto-help` はそれぞれ `arasan01-mode` と `arasan01-help` に対応します。[フックの信頼設定](#codex-で自動で使う場合)も確認してください。
 
 ## README の依頼を受けたら
 
@@ -60,7 +70,7 @@ Work では Codex の `SessionStart` フックは動きません。必要なス�
 
 ## GitHub からの定期更新
 
-ChatGPT Work / Codex の個人版は [GitHub Releases の最新安定版](https://github.com/arasan01/stack/releases/latest) と比較します。更新するときは[個人版の実行手順](#個人版の実行手順)を使います。同じアカウントには更新処理を1件だけ登録します。
+ChatGPT Work / Codex の自分用の stackは [GitHub Releases の最新安定版](https://github.com/arasan01/stack/releases/latest) と比較します。更新するときは[自分用の実行手順](#自分用の実行手順)を使います。同じアカウント・保存先には更新処理を1件だけ登録します。
 
 OMP で [README の依頼](#readme-の依頼を受けたら)を定期実行すると、毎回その時点の導入状況から更新対象を決めます。前回の一覧を使い回すと、その後に追加したプラグインを更新できず、削除した任意のツールを再導入してしまいます。実行中は回答を待たず、本人の操作が必要な項目をまとめて報告します。
 

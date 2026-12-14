@@ -6,15 +6,15 @@ ChatGPT Work、ChatGPT デスクトップアプリの Codex、Codex CLI、Oh My 
 
 ### ChatGPT Work / Codex
 
-同じアカウントの ChatGPT Work と Codex では、個人用の stack を共有します。初回も更新も、Plugin Creator が使える方で次の依頼文をそのまま送ってください。
+ChatGPT Work と Codex で同じ stack を使うには、両方で同じアカウントとワークスペースを選びます。初回も更新も、Plugin Creator が使える方で次の依頼文をそのまま送ってください。
 
 ```text
-ChatGPT Work / Codex で使う個人用の stack を最新版にしてください。未導入なら非公開で新規導入し、導入済みなら同じプラグインを更新してください。最新版なら変更せず、共有範囲は維持してください。
+ChatGPT Work / Codex で現在選択中のワークスペース（未選択なら個人アカウント）に、自分用の stack をセットアップしてください。他の人から共有されたものは変更せず、自分が作成した stack を対象にしてください。未導入なら非公開で新規導入し、導入済みなら同じプラグインを更新してください。最新版なら変更せず、共有範囲は維持してください。
 
-https://github.com/arasan01/stack/releases/latest で最新の安定版（v1.6.1 以降）を確認し、Assets から stack-<バージョン>.zip を取得してください。たとえば v1.6.1 なら stack-1.6.1.zip です。Source code (zip) は使わないでください。
+https://github.com/arasan01/stack/releases/latest で最新の安定版を確認し、Assets から stack-<バージョン>.zip を取得してください。Source code (zip) は使わないでください。
 GitHub が示す SHA-256 と ZIP のハッシュ、タグと plugin.json の版を照合してください。取得や照合ができなければ、変更せずに理由とリリース URL を教えてください。
 
-ZIP 内の skills/arasan01-help/references/setup.md の「個人版の実行手順」に従い、同梱の stack_zip.py sync で処理を決めてください。保存後は verify で照合し、実行結果、版、削除件数、プラグインのリンクを報告してください。
+ZIP 内の skills/arasan01-help/references/setup.md の「自分用の実行手順」に従い、同梱の stack_zip.py sync で処理を決めてください。保存後は verify で照合し、実行結果、版、削除件数、プラグインのリンクを報告してください。
 ```
 
 [実行手順とブラウザでの操作](skills/arasan01-help/references/setup.md#chatgpt-work--codex)

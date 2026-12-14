@@ -1,4 +1,4 @@
-"""Plan and verify private Stack ZIP installs. No network or account writes."""
+"""Plan and verify Stack ZIP installs. No network or account writes."""
 
 import argparse
 import hashlib
@@ -71,28 +71,46 @@ def payload(path):
     return files, manifest, index["previous"]
 
 
-def personal(plugin):
-    require(plugin["scope"] == "USER" and plugin["discoverability"] == "PRIVATE"
-            and plugin["name"] == "stack" and re.fullmatch(r"(plugins?|Plugin)_[A-Za-z0-9_-]+", plugin["plugin_id"]), "expected private personal stack")
+def destination(plugin, scope):
+    require(plugin["scope"] == scope and plugin["name"] == "stack"
+            and re.fullmatch(r"(plugins?|Plugin)_[A-Za-z0-9_-]+", plugin["plugin_id"]),
+            "unexpected Stack identity or scope")
+    visibility = plugin["discoverability"]
+    target = dict(scope=scope, discoverability=visibility)
+    if scope == "WORKSPACE":
+        require(visibility in ("PRIVATE", "UNLISTED", "LISTED")
+                and isinstance(plugin.get("workspace_id"), str) and plugin["workspace_id"].strip(),
+                "invalid workspace metadata")
+        target["workspace_id"] = plugin["workspace_id"]
+    else:
+        require(scope == "USER" and visibility == "PRIVATE", "expected private personal stack")
+    return target
 
 
 def select(mode, pages):
-    require(isinstance(pages, list) and pages
-            and all(isinstance(p.get("plugins"), list) for p in pages)
-            and all(p.get("next_cursor") for p in pages[:-1])
-            and pages[-1].get("next_cursor", False) is None, "incomplete personal plugin listing")
-    matches = [p for page in pages for p in page["plugins"] if p["name"] == "stack"]
+    if isinstance(pages, dict):
+        scope = "WORKSPACE"
+        require(pages.keys() == {"scope", "ownership_confirmed", "owned_stack"}
+                and pages["scope"] == scope and pages["ownership_confirmed"] is True
+                and isinstance(pages["owned_stack"], list), "confirm your workspace Stack inventory")
+        matches = pages["owned_stack"]
+    else:
+        scope = "USER"
+        require(isinstance(pages, list) and pages
+                and all(isinstance(p.get("plugins"), list) for p in pages)
+                and all(p.get("next_cursor") for p in pages[:-1])
+                and pages[-1].get("next_cursor", False) is None, "incomplete personal plugin listing")
+        matches = [p for page in pages for p in page["plugins"] if p["name"] == "stack"]
     if mode == "install" or (mode == "sync" and not matches):
         require(not matches, "stack already exists")
-        return None
+        return None, dict(scope=scope, discoverability="PRIVATE")
     require(mode in ("sync", "update") and len(matches) == 1, "expected exactly one stack to update")
-    personal(matches[0])
-    return matches[0]
+    return matches[0], destination(matches[0], scope)
 
 
-def snapshot(state, path):
+def snapshot(state, path, target):
     plugin, release = state["plugin"], state["release"]
-    personal(plugin)
+    require(destination(plugin, target["scope"]) == target, "archive destination changed")
     require(release["is_current"] is True and release["release_id"]
             and release["release_id"] == plugin["current_release_id"]
             and release["version"] == plugin["version"], "stale archive")
@@ -160,17 +178,17 @@ def check_settings(files, target):
 
 
 def plan(mode, archive, pages, state=None, current=None):
-    selected = select(mode, pages)
+    selected, target = select(mode, pages)
     files, manifest, previous = payload(archive)
     args = {"archive": str(archive.resolve())}
-    result = {"version": manifest["version"], "sha256": digest(archive.read_bytes())}
+    result = {"target": target, "version": manifest["version"], "sha256": digest(archive.read_bytes())}
     if not selected:
         require(not state and not current, "unexpected existing plugin")
         return dict(result, action="create_plugin", args=args)
     if state is None and current is None:
         return {"action": "get_owned_plugin_archive", "args": {"plugin_id": selected["plugin_id"]}}
     require(state and current, "current plugin archive required")
-    old = snapshot(state, current)
+    old = snapshot(state, current, target)
     require(all(selected[k] == state["plugin"][k] for k in ("plugin_id", "current_release_id", "version")),
             "listing and archive disagree")
     before, after = version(selected["version"]), version(manifest["version"])
@@ -196,11 +214,13 @@ def plan(mode, archive, pages, state=None, current=None):
 
 
 def verify(planned, receipt, state, current):
-    personal(receipt)
+    expected = planned["target"]
+    target = destination(receipt, expected["scope"])
+    require(all(target[k] == v for k, v in expected.items()), "unexpected save destination")
     args = planned["args"]
     archive = Path(args["archive"])
     require(digest(archive.read_bytes()) == planned["sha256"], "release ZIP changed")
-    saved = snapshot(state, current)
+    saved = snapshot(state, current, target)
     require(receipt.get("current_release_id", receipt["release_id"]) == receipt["release_id"]
             and receipt["status"] == {"create_plugin": "created", "update_plugin": "updated"}[planned["action"]]
             and receipt["plugin_id"] == state["plugin"]["plugin_id"] == args.get("plugin_id", receipt["plugin_id"])
