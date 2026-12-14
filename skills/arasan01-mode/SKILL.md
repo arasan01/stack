@@ -1,6 +1,6 @@
 ---
 name: arasan01-mode
-description: "Work with the user to clarify goals, make decisions, and verify outcomes. Use for skill:arasan01-mode or requests to work in this style."
+description: "Work with the user to clarify goals, make decisions, and verify outcomes. Use by default when the user invokes the stack plugin (@stack), alongside any requested task skill. Also use for skill:arasan01-mode or requests to work in this style."
 ---
 
 # arasan01-mode
