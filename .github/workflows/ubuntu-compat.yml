@@ -1,0 +1,136 @@
+name: Ubuntu compatibility experiment
+
+on:
+  workflow_call:
+
+concurrency:
+  group: ubuntu-compat-${{ github.event_name == 'push' && github.run_id || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  compatibility:
+    name: ${{ matrix.layer }} / ${{ matrix.os }} Bun
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - layer: Darling
+            os: darwin
+            archive: bun-darwin-x64-baseline
+            integrity: OSfsTZstc898HHElhU4NccaBGOSSDn5VfahiVTnidZ9B/+wb7WTyfZJaBeJcfjwJ9H2W9uTh2TGtl3UfcXgV9g==
+          - layer: Wine
+            os: win32
+            archive: bun-windows-x64-baseline
+            integrity: uIjLUC1S9DWgICzuoMba7vurBJnBruE4S5CxnvmZkdqWVXRzx1Rgu636HoH+k0qeaQCFh3jeG3JQ1y6fRHv0sw==
+    env:
+      TARGET: ${{ matrix.os }}
+      WINEDEBUG: -all,err+all
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: "1.3.14"
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: archives
+        with:
+          path: ${{ runner.temp }}/guest-archives
+          key: guest-archives-${{ matrix.archive }}-${{ hashFiles('.github/workflows/ubuntu-compat.yml') }}
+      - name: Prepare target Bun and native dependencies
+        env:
+          ARCHIVE: ${{ matrix.archive }}
+          INTEGRITY: ${{ matrix.integrity }}
+          RESTORED: ${{ steps.archives.outputs.cache-hit == 'true' }}
+        run: |
+          bun install --frozen-lockfile --ignore-scripts --os="$TARGET" --cpu=x64
+          cd "$RUNNER_TEMP"
+          mkdir -p guest-archives
+          if [[ $RESTORED != true ]]; then
+            curl -fsSL "https://registry.npmjs.org/@oven/$ARCHIVE/-/$ARCHIVE-1.3.14.tgz" -o guest-archives/bun.tgz
+          fi
+          test "$(openssl dgst -sha512 -binary guest-archives/bun.tgz | openssl base64 -A)" = "$INTEGRITY"
+          tar -xzf guest-archives/bun.tgz
+          file package/bin/*
+      - uses: arasan01/setup-darling@f0b6301505d6f1b6d63b2906f846f972e6c7f71b # v1.1.0
+        if: matrix.os == 'darwin'
+      - name: Prepare macOS Git and Node
+        if: matrix.os == 'darwin'
+        working-directory: ${{ runner.temp }}
+        env:
+          RESTORED: ${{ steps.archives.outputs.cache-hit == 'true' }}
+        run: |
+          cd guest-archives
+          if [[ $RESTORED != true ]]; then
+            curl -fsSL https://github.com/desktop/dugite-native/releases/download/v2.56.1-1/dugite-native-v2.56.1-43cd244-macOS-x64.tar.gz -o git.tgz
+            curl -fsSL https://nodejs.org/dist/v22.23.2/node-v22.23.2-darwin-x64.tar.gz -o node.tgz
+          fi
+          sha256sum -c <<'SUMS'
+          4522e2bdcc52c8f205f5fe561d337a24fa0a16d190ac47eb85fcc09a5fdb9da4  git.tgz
+          58e99022c2ff89395576cc7fd4d98cea24bb68081475d5f88b801ee8729fb026  node.tgz
+          SUMS
+          cd "$RUNNER_TEMP"
+          mkdir git node
+          tar -xzf guest-archives/git.tgz -C git
+          tar -xzf guest-archives/node.tgz -C node --strip-components=1
+          guest="/Volumes/SystemRoot$RUNNER_TEMP"
+          cat > darwin-bun <<EOF
+          #!/bin/sh
+          export PATH="$guest/git/bin:$guest/node/bin:\$PATH"
+          export GIT_EXEC_PATH="$guest/git/libexec/git-core"
+          export GIT_TEMPLATE_DIR="$guest/git/share/git-core/templates"
+          exec "$guest/package/bin/bun" "\$@"
+          EOF
+          chmod +x darwin-bun
+      - uses: arasan01/setup-wine@5795e3054d0cb2104d65b3e2cc553b6cc598c747 # v1.1.0
+        if: matrix.os == 'win32'
+        with:
+          tools: 'true'
+      - name: Verify target platform and checkout
+        id: runtime
+        run: |
+          probe="$RUNNER_TEMP/probe.js"
+          cat > "$probe" <<'JS'
+          console.log(process.platform, process.arch, Bun.version, process.cwd());
+          if (process.platform !== process.argv[2] || process.arch !== 'x64' || Bun.version !== '1.3.14') process.exit(1);
+          if (!await Bun.file('tests/worktree-audit.test.mjs').exists()) process.exit(1);
+          if (process.platform === "darwin") {
+            for (const cmd of [["git", "--version"], ["node", "--version"]]) {
+              const result = Bun.spawnSync(cmd, { stdout: "inherit", stderr: "inherit" });
+              if (!result.success) process.exit(1);
+            }
+          }
+          console.log('Verified target runtime');
+          JS
+          if [[ $TARGET == darwin ]]; then
+            guest=(darling shell "/Volumes/SystemRoot$RUNNER_TEMP/darwin-bun")
+            probe="/Volumes/SystemRoot$probe"
+          else
+            guest=(wine "$RUNNER_TEMP/package/bin/bun.exe")
+            probe="Z:${probe//\//\\}"
+          fi
+          echo "GUEST_BUN=${guest[*]}" >> "$GITHUB_ENV"
+          timeout 60 "${guest[@]}" "$probe" "$TARGET" | tee "$RUNNER_TEMP/probe.log"
+          tr -d '\r' < "$RUNNER_TEMP/probe.log" | grep -Fx 'Verified target runtime'
+      - name: Worktree audit
+        run: |
+          read -ra guest <<< "$GUEST_BUN"
+          timeout -k 5s 900s "${guest[@]}" test --timeout 90000 tests/worktree-audit.test.mjs
+      - name: Hooks and subprocess safety
+        if: ${{ !cancelled() && steps.runtime.outcome == 'success' }}
+        run: |
+          if [[ $TARGET == win32 ]]; then
+            # PowerShell's ConsoleHost needs a terminal even when Bun captures its output.
+            timeout -k 5s 120s script -qefc "$GUEST_BUN test --timeout 90000 tests/omp-smoke.test.mjs" /dev/null
+          else
+            read -ra guest <<< "$GUEST_BUN"
+            timeout -k 5s 120s "${guest[@]}" test --timeout 30000 tests/omp-smoke.test.mjs
+          fi
