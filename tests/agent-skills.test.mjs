@@ -28,6 +28,7 @@ describe("shared Agent Skills tree", () => {
     const skills = agentSkills(skillsDir);
     const pub = publicSkills(skillsDir);
     expect(pub).toContain("arasan01-mode");
+    expect(pub).toContain("ovnfs");
     expect(pub).toContain("human-interface-design");
     const internal = skills.filter(({ name }) => /^(?:principle-|interface-design-(?:principle|workflow)-)/.test(name));
     expect(internal.length).toBeGreaterThan(0);

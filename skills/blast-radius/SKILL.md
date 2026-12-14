@@ -30,6 +30,7 @@ For step 4, a short script is usually enough. Import the same library the app sh
 ## Steps
 
 1. Identify the baseline and the proposed or actual change. Read the available diff, PR, and commits. For a proposal, distinguish observed behavior today from predicted effects.
+   When a comparison writes files, use `skill:ovnfs` to run the same probe against the original inputs and the proposed change in isolation. Keep the evidence, not the experimental edits.
 2. Identify the key fact that would make the change safe. For example, a call may remove only cache entries that are already dead and change nothing else. Focus on the fact that would rule out most of the suspected failures.
 3. Read the library source and check the pinned version and any local patch. Check when the affected code runs, such as in a microtask or during unmount or teardown, and look for differences between Solid and React. Trace dependencies a symbol search misses, such as API response JSON, a database column, a wire format, a reader in another language, a feature flag, or a consumer three calls downstream.
 4. Estimate likelihood and impact from the affected paths. Cite `file:line` for each path you traced. If you found no caller, state where you looked. An empty search cannot rule out external consumers.

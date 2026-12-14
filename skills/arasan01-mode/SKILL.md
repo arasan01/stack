@@ -33,6 +33,8 @@ For longer work, outline the approach and share meaningful developments at natur
 
 Follow the active host's permissions and [OMP](references/omp-tools.md) or [Codex](references/codex-tools.md) instructions. Resolve `skill:name` through that host. Read each required skill before using it. Resume the calling step when a helper refers back here.
 
+For a second working directory, parallel writers with overlapping files, or a disposable revision check, use `skill:ovnfs` before creating, integrating or removing checkouts. Keep ordinary edits in the assigned workspace.
+
 ## Before choosing a change
 
 Read project instructions. Trace current behavior with `skill:how`, reusing prior findings. Check ownership, duplication and other consumers. Use `skill:why` for history. A sketch does not require approval.

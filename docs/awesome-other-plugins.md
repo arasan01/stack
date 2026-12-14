@@ -1,8 +1,8 @@
 # stack と一緒に使う外部ツール
 
-[OMP のセットアップ](../skills/arasan01-help/references/setup.md#readme-の依頼を受けたら)には日本語の推敲用の [yomiyasu](https://github.com/nanaism/yomiyasu) と資料調査用の [imozuru](https://github.com/MaryCache/imozuru) が必要です。どちらも stack とは別に導入します。
+[OMP のセットアップ](../skills/arasan01-help/references/setup-omp.md#readme-の依頼を受けたら)には日本語の推敲用の [yomiyasu](https://github.com/nanaism/yomiyasu) と資料調査用の [imozuru](https://github.com/MaryCache/imozuru) が必要です。どちらも stack とは別に導入します。
 
-ChatGPT Work と Codex の個人版は[共通の導入・更新手順](../skills/arasan01-help/references/setup.md#chatgpt-work--codex)を使います。Codex で以下の手順を使うのは外部ツールを依頼された場合だけです。stack と旧版の pstack は対象から外します。
+ChatGPT Work と Codex の個人版は[共通の導入・更新手順](../skills/arasan01-help/references/setup-chatgpt.md)を使います。Codex で以下の手順を使うのは外部ツールを依頼された場合だけです。stack と旧版の pstack は対象から外します。
 
 初回も定期実行も、変更前に現在のプロファイルを調べます。下の表を各ツールに適用してください。AWS 以外のプラグインも同じ扱いです。
 

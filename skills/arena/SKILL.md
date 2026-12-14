@@ -14,7 +14,7 @@ A candidate returns the assigned artifact and stops. The coordinator owns the co
 1. Give all candidates the same task, starting revision, constraints, and observable outcome. State what must not change. Keep the grading rubric private, not the requirements.
 2. Separate requirements that disqualify a result from criteria that rank valid results. Pick three to six concrete criteria. Decide how to break ties before reading the outputs.
 3. Use native agent selection. For a requested model comparison, check that each requested model actually ran. Do not substitute silently or claim model diversity from agent names.
-4. Give each writer an isolated checkout or separate destination. Keep the starting inputs identical. For a blinded evaluation, follow the [Eval playbook](../arasan01-mode/playbooks/eval.md) instead of exposing the comparison in names, prompts, or paths.
+4. Use `skill:ovnfs` to give each code candidate an independent checkout of the same baseline after shared preparation. Never start a candidate from a competitor's edits. Give non-code artifacts separate destinations. For a blinded evaluation, follow the [Eval playbook](../arasan01-mode/playbooks/eval.md) instead of exposing the comparison in names, prompts, or paths.
 
 ## Phase B: Fan out
 
@@ -37,6 +37,8 @@ Compare the remaining results criterion by criterion. Resolve disagreements with
 Keep the winning design intact unless another candidate solves a specific remaining problem. For example, reuse a failing input from a competing implementation without importing its incompatible state model. Taking nothing from the other candidates is valid. Different designs are a reason to compare, not a reason to rerun. Reframe only if candidates solved different problems.
 
 ## Phase F: Verify
+
+Verify the chosen checkout after any grafts. Return only that result through `skill:ovnfs`; don't apply competing patches in sequence. Preserve the other candidates until the outcome and any requested evidence are secure.
 
 Run the agreed checks on the integrated result. Recheck interactions between borrowed parts and the base. A candidate's passing checks do not cover a later combination. For a design-only request, check the proposed caller paths and constraints without implementing them.
 

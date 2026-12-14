@@ -62,7 +62,7 @@ jobs:
           file package/bin/*
       - uses: arasan01/setup-darling@f0b6301505d6f1b6d63b2906f846f972e6c7f71b # v1.1.0
         if: matrix.os == 'darwin'
-      - name: Prepare macOS Git and Node
+      - name: Prepare macOS Node
         if: matrix.os == 'darwin'
         working-directory: ${{ runner.temp }}
         env:
@@ -70,23 +70,16 @@ jobs:
         run: |
           cd guest-archives
           if [[ $RESTORED != true ]]; then
-            curl -fsSL https://github.com/desktop/dugite-native/releases/download/v2.56.1-1/dugite-native-v2.56.1-43cd244-macOS-x64.tar.gz -o git.tgz
             curl -fsSL https://nodejs.org/dist/v22.23.2/node-v22.23.2-darwin-x64.tar.gz -o node.tgz
           fi
-          sha256sum -c <<'SUMS'
-          4522e2bdcc52c8f205f5fe561d337a24fa0a16d190ac47eb85fcc09a5fdb9da4  git.tgz
-          58e99022c2ff89395576cc7fd4d98cea24bb68081475d5f88b801ee8729fb026  node.tgz
-          SUMS
+          echo '58e99022c2ff89395576cc7fd4d98cea24bb68081475d5f88b801ee8729fb026  node.tgz' | sha256sum -c -
           cd "$RUNNER_TEMP"
-          mkdir git node
-          tar -xzf guest-archives/git.tgz -C git
+          mkdir node
           tar -xzf guest-archives/node.tgz -C node --strip-components=1
           guest="/Volumes/SystemRoot$RUNNER_TEMP"
           cat > darwin-bun <<EOF
           #!/bin/sh
-          export PATH="$guest/git/bin:$guest/node/bin:\$PATH"
-          export GIT_EXEC_PATH="$guest/git/libexec/git-core"
-          export GIT_TEMPLATE_DIR="$guest/git/share/git-core/templates"
+          export PATH="$guest/node/bin:\$PATH"
           exec "$guest/package/bin/bun" "\$@"
           EOF
           chmod +x darwin-bun
@@ -101,13 +94,7 @@ jobs:
           cat > "$probe" <<'JS'
           console.log(process.platform, process.arch, Bun.version, process.cwd());
           if (process.platform !== process.argv[2] || process.arch !== 'x64' || Bun.version !== '1.3.14') process.exit(1);
-          if (!await Bun.file('tests/worktree-audit.test.mjs').exists()) process.exit(1);
-          if (process.platform === "darwin") {
-            for (const cmd of [["git", "--version"], ["node", "--version"]]) {
-              const result = Bun.spawnSync(cmd, { stdout: "inherit", stderr: "inherit" });
-              if (!result.success) process.exit(1);
-            }
-          }
+          if (!await Bun.file('skills/ovnfs/SKILL.md').exists()) process.exit(1);
           console.log('Verified target runtime');
           JS
           if [[ $TARGET == darwin ]]; then
@@ -120,10 +107,10 @@ jobs:
           echo "GUEST_BUN=${guest[*]}" >> "$GITHUB_ENV"
           timeout 60 "${guest[@]}" "$probe" "$TARGET" | tee "$RUNNER_TEMP/probe.log"
           tr -d '\r' < "$RUNNER_TEMP/probe.log" | grep -Fx 'Verified target runtime'
-      - name: Worktree audit
+      - name: Validate plans with the guest Node CLI
         run: |
           read -ra guest <<< "$GUEST_BUN"
-          timeout -k 5s 900s "${guest[@]}" test --timeout 90000 tests/worktree-audit.test.mjs
+          timeout -k 5s 120s "${guest[@]}" test tests/check-plan.test.mjs
       - name: Hooks and subprocess safety
         if: ${{ !cancelled() && steps.runtime.outcome == 'success' }}
         run: |

@@ -46,7 +46,7 @@ Tests alone are not sufficient verification. A PR is verified only when its unit
 
 ### Boot recipe, for every live lane
 
-- [ ] <Check out the exact PR head in an isolated worktree. Start the real target and its dependencies and confirm readiness. Name the resolved driver or exact commands and the read-only diagnostics. Prepare a real consumer for a library. Cover every affected product interface.>
+- [ ] <Use `skill:ovnfs` to isolate the exact PR head. Start the real target and its dependencies and confirm readiness. Name the resolved driver or exact commands and the read-only diagnostics. Prepare a real consumer for a library. Cover every affected product interface.>
 - [ ] Save and return paths to lane artifacts. For example, capture visual evidence for UIs, terminal output for CLIs, request and side-effect records for services, or public-API consumer output for libraries. Record any unavailable driver as a risk and name how the lane will actually drive the product.
 
 ## <Task as a verb phrase> (<PR id>)

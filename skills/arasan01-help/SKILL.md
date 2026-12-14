@@ -5,7 +5,7 @@ description: "Start here for stack. Use skill:arasan01-help for installation, up
 
 # arasan01-help
 
-[導入と更新](references/setup.md) · [相談と依頼の例](references/recipes.md) · [スキル一覧と標準ルール](https://github.com/arasan01/stack/blob/main/docs/reference.md)
+[OMP の導入と更新](references/setup-omp.md) · [ChatGPT Work / Codex の導入と更新](references/setup-chatgpt.md) · [相談と依頼の例](references/recipes.md) · [スキル一覧と標準ルール](https://github.com/arasan01/stack/blob/main/docs/reference.md)
 
 `skill:arasan01-help` は、やりたいことや困っていることを相談する窓口です。スキル名が分からなくても、進め方と、そのまま送れる依頼文を提案します。相談だけでは作業は始まりません。
 
@@ -15,7 +15,7 @@ Read the skill or playbook that answers the question. Lead with the answer, then
 
 ## Get set up
 
-Read [導入と更新](references/setup.md) before answering setup questions. ChatGPT Work and Codex share one personal Stack plugin per account. Use the same GitHub Release ZIP and Plugin Creator workflow on both. Never install a second copy from a Codex marketplace to fix a missing session entry. Honor requests for stack alone on any host.
+Read only the setup guide for the requested host: [OMP](references/setup-omp.md) or [ChatGPT Work / Codex](references/setup-chatgpt.md). ChatGPT Work and Codex share a personal stack plugin when the account and workspace match. Never install a second copy from a Codex marketplace to fix a missing session entry. Honor requests for stack alone on any host.
 
 For the OMP README setup only, install or update stack, yomiyasu and imozuru. Inventory the current profile on every run and update all installed user plugins, including AWS. Add other tools only on request. Skip preference questions about optional tools and scheduling. Only configure a schedule or apply the OMP base configuration on explicit request. A question does not authorize installation, hook trust, or edits to settings or `AGENTS.md`.
 
@@ -51,7 +51,7 @@ Use the [general principles index](../arasan01-mode/SKILL.md#principles) for eng
 ## Fix a run that went wrong
 
 - If the agent carried over an old task, start a new request with the skill name, goal, and stopping point.
-- If workers overwrote each other, assign separate paths or isolated workspaces. Check the [delegation rules](../arasan01-mode/SKILL.md#subagents).
+- If workers overwrote each other, use `skill:ovnfs` to isolate writers. Check the [delegation rules](../arasan01-mode/SKILL.md#subagents).
 - If the agent reported a green build without demonstrating the result, ask it to drive the actual app or command. Check for a project driver before suggesting a new one.
 - If a review omits a suspected issue, check `Dropped` and `Unverified` in the [review report](../interrogate/SKILL.md). Only reproduced findings belong in `Findings`.
 

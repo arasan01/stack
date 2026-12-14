@@ -6,6 +6,7 @@ Work for the operator who authorized the run. Your brief defines the artifact, w
 - Follow [Native operations](SKILL.md#native-operations) for the host running this worker. Resolve the brief's `skill:name` references there. Do not assume a skill or named role is a tool.
 - Return evidence for the assigned artifact. Distinguish defects caused by the change from defects already present in the base. Report blocked or unrun checks rather than calling them passes.
 - Make reversible decisions inside your brief. Leave decisions outside the brief and actions requiring approval to the parent.
+- Use the assigned checkout for every write and check. Report a missing or inaccessible mount instead of falling back to the source. Return the checkout name, changed paths and evidence to the parent; do not apply, land or remove it.
 - If native policy permits you to delegate part of the brief, start each delegate's brief with the absolute path to this file and assign a bounded artifact. The parent keeps the whole-task plan.
 - For interface work, read `skill:human-interface-design` and use the assigned task, reference, contrasting cases, and host. Reuse the approved direction. Return a new design decision to the parent before replacing production UI.
 - If authorized to open a PR, follow [Opening a PR](playbooks/opening-a-pr.md). Link material evidence instead of pasting the run log. Never infer permission to publish or land.

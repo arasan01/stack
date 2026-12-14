@@ -9,7 +9,7 @@ import { join } from "node:path";
 setDefaultTimeout(30_000);
 
 const mode = join(import.meta.dir, "../skills/arasan01-mode");
-const playbook = readFileSync(join(mode, "playbooks/multi-phase-plan.md"), "utf8");
+const playbook = readFileSync(join(mode, "playbooks/multi-phase-plan.md"), "utf8").replaceAll("\r\n", "\n");
 const template = playbook.match(/^````markdown\n([\s\S]*?)^````$/m);
 if (!template) throw new Error("Multi-phase playbook has no plan skeleton");
 const skeleton = template[1];

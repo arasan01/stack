@@ -34,7 +34,7 @@ Resolve each logical `skill:name` by reading `skill://<name>`. For example, read
    - Never require or invent `poteto-agent` or effort-wrapper agents (`pstack:effort-*`, `pstack:poteto-agent-*`).
 3. **Dispatch parameters:** Ordinary entries use `task`, `solutionSpace`, and an optional `agent`. Native optional fields such as `model` remain available when the current schema and operator policy permit them; use them for an explicit named-model request or model comparison, not as a replacement role table. Foreign fields such as `run_in_background`, `subagent_type`, and `readonly` are not native dispatch parameters.
 4. **Batching:** Dispatch independent assignments together in `tasks[]` within the current session's limits. Do not create extra workers to fill a quota.
-5. **Filesystem isolation:** Give writers disjoint paths or isolated checkouts using the project's supported mechanism. A branch name alone does not isolate a working directory.
+5. **Filesystem isolation:** Use `skill:ovnfs` for separate checkouts. Pass the actual mount path to tools and workers; a branch name alone does not isolate a working directory.
 6. **Parent ownership:** The parent session owns the playbook, high-level plan, and synthesis. Subagents receive scoped, verifiable briefs with file pointers and explicit criteria.
 
 ## Model and reasoning policy

@@ -23,7 +23,7 @@ test.each(["startup", "resume", "clear", "fork", "compact"])("SessionStart %s re
     windows ? ["-NoProfile", "-NonInteractive", "-Command", commandWindows] : ["-c", command],
     { cwd: fixture.workspace, env: { ...process.env, PLUGIN_ROOT: root }, encoding: "utf8", input: JSON.stringify({ source }) });
   expect(context).toContain(source === "compact" ? "Before continuing, re-read and follow skill:arasan01-mode" : "Before starting work, read and follow skill:arasan01-mode");
-  for (const name of ["arasan01-mode", "human-interface-design"]) {
+  for (const name of ["arasan01-mode", "human-interface-design", "ovnfs"]) {
     expect(context).toContain(join(root, "skills", name, "SKILL.md"));
   }
 });

@@ -16,6 +16,7 @@ Recommend the narrowest skill that fits. For a broader task, use `skill:arasan01
 | Design, implement, or review an interface | [Choose an interface workflow](#choose-an-interface-workflow) |
 | Choose and integrate solutions to the same task | `skill:arena` |
 | Divide work into independent assignments or run a race | `skill:swarm` |
+| Isolate local edits, compare snapshots or recover a checkout | `skill:ovnfs` |
 | Draft a PR title or description, guide reviewers, or organize commits | `skill:make-pr-easy-to-review` |
 | Read review threads without changing the PR | `skill:get-pr-comments` |
 | Repair a failing check or resolve a merge conflict | `skill:fix-ci` or `skill:fix-merge-conflicts` |

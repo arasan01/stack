@@ -2,6 +2,12 @@
 
 This file is the release changelog, with one `## <version> - <title>` entry per release, newest first.
 
+## 1.8.0 - share ovnfs workflows across OMP and Codex
+
+- Use `skill:ovnfs` to compare alternatives, isolate parallel edits and reproduce failures without disturbing local changes. It replaces the Git worktree audit and cleanup guide.
+- Choose the OMP or ChatGPT Work / Codex setup prompt in the README. Each now points to a separate installation and update guide.
+- Review the updated Codex `SessionStart` hook before trusting it in a new session.
+
 ## 1.7.5 - make principles and interface design workflows discoverable in OMP
 
 - OMP now lists these skills so `skill://` reads can find them by name. Codex still requires explicit selection.
@@ -32,7 +38,7 @@ This file is the release changelog, with one `## <version> - <title>` entry per 
 
 ## 1.6.1 - verify personal ChatGPT ZIP installs and updates
 
-- The release ZIP declares the Productivity category, publisher and icons. The [personal setup guide](skills/arasan01-help/references/setup.md#chatgpt-work--codex) uses a bundled Python script to plan Plugin Creator calls and verify saved files.
+- The release ZIP declares the Productivity category, publisher and icons. The [personal setup guide](skills/arasan01-help/references/setup-chatgpt.md) uses a bundled Python script to plan Plugin Creator calls and verify saved files.
 - Updates target one private personal plugin and its current release. The release index identifies unchanged retired files for removal. Unexpected files and local changes stop the update.
 
 ## 1.6.0 - clarify goals and resume work after compaction
@@ -59,7 +65,7 @@ This file is the release changelog, with one `## <version> - <title>` entry per 
 
 ## 1.0.3 - install stack in ChatGPT Work from a release ZIP
 
-- Download `stack-1.0.3.zip` from GitHub Releases and follow the [ChatGPT Work setup instructions](skills/arasan01-help/references/setup.md#chatgpt-work--codex). Upload each new ZIP to the existing plugin to update it.
+- Download `stack-1.0.3.zip` from GitHub Releases and follow the [ChatGPT Work setup instructions](skills/arasan01-help/references/setup-chatgpt.md). Upload each new ZIP to the existing plugin to update it.
 - Codex users can keep their GitHub marketplace installation. Both distribution methods use the same skills.
 
 ## 1.0.2 - install the fork as stack@arasan01
