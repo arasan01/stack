@@ -12,6 +12,7 @@ Start with [arasan01-help](../skills/arasan01-help/SKILL.md) for [installation a
 | `skill:in-your-own-words` | restate the user's goal and the problem before starting |
 | `skill:sharpen` | deepen a prompt without expanding its scope; ask for small prototypes when an experiment can settle a choice |
 | `skill:reframe` | find the expert terms for what you are building, check the sources, and rewrite your description |
+| [`skill:twitter`](../skills/twitter/SKILL.md) | read public Twitter/X posts, threads, replies, profiles or recent posts via FxEmbed |
 | `skill:ketchup` | catch up on this chat's changes and every decision waiting on the user |
 | `skill:ketchup-video` | recap this chat in a subtitled video, narrate Japanese recaps and list decisions in text |
 | [`skill:launch-video`](../skills/launch-video/SKILL.md) | turn a product brief or release notes into a script, timed storyboard, or finished video |

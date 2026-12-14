@@ -16,6 +16,7 @@ Verify the resulting diff, then obtain any independent correctness review the pl
 
 Load helpers for the next decision. Return to the current step afterward.
 
+- Use `skill:twitter` to read public Twitter/X posts, threads or accounts through FxEmbed.
 - For requested restatements use `skill:in-your-own-words`. For empirical choices use [Prototype](playbooks/prototype.md).
 - For UI, pass the same task, evidence and constraints to designers and implementers. The design skill owns principles, references and preview approval. The playbook owns delivery.
 - Name the data shape before writing logic. Use `skill:architect` for structure, `skill:swarm` for independent work, `skill:arena` for competing candidates and `skill:interrogate` for contested designs.

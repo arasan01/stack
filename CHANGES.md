@@ -4,6 +4,7 @@ This file is the release changelog, with one `## <version> - <title>` entry per 
 
 ## 1.7.0 - unify cleanup and simplify resuming work
 
+- [Twitter](skills/twitter/SKILL.md) reads public X posts, threads, replies, profiles and recent posts through the FxTwitter v2 API.
 - The install ZIP omits development tests and test data. It retains the reference videos, audio, images and runnable examples. The repository and source archives still include the tests.
 - Use `skill:unslop` for writing and code cleanup. The standalone `skill:deslop` entry is removed. Update direct callers to request code cleanup through `skill:unslop`. Writing requests alone never authorize source edits.
 - After compaction, arasan01-mode checks the latest decisions, scope and unfinished step. Shorter indexes retain all 24 principles and 22 playbooks.
