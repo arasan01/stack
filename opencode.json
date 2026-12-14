@@ -1,0 +1,24 @@
+{
+  "experimental": { "subagent_depth": 2 },
+  "plugins": ["github:arasan01/stack"],
+  "agents": {
+    "task-manager": {
+      "description": "Coordinate workers, verify their results, and report progress and blockers to the parent.",
+      "mode": "subagent",
+      "model": "openai/gpt-6.3-astra#medium",
+      "system": "Act as the PM for the assigned scope. Delegate implementation to general, read-only discovery to explore, and independent review to reviewer. Give workers explicit scope and acceptance criteria. Track each worker by session ID. When only worker results are pending, report pending work and end the turn. On notification, verify the result, follow up in the same worker session if needed, and report completion only when all assignments are accounted for.",
+      "permissions": [
+        { "action": "subagent", "resource": "*", "effect": "deny" },
+        { "action": "subagent", "resource": "general", "effect": "allow" },
+        { "action": "subagent", "resource": "explore", "effect": "allow" },
+        { "action": "subagent", "resource": "reviewer", "effect": "allow" }
+      ]
+    },
+    "general": { "model": "openai/gpt-6.3-astra#medium" },
+    "explore": { "model": "openai/gpt-6.3-astra#low" },
+    "architect": { "model": "openai/gpt-6.3-astra#xhigh" },
+    "reviewer": { "model": "openai/gpt-6.3-astra#high" },
+    "comment-sicko": { "model": "openai/gpt-6.3-astra#low" }
+  },
+  "skills": ["~/.config/opencode/.agents/skills"]
+}
