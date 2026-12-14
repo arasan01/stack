@@ -1,9 +1,11 @@
 name: Ubuntu compatibility experiment
 
 on:
-  pull_request:
-    paths:
-      - .github/workflows/ubuntu-compat.yml
+  workflow_call:
+
+concurrency:
+  group: ubuntu-compat-${{ github.event_name == 'push' && github.run_id || github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -91,9 +93,9 @@ jobs:
       - name: Worktree audit
         run: |
           read -ra guest <<< "$GUEST_BUN"
-          timeout 240 "${guest[@]}" test --timeout 30000 tests/worktree-audit.test.mjs
+          timeout -k 5s 240s "${guest[@]}" test --timeout 30000 tests/worktree-audit.test.mjs
       - name: Hooks and subprocess safety
         if: ${{ !cancelled() && steps.runtime.outcome == 'success' }}
         run: |
           read -ra guest <<< "$GUEST_BUN"
-          timeout 120 "${guest[@]}" test --timeout 30000 tests/omp-smoke.test.mjs
+          timeout -k 5s 120s "${guest[@]}" test --timeout 30000 tests/omp-smoke.test.mjs
