@@ -2,6 +2,10 @@
 
 This file is the release changelog, with one `## <version> - <title>` entry per release, newest first.
 
+## 1.7.1 - clarify when to read arasan01-mode
+
+- The [arasan01-mode](skills/arasan01-mode/SKILL.md) description now asks agents to read it before starting a task or using other skills.
+
 ## 1.7.0 - unify cleanup and simplify resuming work
 
 - [Twitter](skills/twitter/SKILL.md) reads public X posts, threads, replies, profiles and recent posts through the FxTwitter v2 API.
