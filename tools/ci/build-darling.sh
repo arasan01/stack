@@ -21,8 +21,9 @@ git -C src/external/swift lfs pull
 # Use Ubuntu's CMake and Clang, not the runner's preinstalled toolchains.
 export PATH="/usr/bin:$PATH"
 # Match debian/rules: -O3 breaks libnetwork's assembly aliases.
+# hdiutil links DiskArbitration, which is not part of the CLI component.
 cmake -S . -B build -DCMAKE_INSTALL_PREFIX=/usr \
-  -DCOMPONENTS=cli -DDARLING_ARCHS=x86_64 -DSWIFT_TOOLCHAIN=OFF -DENABLE_METAL=OFF \
+  -DCOMPONENTS=cli,dev_gui_stubs_common -DDARLING_ARCHS=x86_64 -DSWIFT_TOOLCHAIN=OFF -DENABLE_METAL=OFF \
   -DCMAKE_BUILD_TYPE=Release -DCMAKE_POSITION_INDEPENDENT_CODE=ON \
   -DCMAKE_{C,CXX,OBJC,OBJCXX}_FLAGS_RELEASE='-O2 -DNDEBUG'
 cmake --build build --parallel "$(nproc)"
