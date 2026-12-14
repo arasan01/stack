@@ -21,7 +21,7 @@ Write one sentence in the viewer's words. Sketch two different openings, such as
 
 ## Choose a direction
 
-Read the matching sections of [the nine film studies](references/films.md) for shot and sound cues. Choose one organizing idea. Borrow a second technique only if it solves a specific transition.
+[Study the references](references/films.md#direct-from-a-reference) before boarding. Watch relevant passages from two or three films. Follow the brief if it names a specific film.
 
 | What must come across? | Start here | What holds the film together? |
 | --- | --- | --- |
@@ -31,7 +31,7 @@ Read the matching sections of [the nine film studies](references/films.md) for s
 | A voice, sound or performance | 4 Eleven v4 or 7 Chimera | Follow the breath or pass a line from host to sample |
 | Credibility of a live interaction | 9 Y Combinator | Show the constraint and response in a continuous view |
 
-For new references, inspect actual frames and sound where available. Log time, visible change, audible cue, interpretation and what to try. Separate observation from inference and disclose gaps. Design original shots, words and music.
+Choose one idea to carry through the film. Mark the source time, movement, sound cue and intended effect on the relevant beat. Distinguish playback from notes. Disclose gaps.
 
 Define the look in shootable terms. Pick a focal object, scale, lighting direction, palette, type hierarchy, movement rule and sound perspective. State what stays still. Prove the look on the hardest frame at delivery size. A busy backdrop behind a small result usually needs lower contrast or less motion.
 
@@ -87,7 +87,7 @@ Use the project's editor or renderer. Keep captures, editable timeline, stems an
 
 ## Watch the export
 
-Decode the file. Check dimensions, duration, frame rate, audio streams and the first and last frames. Play through every transition at normal speed. Check for clipped text, missing glyphs, black flashes, drift, clicks and buried speech. Watch muted for comprehension and listen without the picture for pacing. For sound-led products, ensure the muted view signals what to listen for. Check reduced motion when requested.
+Compare the key transition with its reference at speed. Decode the file. Check dimensions, duration, frame rate, audio streams and the first and last frames. Play through every transition at normal speed. Check for clipped text, missing glyphs, black flashes, drift, clicks and buried speech. Watch muted for comprehension and listen without the picture for pacing. For sound-led products, ensure the muted view signals what to listen for. Check reduced motion when requested.
 
 If the destination has a size cap, keep the master and [check the smaller copy](references/showcase.md#check-the-copy-people-will-watch) at its actual dimensions.
 
