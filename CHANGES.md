@@ -2,6 +2,10 @@
 
 This file is the release changelog, with one `## <version> - <title>` entry per release, newest first.
 
+## 1.7.4 - tolerate Plugin Creator display changes
+
+- Ignore uploader details and the plugin icon when checking saved copies and planning ZIP updates. Continue verifying the entire release ZIP, hooks, skills and their assets.
+
 ## 1.7.3 - support private installs in active workspaces
 
 - Plan and verify Stack ZIP installs and updates in ChatGPT Work and Codex using the creator's workspace inventory. Keep personal accounts on the existing paginated lookup.
