@@ -2,7 +2,7 @@
 
 [OMP のセットアップ](../skills/arasan01-help/references/setup-omp.md#readme-の依頼を受けたら)には日本語の推敲用の [yomiyasu](https://github.com/nanaism/yomiyasu) と資料調査用の [imozuru](https://github.com/MaryCache/imozuru) が必要です。どちらも stack とは別に導入します。
 
-[OpenCode v2 のセットアップ](../skills/arasan01-help/references/setup-opencode.md#外部スキルを導入更新する)でも `yomiyasu` と `imozuru` を使います。「stack だけ」の場合はどちらも対象外です。未導入なら配布元のアーカイブから OpenCode のユーザー設定内の `skills/` に配置します。共有先にあればそのまま使います。`skills@1.11.0` は `-g -a opencode --copy` でも Codex などと共有する `~/.agents/skills/` に書き込むため、共有先の変更を依頼された場合だけ使います。下の一括更新手順は OpenCode には適用しません。
+[OpenCode v2 のセットアップ](../skills/arasan01-help/references/setup-opencode.md#外部スキルを導入更新する)では、未導入の `yomiyasu` と `imozuru` を `~/.config/opencode/` で `skills` CLI のプロジェクトとして管理します。共有先にあればそのまま使います。「stack だけ」の場合はどちらも対象外です。
 
 ChatGPT Work と Codex の個人版は[共通の導入・更新手順](../skills/arasan01-help/references/setup-chatgpt.md)を使います。Codex で以下の手順を使うのは外部ツールを依頼された場合だけです。stack と旧版の pstack は対象から外します。
 

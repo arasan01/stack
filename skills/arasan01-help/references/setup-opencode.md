@@ -53,15 +53,48 @@ opencode plugin add github:arasan01/stack
 
 外部スキルは stack に含まれず、`opencode plugin update` でも更新されません。対象は `yomiyasu` と `imozuru` です。`imogui` は明示的な依頼がない限り追加も更新もしません。
 
-まず、使用中の OpenCode のユーザー設定内の `skills/`（通常は `~/.config/opencode/skills/`）、`~/.agents/skills/`、`~/.claude/skills/`、`opencode debug config` の `skills` とリンク先を調べます。同じ ID があれば別の場所に追加しません。配布元が不明または異なる場合や、無効化、バージョン固定、手元の変更がある場合は、そのスキルを変更せず理由を報告します。
+`opencode debug config` で使用中のユーザー設定ディレクトリと追加の `skills` を確認します。以下は標準の `~/.config/opencode` を使う例です。別の場所を使っている場合は、コマンドと設定の両方を読み替えてください。
+
+まずユーザー設定内の `.agents/skills/` と `skills/`、共有先の `~/.agents/skills/` と `~/.claude/skills/`、追加の読み込み先とリンク先を確認します。共有先にあるものはそのまま使います。同じ ID を重複して導入せず、配布元が不明なもの、無効化やバージョン固定、手元の変更があるものは変更せず理由を報告します。
 
 ### OpenCode 専用に導入する（既定）
 
-共有先にあるスキルはそのまま使い、更新を保留します。OpenCode 専用のスキルは次の手順で一つずつ扱います。
+OpenCode のユーザー設定ディレクトリを [skills CLI](https://github.com/vercel-labs/skills) のプロジェクトとして使います。`-p` でプロジェクト内に限定します。未登録の `.agents/skills/` に対象外のスキルが混在している場合は、下の `cd` と更新時の `cd` を空の専用ディレクトリに変更し、読み込み先にもその配下の `.agents/skills/` を指定します。
 
-1. [nanaism/yomiyasu](https://github.com/nanaism/yomiyasu) または [MaryCache/imozuru](https://github.com/MaryCache/imozuru) のリリースか、コミットを指定したソースアーカイブを読み込み対象外の一時ディレクトリに展開します。`skills/yomiyasu/` または `skills/imozuru/` を付属ファイルごと取り出し、`SKILL.md` の `name` と内容を確認します。
-2. 更新時は導入済みの版も同じ配布元から別に展開し、対象フォルダ全体を手元のものと比較します。旧版を特定できない場合や、ファイルの追加・削除を含めて差がある場合は更新を保留します。
-3. 未導入ならユーザー設定の `skills/` 直下に対象フォルダを置きます。更新時は新旧の差分を確認し、旧フォルダを読み込み対象外に退避してから新版と入れ替えます。失敗したら旧版に戻します。次回の比較用に配布元とタグまたはコミットを結果に記載します。
+CLI の設定で `lockfile: false` なら導入を保留します。既存の設定と `skills-lock.json` を退避し、未導入のものだけ次の `add` を実行します。失敗した場合やロックに記録されなかった場合は、今回追加した分だけを取り消し、設定とロックを元に戻します。
+
+```sh
+cd ~/.config/opencode || exit 1
+npx --yes skills@1.11.0 add nanaism/yomiyasu -p -a opencode --skill yomiyasu -y
+npx --yes skills@1.11.0 add MaryCache/imozuru -p -a opencode --skill imozuru -y
+```
+
+`.agents/skills/<名前>/SKILL.md` と `skills-lock.json` の配布元・コミットを確認します。`opencode.json` または `opencode.jsonc` の `skills` 配列に次のパスを一度だけ追加します。既存の `plugins` やほかの読み込み先は残してください。
+
+```json
+{
+  "skills": ["~/.config/opencode/.agents/skills"]
+}
+```
+
+[追加の読み込み先](https://opencode.ai/docs/skills/#sources)に相対パスを使うと作業ディレクトリによって参照先が変わるため、`~/` からのパスか絶対パスを使います。`opencode reload` を実行し、普段の作業ディレクトリで[読み込みを確認](#読み込みを確認する)します。
+
+### OpenCode 専用のスキルを更新する
+
+導入時と同じディレクトリで、`skills-lock.json` の記録と実際の配置が一致し、手元の変更がないものだけを名前で指定します。片方だけを更新するときは、その名前だけを残してください。実行前に対象フォルダとロックのコピーを読み込み対象外に保存します。
+
+```sh
+cd ~/.config/opencode || exit 1
+npx --yes skills@1.11.0 update -p yomiyasu imozuru
+```
+
+更新後はロックのコミットと配置を確認します。更新に失敗した場合や記録と配置が一致しない場合は、今回の対象フォルダとロックをまとめて復元します。整合が取れてから `opencode reload` を実行し、読み込み元を確認します。
+
+### 以前の手動配置から移行する
+
+`~/.config/opencode/skills/<名前>/` に直接置いたものは `update -p` の管理外です。導入済みのタグかコミットを特定し、[yomiyasu](https://github.com/nanaism/yomiyasu) または [imozuru](https://github.com/MaryCache/imozuru) の同じ版の `skills/<名前>/` と付属ファイルを含めて比較します。版が分からない場合や差分がある場合は移行を保留します。
+
+一致した場合は一つずつ、旧フォルダを読み込み対象外に退避してから上の専用導入手順を実行します。失敗したら、その作業で追加した分だけを取り消し、旧フォルダ、設定、ロックを元に戻します。
 
 ### 共有先の変更を明示的に依頼された場合
 
