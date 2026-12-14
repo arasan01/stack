@@ -6,6 +6,12 @@ The parent owns the plan, native task list and outcome. Track later decisions wi
 
 Before editing, identify the entry point and build and verification commands. Verify through the product's actual consumer, such as a browser, native app, service request or library client. Reproduce bugs on that surface per [Bug fix](playbooks/bug-fix.md). Fix defects blocking the agreed outcome within scope and report unrelated findings separately.
 
+## Preparing a change
+
+For your own implementation diff, finish `skill:unslop` code cleanup before verification. When preparing that implementation for review, include `skill:no-comments` in cleanup. Skip code cleanup for read-only or prose-only tasks. An explicit comment audit follows its own brief.
+
+Verify the resulting diff, then obtain any independent correctness review the playbook requires. Reuse existing results for an unchanged diff and context. If either changes, repeat affected verification and required review before relying on the verdict. Run checks required for each new head.
+
 ## Select helpers
 
 Load helpers for the next decision. Return to the current step afterward.
@@ -13,10 +19,10 @@ Load helpers for the next decision. Return to the current step afterward.
 - For requested restatements use `skill:in-your-own-words`. For empirical choices use [Prototype](playbooks/prototype.md).
 - For UI, pass the same task, evidence and constraints to designers and implementers. The design skill owns principles, references and preview approval. The playbook owns delivery.
 - Name the data shape before writing logic. Use `skill:architect` for structure, `skill:swarm` for independent work, `skill:arena` for competing candidates and `skill:interrogate` for contested designs.
-- Use `skill:unslop` for writing or editing prose and `skill:technical-writing` for docs, PRs and messages for others. Follow [skill authoring](playbooks/authoring-a-skill.md) for skills.
-- Run the `skill:unslop` code cleanup before committing and `skill:no-comments` before review. Use `skill:nuclear-code-quality-review` for strict structural audits. Preserve independent correctness review and authorized scope.
+- Use `skill:technical-writing` for docs and messages, `skill:unslop` for a prose pass. Follow [skill authoring](playbooks/authoring-a-skill.md) for skills.
+- Use `skill:nuclear-code-quality-review` for strict structural audits within scope.
 - Run `skill:benchmark-checklist` before acting on a measured speedup or regression.
-- For PR descriptions, reviewer guidance or commit organization, use `skill:make-pr-easy-to-review`. Drafting grants no permission to publish, rewrite history or start review.
+- For PR titles, descriptions, reviewer guidance or commit organization, start with `skill:make-pr-easy-to-review`. Drafting grants no permission to publish, rewrite history or start review.
 - Route PR status to [Babysit](playbooks/babysit.md) and bot findings to [Bugbot triage](references/bugbot-triage.md). Opening a PR alone never starts monitoring.
 - Before authorized deployment, load the platform skill. Verify on the actual product before shipping.
 - Use `skill:show-me-your-work` for long, autonomous or multi-phase runs. Keep the decision log local unless it must accompany the change.

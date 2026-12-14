@@ -33,7 +33,7 @@ For a larger change, show where the important decision lives and why to inspect 
 
 State what was exercised and the result. Give a reproducible command or short scenario. Distinguish local results from CI, and tests from an end-to-end run. Name missing or failed checks and what remains uncertain. For performance, give comparable before and after values with units. For UI changes, describe the action and visible result at the relevant size. Link supporting captures only if sharing is permitted and reviewers can access them. Never paste private paths, agent transcripts, or raw logs.
 
-Use `skill:technical-writing` and `skill:unslop`. Write directly in the project's language. Do not translate English section names into a checklist. Remove any sentence that could describe an unrelated PR unchanged.
+Use `skill:technical-writing` for audience, accuracy and the final prose pass. Keep the change and verification readable in under a minute. Do not translate English section names into a checklist. Remove any sentence that could describe an unrelated PR unchanged.
 
 ## Deliver only what was requested
 

@@ -15,7 +15,7 @@ Recommend the narrowest skill that fits. For a broader task, use `skill:arasan01
 | Design, implement, or review an interface | [Choose an interface workflow](#choose-an-interface-workflow) |
 | Choose and integrate solutions to the same task | `skill:arena` |
 | Divide work into independent assignments or run a race | `skill:swarm` |
-| Draft a PR description, guide reviewers, or clean up commits | `skill:make-pr-easy-to-review` |
+| Draft a PR title or description, guide reviewers, or organize commits | `skill:make-pr-easy-to-review` |
 | Read review threads without changing the PR | `skill:get-pr-comments` |
 | Repair a failing check or resolve a merge conflict | `skill:fix-ci` or `skill:fix-merge-conflicts` |
 | Maintain a single PR outside arasan01-mode | `skill:babysit` |
@@ -27,7 +27,7 @@ Recommend the narrowest skill that fits. For a broader task, use `skill:arasan01
 | Work on TypeScript | `skill:typescript-best-practices` |
 | Review comments in source code | `skill:no-comments` |
 | Edit prose, clean a diff, or edit Japanese | `skill:unslop` |
-| Write docs, PR descriptions, or commit messages | `skill:technical-writing` |
+| Write docs or commit messages | `skill:technical-writing` |
 | Restate the last answer in plain language | `skill:bro` |
 | Build or update a project driver and feature map | `skill:create-verification-skill` or `skill:maintain-verification-skill` |
 | Prove an invariant or check whether a proof still matches the code | `skill:create-formal-verification-skill` or `skill:maintain-formal-verification-skill` |

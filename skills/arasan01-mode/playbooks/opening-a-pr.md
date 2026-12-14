@@ -4,7 +4,7 @@ Use this playbook only when the user or an accepted delivery plan authorizes ope
 
 **Prepare the change.** Confirm the target repository, base, head, and intended changes. Keep unrelated tracked and untracked work intact. Use isolated checkouts or disjoint paths for concurrent writers. Reconcile their work before integrating. Do not rewrite existing history just to open a PR.
 
-Run the `skill:unslop` code cleanup before committing and `skill:no-comments` before review. Satisfy the selected workflow's independent correctness-review gate. Opening a PR alone does not require an extra `skill:interrogate` run.
+Check the final diff and its evidence against [Preparing a change](../workflows.md#preparing-a-change). Opening a PR alone authorizes no extra edits or review rounds.
 
 **Write the title and body.** Use `skill:make-pr-easy-to-review` to write the title and body. Supply the actual base-to-head diff, author intent, and verification results. Reuse a prepared draft if it still matches the revision. Keep publication in this playbook.
 

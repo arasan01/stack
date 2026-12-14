@@ -28,7 +28,7 @@ Start with [arasan01-help](../skills/arasan01-help/SKILL.md) for [installation a
 | `skill:typescript-best-practices` | ground type-system discipline in TypeScript syntax |
 | `skill:teach` | explain a concrete case and what changes when one condition differs |
 | `skill:swarm` | check independent targets or run a race, accounting for failed or missing results |
-| `skill:technical-writing` | write docs, RFCs, readmes, PR descriptions, and commit messages to one layered standard |
+| `skill:technical-writing` | write or review docs, RFCs, readmes and commit messages |
 | `skill:bro` | restate the last message in plain human language, no jargon |
 | `skill:figure-it-out` | design a rigorous, auditable playbook for a task no bundled playbook fits |
 | `skill:show-me-your-work` | log decisions to a reviewable tsv decision trail |
@@ -36,7 +36,7 @@ Start with [arasan01-help](../skills/arasan01-help/SKILL.md) for [installation a
 | `skill:recall` | catch up on recent working context from chat history, live state, and the shared record |
 | `skill:arasan01-help` | answer a question about stack with the prompt to send and the file the answer came from |
 | `skill:unslop` | edit prose including Japanese or clean up a code diff before commit |
-| `skill:no-comments` | strip comments before review, fix the accepted findings, encode claimed constraints |
+| `skill:no-comments` | audit source comments on request or before implementation review |
 | `skill:create-verification-skill` | generate a project-local verification skill and feature map |
 | `skill:maintain-verification-skill` | re-sync a drifted verification skill and its feature map |
 | `skill:create-formal-verification-skill` | generate a project-local check for a high-risk property beyond the cases tests reach |

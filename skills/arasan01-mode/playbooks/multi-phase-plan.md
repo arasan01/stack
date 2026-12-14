@@ -5,7 +5,7 @@ The plan is the deliverable. Do not implement. Follow the [host guidance](../SKI
 1. If the change is one or two files with an obvious approach, say why it does not need a multi-phase plan and stop.
 2. Trace the affected code using [pre-change grounding](../SKILL.md#before-choosing-a-change). Settle empirical questions with [Prototype](prototype.md) within the accepted brief. Save the branch, SHA, and evidence. Ask the operator only about product or preference calls an experiment cannot settle.
 3. Fill in the checklist below without leaving placeholders. Use the operator's path or `docs/` in the agreed durable project store. Open with the affected consumers and PR IDs in landing order. Record dependencies and file boundaries, then give each PR one change and its own evidence. Use [Autopilot-full](autopilot-full.md) for independent PRs, [Autopilot-stack](autopilot-stack.md) for a dependent chain, or `skill:figure-it-out` for a bespoke program. The execution workflow owns topology and handoff. This plan grants no merge authority.
-4. Apply `skill:technical-writing` and `skill:unslop`. Resolve the bundled [check-plan.mjs](../scripts/check-plan.mjs) from the active arasan01-mode skill. Run `node <resolved-check-plan-path> <plan.md>` and fix its diagnostics. The checker validates structure, not proof that the planned checks passed.
+4. Apply `skill:technical-writing`. Resolve the bundled [check-plan.mjs](../scripts/check-plan.mjs) from the active arasan01-mode skill. Run `node <resolved-check-plan-path> <plan.md>` and fix its diagnostics. The checker validates structure, not proof that the planned checks passed.
 5. Hand back the plan path and checker output. Stop. Execution requires the operator's explicit go.
 
 ````markdown

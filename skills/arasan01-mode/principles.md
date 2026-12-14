@@ -30,11 +30,11 @@ Read each applicable general principle's leaf skill in full. Use `skill:principl
 - **Fix Root Causes.** Tracing a defect to its source.
 - **Sequence Work into Verifiable Units** (**principle-sequence-verifiable-units**). Splitting sweeps, migrations or stacked changes.
 - **Test Behavior, Not Implementation** (**principle-test-behavior-not-implementation**). Writing, changing or retaining tests.
-- **Explain the Number** (**principle-explain-the-number**). Before measuring or trusting a performance or evaluation result.
+- **Explain the Number** (**principle-explain-the-number**). Before measuring, trusting, reporting or acting on performance or evaluation results.
 
 **Delegation**
 
-- **Guard the Context Window.** Narrowing large inputs while preserving evidence.
+- **Guard the Context Window.** Large outputs, long files, repeated reads or parallel work could crowd out evidence.
 - **Never Block on the Human.** Waiting for decisions while reversible work remains.
 
 **Meta**
