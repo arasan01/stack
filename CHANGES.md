@@ -2,6 +2,11 @@
 
 This file is the release changelog, with one `## <version> - <title>` entry per release, newest first.
 
+## 1.7.3 - support private installs in active workspaces
+
+- Plan and verify Stack ZIP installs and updates in ChatGPT Work and Codex using the creator's workspace inventory. Keep personal accounts on the existing paginated lookup.
+- Remove the fixed release example from the setup prompt.
+
 ## 1.7.2 - synchronize package versions
 
 - Align the OMP marketplace version with the package and plugin manifests. Version 1.7.1 did not pass package validation.
