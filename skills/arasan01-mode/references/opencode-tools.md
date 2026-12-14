@@ -31,4 +31,4 @@ Respect [agent model settings](https://opencode.ai/docs/agents/#model). A child 
 
 ## Session pickup
 
-Follow [Session pickup](../playbooks/session-pickup.md) from the project checkpoint. Use `skill:recall` for authorized session history. The user can reopen a session with `/sessions` in the [TUI](https://opencode.ai/docs/cli/tui/). After compaction, recover the brief and current evidence before continuing. A summary does not authorize new work.
+After compaction, use `skill:resume` to recover the current conversation. For another session, follow [Session pickup](../playbooks/session-pickup.md) from the project checkpoint and use `skill:recall` for authorized history. The user can reopen a session with `/sessions` in the [TUI](https://opencode.ai/docs/cli/tui/).

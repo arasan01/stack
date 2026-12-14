@@ -35,6 +35,7 @@ Start with [arasan01-help](../skills/arasan01-help/SKILL.md) for setup on [OMP](
 | `skill:show-me-your-work` | log decisions to a reviewable tsv decision trail |
 | `skill:blast-radius` | find what a change could break beyond the diff and prove safety by running code |
 | `skill:recall` | catch up on recent working context from chat history, live state, and the shared record |
+| `skill:resume` | recover the goal and next authorized step from the current conversation after compaction |
 | `skill:arasan01-help` | answer a question about stack with the prompt to send and the file the answer came from |
 | `skill:unslop` | edit prose including Japanese or clean up a code diff before commit |
 | `skill:no-comments` | audit source comments on request or before implementation review |
@@ -92,7 +93,7 @@ stack installs as a canonical OMP package at the repository root:
 
 ## Default session rules
 
-The [Working together section](../skills/arasan01-mode/SKILL.md#working-together) defines communication and collaboration across hosts. The [arasan01-mode rule](../rules/arasan01-mode.md) asks OMP’s `main` agent to read the full skill. Playbook delegates follow [worker.md](../skills/arasan01-mode/worker.md) to the shared section and keep their assigned role. Directly launched OMP agents without that brief receive no automatic instruction to read the section.
+The [Working together section](../skills/arasan01-mode/SKILL.md#working-together) defines communication and collaboration across hosts. The [arasan01-mode rule](../rules/arasan01-mode.md) asks OMP’s `main` agent to read the full mode at startup and use `skill:resume` once after each compaction. Playbook delegates follow [worker.md](../skills/arasan01-mode/worker.md) to the shared section and keep their assigned role. Directly launched OMP agents without that brief receive no automatic instruction to read the section.
 
 The [tool routing rule](../rules/tool-routing.md) applies to both main sessions and task agents. It selects dedicated tools for file and data operations and tells agents to switch tools when `bash` returns `Blocked:`. It does not change `bashInterceptor`.
 

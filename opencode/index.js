@@ -103,7 +103,7 @@ export default {
     await ctx.session.hook("context", async (event) => {
       const session = await ctx.session.get({ sessionID: event.sessionID });
       event.system.push({ type: "text", text: common });
-      if (!session.parentID) event.system.push({ type: "text", text: main });
+      if (!session.parentID) event.system.push({ type: "text", text: `${main}\nCurrent OpenCode session ID: ${event.sessionID}` });
       if (event.agent !== "reviewer") return;
       event.system.push({ type: "text", text: reviewer });
       if (await isDefaultReviewer()) {

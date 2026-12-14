@@ -132,6 +132,7 @@ async function check(api, workspace, requests, agents, { agents: configured, opt
     const childTurn = userTurn(text);
     assert.ok(childTurn, `The local provider did not receive the ${agent} prompt`);
     checkScope(systemText(childTurn), agent);
+    assert.ok(!systemText(childTurn).includes(session.id), "Parent session ID leaked to child");
     return childTurn;
   }
 
@@ -187,6 +188,9 @@ async function check(api, workspace, requests, agents, { agents: configured, opt
     return instructions.includes("Preserve the role, authorized scope") && instructions.includes("unfinished step");
   }), "Missing stack instructions in the compaction request");
 
+  assert.ok(history.some(message => message.type === "user" && message.text === prompt),
+    "Original user request unavailable in the compacted session");
+  await api(`experimental/${path}/skill`, { id: "resume", resume: false });
   const resumePrompt = "After compaction, reply with stack-smoke-ok.";
   await api(`${path}/prompt`, { text: resumePrompt });
   await api(`experimental/${path}/wait`, {});
@@ -194,7 +198,10 @@ async function check(api, workspace, requests, agents, { agents: configured, opt
   assert.ok(resumed, "The local provider did not receive the resumed prompt");
   const resumedSystem = systemText(resumed);
   checkScope(resumedSystem, "main");
-  assert.match(resumedSystem, /After compaction, reload the mode once/, "Missing mode reload guidance after compaction");
+  assert.match(resumedSystem, /After each compaction, reload the mode and use skill:resume/, "Missing recovery guidance");
+  assert.ok(!resumedSystem.includes("skill:recall"), "Cross-session lookup requested after compaction");
+  assert.ok(resumedSystem.includes(`Current OpenCode session ID: ${session.id}`), "Wrong recovery session");
+  assert.ok(JSON.stringify(resumed.messages).includes("Resume the current session"), "Missing resume instructions");
   console.log(`OpenCode ${version}: ${expected.length} checkout skills, three stack subagents, main and child context, read-only reviewer, skill activation and compaction`);
 }
 
