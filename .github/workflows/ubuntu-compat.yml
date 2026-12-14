@@ -14,7 +14,7 @@ jobs:
   compatibility:
     name: ${{ matrix.layer }} / ${{ matrix.os }} Bun
     runs-on: ubuntu-24.04
-    timeout-minutes: ${{ matrix.minutes }}
+    timeout-minutes: 25
     defaults:
       run:
         shell: bash
@@ -23,19 +23,16 @@ jobs:
       matrix:
         include:
           - layer: Darling
-            minutes: 180
             os: darwin
             archive: bun-darwin-x64-baseline
             integrity: OSfsTZstc898HHElhU4NccaBGOSSDn5VfahiVTnidZ9B/+wb7WTyfZJaBeJcfjwJ9H2W9uTh2TGtl3UfcXgV9g==
           - layer: Wine
-            minutes: 25
             os: win32
             archive: bun-windows-x64-baseline
             integrity: uIjLUC1S9DWgICzuoMba7vurBJnBruE4S5CxnvmZkdqWVXRzx1Rgu636HoH+k0qeaQCFh3jeG3JQ1y6fRHv0sw==
     env:
       TARGET: ${{ matrix.os }}
       WINEDEBUG: -all,err+all
-      WINEDLLOVERRIDES: powershell.exe=n;mshtml=
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -54,22 +51,15 @@ jobs:
           test "$(openssl dgst -sha512 -binary bun.tgz | openssl base64 -A)" = "$INTEGRITY"
           tar -xzf bun.tgz
           file package/bin/*
-          sudo apt-get update -qq
-      - name: Build Darling from pinned master
+      - uses: arasan01/setup-darling@eda7de4230e3e8bb738ee3b7a952de45f7bbba45 # v1.0.0
         if: matrix.os == 'darwin'
-        run: bash tools/ci/build-darling.sh
-      - name: Check Darwin shell
-        if: matrix.os == 'darwin'
-        run: |
-          timeout -k 5 60 darling shell uname -s
-          echo "GUEST_BUN=darling shell /Volumes/SystemRoot$RUNNER_TEMP/package/bin/bun" >> "$GITHUB_ENV"
-      - name: Install Wine 12, MinGit, du, Node and PowerShell
+      - uses: arasan01/setup-wine@3a3109306ee0204eefa8201362814f9061e52f5f # v1.0.0
         if: matrix.os == 'win32'
-        run: bash tools/ci/setup-wine.sh
+        with:
+          tools: 'true'
       - name: Verify target platform and checkout
         id: runtime
         run: |
-          read -ra guest <<< "$GUEST_BUN"
           probe="$RUNNER_TEMP/probe.js"
           cat > "$probe" <<'JS'
           console.log(process.platform, process.arch, Bun.version, process.cwd());
@@ -77,7 +67,14 @@ jobs:
           if (!await Bun.file('tests/worktree-audit.test.mjs').exists()) process.exit(1);
           console.log('Verified target runtime');
           JS
-          if [[ $TARGET == darwin ]]; then probe="/Volumes/SystemRoot$probe"; else probe="Z:${probe//\//\\}"; fi
+          if [[ $TARGET == darwin ]]; then
+            guest=(darling shell "/Volumes/SystemRoot$RUNNER_TEMP/package/bin/bun")
+            probe="/Volumes/SystemRoot$probe"
+          else
+            guest=(wine "$RUNNER_TEMP/package/bin/bun.exe")
+            probe="Z:${probe//\//\\}"
+          fi
+          echo "GUEST_BUN=${guest[*]}" >> "$GITHUB_ENV"
           timeout 60 "${guest[@]}" "$probe" "$TARGET" | tee "$RUNNER_TEMP/probe.log"
           tr -d '\r' < "$RUNNER_TEMP/probe.log" | grep -Fx 'Verified target runtime'
       - name: Worktree audit
