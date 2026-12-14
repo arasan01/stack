@@ -39,7 +39,7 @@ function localModel() {
   return { server, requests };
 }
 
-function environment(root, port, { reviewer, options }) {
+function environment(root, port, { agents, options }) {
   const home = join(root, "home");
   const config = join(root, "config", "opencode");
   mkdirSync(home);
@@ -48,7 +48,7 @@ function environment(root, port, { reviewer, options }) {
     plugins: [options ? { package: repo, options } : repo],
     update: "disable",
     model: `${model.providerID}/${model.id}`,
-    agents: reviewer ? { reviewer } : undefined,
+    agents,
     permissions: ["shell", "edit", "subagent"].map(action => ({ action, resource: "*", effect: "allow" })),
     policies: [
       { action: "provider.use", resource: "*", effect: "deny" },
@@ -103,21 +103,20 @@ function checkScope(system, role) {
     `OMP instructions leaked into ${role}`);
 }
 
-async function check(api, workspace, requests, agents, { reviewer, options }) {
+async function check(api, workspace, requests, agents, { agents: configured, options }) {
   const { version } = await api("info");
   assert.equal(version, "2.5.1", `Expected OpenCode 2.5.1 on PATH, received ${version}`);
   const location = new URLSearchParams({ "location[directory]": workspace });
-  for (const id of ["architect", "comment-sicko"]) {
-    assert.equal(agents.find(agent => agent.id === id)?.mode, "subagent", `Missing OpenCode subagent: ${id}`);
+  for (const id of ["architect", "comment-sicko", "reviewer"]) {
+    const agent = agents.find(agent => agent.id === id);
+    assert.equal(agent?.mode, options?.[id] === false ? "primary" : "subagent", `Wrong ${id} mode`);
+    if (configured?.[id]) assert.equal(agent.description, configured[id].description);
   }
-  const reviewerAgent = agents.find(agent => agent.id === "reviewer");
-  assert.equal(reviewerAgent?.mode, options?.reviewer === false ? "primary" : "subagent", "Wrong reviewer mode");
   const { data: plugins } = await api(`plugin?${location}`);
   const stack = plugins.find(plugin => plugin.id === "arasan01.stack");
   assert.equal(stack?.state.status, "active", `Stack plugin not active: ${JSON.stringify(plugins)}`);
   if (options?.reviewer === false) {
-    assert.equal(reviewerAgent.description, reviewer.description);
-    console.log(`OpenCode ${version}: reviewer opt-out preserved the native primary mode of a partial definition`);
+    console.log(`OpenCode ${version}: opt-outs preserved all three user-defined primary agents`);
     return;
   }
   const sessionOptions = { location: { directory: workspace }, model };
@@ -136,9 +135,9 @@ async function check(api, workspace, requests, agents, { reviewer, options }) {
     return childTurn;
   }
 
-  if (reviewer) {
+  if (configured?.reviewer) {
     const turn = await checkChild("reviewer");
-    assert.ok(systemText(turn).includes(reviewer.system), "Missing user-configured reviewer instructions");
+    assert.ok(systemText(turn).includes(configured.reviewer.system), "Missing user-configured reviewer instructions");
     assert.ok(turn.tools.includes("shell"), `User-configured reviewer lost shell: ${turn.tools}`);
     console.log(`OpenCode ${version}: user-configured reviewer instructions, shell and review scope preserved`);
     return;
@@ -257,5 +256,12 @@ async function smoke(config = {}) {
 }
 
 await smoke();
-await smoke({ reviewer: { mode: "subagent", description: "Smoke reviewer", system: "Review as the stack smoke fixture reviewer." } });
-await smoke({ reviewer: { description: "Primary smoke reviewer" }, options: { reviewer: false } });
+await smoke({ agents: { reviewer: { mode: "subagent", description: "Smoke reviewer", system: "Review as the stack smoke fixture reviewer." } } });
+await smoke({
+  agents: {
+    architect: { description: "Primary smoke architect" },
+    "comment-sicko": { description: "Primary smoke comment auditor" },
+    reviewer: { description: "Primary smoke reviewer" },
+  },
+  options: { architect: false, "comment-sicko": false, reviewer: false },
+});

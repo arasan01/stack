@@ -17,9 +17,9 @@ opencode debug agents
 
 OpenCode 2.5.1 では起動直後に `opencode plugin list` を実行すると、読み込みが終わる前に `No plugins found` と表示されることがあります。空の一覧だけで未導入や読み込み失敗と判断しないでください。
 
-### 既存の `reviewer` を使う場合
+### 同名のエージェントがある場合
 
-導入前に設定と `debug agents` の一覧で `reviewer` の有無を調べます。すでに定義があれば、次の導入手順では `opencode plugin add` やパスだけの指定を使わず、`opencode.json` または `opencode.jsonc` の `plugins` 配列に次のどちらか一方を追加します。
+設定と `debug agents` の一覧で `architect`、`comment-sicko`、`reviewer` を確認します。既存の定義がある名前だけ `options` で `false` にします。たとえば `reviewer` がある場合は `opencode.json` または `opencode.jsonc` の `plugins` 配列に次のどちらか一方を追加します。
 
 - GitHub 版：`{"package":"github:arasan01/stack","options":{"reviewer":false}}`
 - ローカル版：`{"package":"/home/me/src/arasan01-stack","options":{"reviewer":false}}`
@@ -28,7 +28,7 @@ OpenCode 2.5.1 はプラグインの後にエージェント設定を適用し�
 
 ## GitHub から導入する
 
-OpenCode 対応版が[公開](https://github.com/arasan01/stack/releases)され、既定ブランチに入った後で使う手順です。既存の `reviewer` がない場合だけ、次のコマンドでユーザー全体の設定に stack を追加します。特定のリリースを指定するコマンドではありません。
+同名のエージェントがなければ、次のコマンドで GitHub の既定ブランチからユーザー全体の設定に stack を追加します。
 
 ```sh
 opencode plugin add github:arasan01/stack
@@ -39,7 +39,7 @@ opencode plugin add github:arasan01/stack
 公開前や手元の変更を試すときは、GitHub 版の代わりにローカルのディレクトリを指定します。
 
 1. stack のルートで `bun install --frozen-lockfile` を実行します。
-2. 試したいプロジェクトの `opencode.json` または `opencode.jsonc` の `plugins` 配列に stack を追加します。既存の `reviewer` があれば上のローカル版の指定を使います。なければ次の例のように stack のルートの絶対パスを指定します。
+2. 試したいプロジェクトの `opencode.json` または `opencode.jsonc` の `plugins` 配列に stack を追加します。同名のエージェントがあれば上のローカル版の指定を使います。なければ次の例のように stack のルートの絶対パスを指定します。
 
 ```json
 {
@@ -83,7 +83,7 @@ opencode debug config
 opencode debug agents
 ```
 
-`debug config` で意図した配布元を確認します。`debug agents` が完了するまで待ち、一覧に `architect`、`comment-sicko`、`reviewer` があることを確認します。既存の `reviewer` を使う場合は導入前とモードや権限を比較します。表示されない場合は stack を追加し直さず、無効化の設定や読み込み時のエラーを調べます。
+`debug config` で意図した配布元を確認します。`debug agents` が完了するまで待ち、一覧に `architect`、`comment-sicko`、`reviewer` があることを確認します。既存のエージェントは導入前とモードや権限を比較します。表示されない場合は stack を追加し直さず、無効化の設定や読み込み時のエラーを調べます。
 
 stack 既定の `reviewer` は読み取り専用のサブエージェントです。実行時に使えるツールは OpenCode が許可した `read`、`glob`、`grep`、`skill` に限ります。全体設定で許可していても、編集、シェル実行、ほかのエージェントへの委任はできません。この制限はエージェント一覧の権限だけでは確認できません。
 

@@ -56,7 +56,7 @@ Start with [arasan01-help](../skills/arasan01-help/SKILL.md) for setup on [OMP](
 
 The `arasan01.stack` [server plugin](https://opencode.ai/docs/build/plugins/server/) registers the shared skills under their original IDs and adds `architect` and `comment-sicko` as subagents. By default, it also supplies a read-only `reviewer` subagent. At runtime, stack exposes only `read`, `glob`, `grep`, and `skill` to this reviewer, subject to OpenCode permissions. It blocks edits, shell commands, and delegation even when global settings allow them.
 
-If you already have a `reviewer`, [set `options.reviewer` to `false` when installing stack](../skills/arasan01-help/references/setup-opencode.md#既存の-reviewer-を使う場合). OpenCode 2.5.1 applies your agent settings after plugin defaults. A custom `system` replaces the default prompt and uses native permissions, but an omitted `mode` can still inherit `subagent` instead of `primary`. Opting out preserves your definition and keeps the extra review criteria.
+[Set each existing agent ID to `false` in `options`](../skills/arasan01-help/references/setup-opencode.md#同名のエージェントがある場合), for example `{"architect":false,"reviewer":false}`. OpenCode 2.5.1 applies your agent settings after plugin defaults. Without this opt-out, an omitted `mode` can inherit `subagent` instead of `primary`. An existing `reviewer` still receives the extra review criteria.
 
 The plugin reads its own instructions from `opencode/context/` at setup, not from OMP's `rules/` or Codex's `hooks/`. These instructions do not load skill bodies or grant permissions.
 

@@ -77,6 +77,7 @@ export default {
     }
     await ctx.agent.transform((editor) => {
       for (const { id, description, system } of agents) {
+        if (ctx.options[id] === false || editor.get(id)) continue;
         editor.update(id, (agent) => {
           agent.mode = "subagent";
           agent.description = description;

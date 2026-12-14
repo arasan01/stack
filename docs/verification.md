@@ -38,7 +38,7 @@ The server must load this checkout as `arasan01.stack`. The runner checks every 
 
 The runner allows edits, shell commands, and delegation globally, then inspects the tools in the model request for stack's default `reviewer` subagent. It expects `read` and `skill` but no `edit`, `patch`, `write`, `shell`, or `subagent`. It checks tool availability without executing a shell command.
 
-The runner checks that a `reviewer` subagent with a custom `system` keeps its prompt and shell access. With `options.reviewer` set to `false`, a user-defined `reviewer` without a `mode` must remain `primary`. The runner also compares instructions for a top-level session, an ordinary child, and a `reviewer` child. Only `reviewer` should receive the extra review criteria.
+The runner checks that a `reviewer` subagent with a custom `system` keeps its prompt and shell access. For each of the three agents, setting its ID to `false` in `options` must preserve a user definition with no explicit `mode` as `primary`. The runner also compares instructions for a top-level session, an ordinary child, and a `reviewer` child. Only `reviewer` should receive the extra review criteria.
 
 The runner cancels the check after 30 seconds and removes the temporary profile on exit. A pass demonstrates delivery to the model, not whether a model chooses to load skills or follows their instructions.
 
