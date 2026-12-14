@@ -1,7 +1,6 @@
 ---
 name: interface-design-workflow-build-example
 description: "Build or review a runnable example that teaches an interface decision. Research references without changing live services, keep the full task, and verify it locally."
-hide: true
 ---
 
 # Build a worked example

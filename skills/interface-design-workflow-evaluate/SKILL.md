@@ -1,7 +1,6 @@
 ---
 name: interface-design-workflow-evaluate
 description: "Review a UI, verify a redesign, or accept a worked example. Check task outcomes, recovery, access, appearance, and behavior in the intended host."
-hide: true
 ---
 
 # Evaluate an interface

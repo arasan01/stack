@@ -33,6 +33,8 @@ export function parseFrontmatter(text) {
   return { data: parseYaml(block[1]) ?? {}, body: text.slice(block[0].length) };
 }
 
+const internalSkill = /^(?:principle-|interface-design-(?:principle|workflow)-)/;
+
 export function agentSkills(skillsDir) {
   const root = resolve(skillsDir);
   if (!existsSync(root)) throw new Error(`skills directory does not exist: ${root}`);
@@ -69,8 +71,8 @@ export function agentSkills(skillsDir) {
     }
 
     const hidden = front.hide === true;
-    if (/^(?:principle-|interface-design-(?:principle|workflow)-)/.test(name) && !hidden) {
-      throw new Error(`${skillPath}: internal principles and workflows must specify hide: true`);
+    if (hidden && internalSkill.test(name)) {
+      throw new Error(`${skillPath}: principles and workflows must be visible to OMP`);
     }
 
     skills.push({ name, description, hidden, filePath: skillPath });
@@ -323,7 +325,7 @@ function validateAgentPlugin(root, version, skills) {
     throw new Error("plugin.json: category must match the Productivity marketplace listing");
   }
   for (const skill of skills) {
-    if (!skill.hidden) continue;
+    if (!internalSkill.test(skill.name)) continue;
     const metadata = join(dirname(skill.filePath), "agents/openai.yaml");
     if (parseYaml(readFileSync(metadata, "utf8"))?.policy?.allow_implicit_invocation !== false) {
       throw new Error(`${metadata}: internal skills require allow_implicit_invocation: false`);

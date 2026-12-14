@@ -1,7 +1,6 @@
 ---
 name: principle-attack-the-premise
 description: "Apply when two or more fixes that share one premise have failed the same gate. Write the premise down and test it directly before another fix depends on it."
-hide: true
 ---
 
 # Attack the premise

@@ -24,7 +24,7 @@ const repoRoot = fileURLToPath(new URL("..", import.meta.url));
 const skillsDir = join(repoRoot, "skills");
 
 describe("shared Agent Skills tree", () => {
-  test("public skills include arasan01-mode and human-interface-design but exclude internal principles and workflows", () => {
+  test("OMP lists the entry points and their referenced principles and workflows", () => {
     const skills = agentSkills(skillsDir);
     const pub = publicSkills(skillsDir);
     expect(pub).toContain("arasan01-mode");
@@ -32,7 +32,7 @@ describe("shared Agent Skills tree", () => {
     const internal = skills.filter(({ name }) => /^(?:principle-|interface-design-(?:principle|workflow)-)/.test(name));
     expect(internal.length).toBeGreaterThan(0);
     for (const { name } of internal) {
-      expect(pub).not.toContain(name);
+      expect(pub).toContain(name);
     }
   });
 
@@ -139,10 +139,10 @@ describe("agentSkills reads frontmatter as YAML", () => {
   });
 
   test.each(["principle-behavior", "interface-design-principle-behavior", "interface-design-workflow-behavior"])(
-    "%s cannot be registered as a public skill",
+    "%s cannot be hidden from OMP",
     (name) => {
-      expect(() => readSkill(name, `---\nname: ${name}\ndescription: d\n---\n`)).toThrow(
-        /internal principles and workflows must specify hide: true/,
+      expect(() => readSkill(name, `---\nname: ${name}\ndescription: d\nhide: true\n---\n`)).toThrow(
+        /must be visible to OMP/,
       );
     },
   );

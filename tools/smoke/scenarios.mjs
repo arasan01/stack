@@ -23,7 +23,11 @@ export async function packageDiscovery({ repoRoot, ompBin, outputDir, timeoutMs 
     const saveEvidence = () => writeFileSync(reportPath, JSON.stringify({ install, skills }, null, 2));
     saveEvidence();
     requireSuccess(install, "Isolated OMP package installation");
-    for (const name of ["arasan01-mode", "human-interface-design"]) {
+    const names = [
+      "arasan01-mode", "human-interface-design", "principle-experience-first",
+      "principle-prove-it-works", "principle-explain-the-number", "interface-design-workflow-evaluate",
+    ];
+    for (const name of names) {
       const result = await run(ompBin, ["read", `skill://${name}`], { cwd: fixture.workspace, env, timeoutMs });
       skills[name] = result;
       saveEvidence();
@@ -32,7 +36,7 @@ export async function packageDiscovery({ repoRoot, ompBin, outputDir, timeoutMs 
       const expectedPath = join(repoRoot, "skills", name, "SKILL.md");
       requireCondition(skillPath && realpathSync(skillPath) === realpathSync(expectedPath), `Native OMP did not resolve the installed checkout's ${name} skill`);
     }
-    return { checks: ["isolated native install", "installed arasan01-mode and human-interface-design reads without inference"] };
+    return { checks: ["isolated native install", `installed skill reads without inference: ${names.join(", ")}`] };
   } finally { fixture.dispose(); }
 }
 

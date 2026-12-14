@@ -1,7 +1,6 @@
 ---
 name: principle-experience-first
 description: "Apply to product, UX, and feature-scope tradeoffs. Judge options by what users can accomplish, not by implementation convenience."
-hide: true
 ---
 
 # Experience First

@@ -1,7 +1,6 @@
 ---
 name: principle-test-behavior-not-implementation
 description: "Apply when you write, change, or keep a test. Assert the result or effect its users can observe, including required absence. Check that a relevant defect fails the test and an internal refactor does not."
-hide: true
 ---
 
 # Test behavior, not implementation

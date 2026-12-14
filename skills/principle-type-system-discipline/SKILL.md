@@ -1,7 +1,6 @@
 ---
 name: principle-type-system-discipline
 description: "Apply when designing types or reviewing signatures in a statically typed language. Prevent invalid states and swapped arguments, parse external data at boundaries, and handle variants exhaustively."
-hide: true
 ---
 
 # Type System Discipline

@@ -1,7 +1,6 @@
 ---
 name: interface-design-workflow-visual-specification
 description: "Create, apply, or review a Google DESIGN.md. Choose a baseline, resolve tokens, and check that rendered components match their documented roles."
-hide: true
 ---
 
 # Work with a visual specification

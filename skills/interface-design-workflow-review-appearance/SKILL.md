@@ -1,7 +1,6 @@
 ---
 name: interface-design-workflow-review-appearance
 description: "Judge the appearance of a rendered interface against a task-matched reference. Check visual priority, app identity, layout, typography, and restraint. Report blockers separately from preferences and task results."
-hide: true
 ---
 
 # Review a rendered interface

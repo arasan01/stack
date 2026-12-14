@@ -1,7 +1,6 @@
 ---
 name: principle-build-the-lever
 description: "Apply to non-trivial edits, migrations, analyses, and checks. Give reviewers a way to repeat the work or verify the result. Reuse an existing tool when it covers the decision."
-hide: true
 ---
 
 # Build the Lever

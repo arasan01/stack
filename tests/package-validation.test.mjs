@@ -76,7 +76,7 @@ function createPackageFixture(mutate = () => {}) {
   mkdirSync(join(root, "skills", "principle-good"), { recursive: true });
   writeFileSync(
     join(root, "skills", "principle-good", "SKILL.md"),
-    "---\nname: principle-good\ndescription: A valid principle for testing.\nhide: true\n---\n\n# Principle\n",
+    "---\nname: principle-good\ndescription: A valid principle for testing.\n---\n\n# Principle\n",
   );
 
   mkdirSync(join(root, "skills/principle-good/agents"));
@@ -112,7 +112,7 @@ describe("OMP package validation and boundary checks", () => {
     const root = createPackageFixture();
     const result = validateAll(root);
     expect(result.skillsCount).toBe(2);
-    expect(result.publicSkillsCount).toBe(1);
+    expect(result.publicSkillsCount).toBe(2);
     expect(result.agentsCount).toBe(1);
   });
 
@@ -120,7 +120,7 @@ describe("OMP package validation and boundary checks", () => {
     const root = createPackageFixture();
     syncVersion(root, "1.2.3");
     expect(JSON.parse(readFileSync(join(root, "plugin.json"), "utf8")).version).toBe("1.2.3");
-    expect(validateAll(root).publicSkillsCount).toBe(1);
+    expect(validateAll(root).publicSkillsCount).toBe(2);
   });
 
   test("a quoted false cannot disable implicit invocation of an internal skill", () => {
@@ -178,7 +178,7 @@ describe("OMP package validation and boundary checks", () => {
       writeFileSync(join(r, "package.json"), JSON.stringify(pkg));
       rmSync(join(r, "omp"), { recursive: true });
     });
-    expect(validateAll(root).publicSkillsCount).toBe(1);
+    expect(validateAll(root).publicSkillsCount).toBe(2);
   });
 
   test("extension-free package passes with an empty extension list", () => {
@@ -187,7 +187,7 @@ describe("OMP package validation and boundary checks", () => {
       writeFileSync(join(r, "package.json"), JSON.stringify(pkg));
       rmSync(join(r, "omp"), { recursive: true });
     });
-    expect(validateAll(root).publicSkillsCount).toBe(1);
+    expect(validateAll(root).publicSkillsCount).toBe(2);
   });
 
   test("invalid extension list still fails", () => {
@@ -249,14 +249,9 @@ describe("OMP package validation and boundary checks", () => {
     expect(() => agentSkills(join(root, "skills"))).toThrow(/frontmatter name "different-name" != directory/);
   });
 
-  test("a principle leaf cannot become visible in the native skill listing", () => {
-    const root = createPackageFixture((r) => {
-      writeFileSync(
-        join(r, "skills", "principle-good", "SKILL.md"),
-        "---\nname: principle-good\ndescription: test\n---\n",
-      );
-    });
-    expect(() => agentSkills(join(root, "skills"))).toThrow(/hide: true/);
+  test("OMP lists principles even when Codex implicit invocation is disabled", () => {
+    const root = createPackageFixture();
+    expect(publicSkills(join(root, "skills"))).toContain("principle-good");
   });
 
   test("skill with legacy disable-model-invocation fails", () => {

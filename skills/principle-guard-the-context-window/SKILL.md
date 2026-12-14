@@ -1,7 +1,6 @@
 ---
 name: principle-guard-the-context-window
 description: "Apply when large outputs, long files, repeated reads, or parallel work threaten to crowd out the facts needed for the next decision."
-hide: true
 ---
 
 # Guard the Context Window
