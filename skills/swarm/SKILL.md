@@ -15,7 +15,7 @@ Define the outcome and what evidence would establish it. Pick the assignment pat
 - **Race:** Give workers the same goal. Choose `first pass` for the first independently verified success, `rank all` for an ordered comparison, or `best-of` for one winner against stated criteria. A quick reply is not a pass.
 - **Mixed:** Track each race inside its coverage target. One successful target cannot stand in for another.
 
-Resolve shared prerequisites first. Give each writer disjoint files or an isolated checkout. Two branches in one working directory do not isolate writes. Leave shared integration to one owner.
+Resolve shared prerequisites first. Use `skill:ovnfs` for writers that share paths or generated output. Give each writer an independent checkout and a clear write scope. Read-only workers can share the source. Leave integration to one owner.
 
 ## Phase B: Fan out
 
@@ -26,6 +26,8 @@ Ask for `PASS`, `ISSUES`, or `BLOCKED` per target with a source or observed resu
 ## Phase C: Aggregate
 
 Match each result to its assigned target and revision. Inspect the evidence. If a revision or method is missing, request one corrected result. If a worker drops out, reassign the uncovered work or finish it inline when permitted. Never count a missing result as a pass.
+
+For coverage, integrate verified checkouts in dependency order, previewing each against the updated destination. For a race, integrate only the selected result. Use `skill:ovnfs` for conflicts and cleanup. Verify the combined behavior before releasing checkouts.
 
 Resolve conflicting findings against the same input and revision. If they differ, identify which result applies to the requested target. If the conflict remains, report it rather than counting votes.
 

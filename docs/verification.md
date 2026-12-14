@@ -1,6 +1,6 @@
 # Verify stack
 
-The [setup guide](../skills/arasan01-help/references/setup.md) covers installation and hook trust. Record the host and version with each result. An OMP trace does not qualify Codex CLI or ChatGPT desktop, and a CLI result does not qualify the desktop app.
+Follow the setup guide for [OMP](../skills/arasan01-help/references/setup-omp.md) or [ChatGPT Work / Codex](../skills/arasan01-help/references/setup-chatgpt.md). Record the host and version with each result. An OMP trace does not qualify Codex CLI or ChatGPT desktop, and a CLI result does not qualify the desktop app.
 
 Run the package checks before live model scenarios:
 
@@ -20,7 +20,7 @@ Use a disposable project and an isolated profile where available. Test the revis
 | Native discovery | The host lists the installed stack version. A fresh session resolves `skill:arasan01-help` from that plugin and answers a help request without acting on the example. |
 | Hook delivery | Compare new sessions with and without the trusted `SessionStart` hook and no project fallback. Inspect the delivered context for the instruction to load `skill:arasan01-mode` and, for UI work, `skill:human-interface-design`. Separate the host's trust record from changes made by the hook itself. The hook must not edit settings or project files. |
 | Skill use | In separate fresh sessions, request a plan and a UI review without naming skills. Look for actual reads of `skill:arasan01-mode` and, for the review, `skill:human-interface-design`. Check that neither request changed the fixture. Hook output alone does not prove either read. |
-| Optional fallback | With the hook disabled, use only the [project instruction](../skills/arasan01-help/references/setup.md#codex-で自動で使う場合) in a disposable `AGENTS.md`. Repeat the UI case. Attribute the instruction to the project, not the hook. |
+| Optional fallback | With the hook disabled, use only the [project instruction](../skills/arasan01-help/references/setup-chatgpt.md#codex-で自動で使う場合) in a disposable `AGENTS.md`. Repeat the UI case. Attribute the instruction to the project, not the hook. |
 
 ## Check OMP discovery
 

@@ -8,20 +8,20 @@ test("ChatGPT ZIP planning and read-back", () => {
 });
 
 test("Work and Codex prompt covers personal and workspace installs", () => {
-  const readme = readFileSync("README.md", "utf8");
-  const setup = readFileSync("skills/arasan01-help/references/setup.md", "utf8");
-  const section = readme.split("### ChatGPT Work / Codex")[1].split("\n### ")[0];
+  const readme = readFileSync("README.md", "utf8").replaceAll("\r\n", "\n");
+  const setup = readFileSync("skills/arasan01-help/references/setup-chatgpt.md", "utf8");
+  const section = readme.split("### ChatGPT Work / Codex")[1].split(/^##+ /m)[0];
   const prompts = [...section.matchAll(/```text\n([\s\S]*?)```/g)];
   expect(prompts).toHaveLength(1);
   const prompt = prompts[0][1];
   expect(prompt).toContain("https://github.com/arasan01/stack/releases/latest");
   expect(prompt).toContain("stack-<バージョン>.zip");
-  expect(prompt).toContain("skills/arasan01-help/references/setup.md");
+  expect(prompt).toContain("skills/arasan01-help/references/setup-chatgpt.md");
   expect(prompt).not.toContain("添付");
   expect(prompt).not.toMatch(/\d+\.\d+\.\d+/);
   expect(prompt).toContain("ワークスペース");
   expect(prompt).toContain("「自分用の実行手順」");
-  expect(setup).toContain("### 自分用の実行手順");
+  expect(setup).toContain("## 自分用の実行手順");
   expect(setup).toContain("list_owned_personal_plugins");
   expect(setup).toContain("get_plugin_metadata");
   expect(setup).toContain('"ownership_confirmed":true');

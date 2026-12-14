@@ -24,7 +24,6 @@ Use `skill:figure-it-out` when no narrower playbook covers how the pieces fit to
 - **Session pickup.** Resume prior work from a checkpoint, transcript, cloud URL or branch.
 - **Pause safely.** Explicitly suspend work and save a checkpoint. Automatic compaction alone does not request a pause.
 - **Multi-phase or multi-PR plan.** Plan work across phases or stacked PRs. Use `playbooks/multi-phase-plan.md`.
-- **Worktree and simulator cleanup.** Prune merged or abandoned worktrees and stale iOS simulators. Use `playbooks/worktree-cleanup.md`.
 - **Opening a PR.** Publish a new PR only when authorized.
 
 **Project playbooks.** Repositories can add one Markdown file per playbook under `.omp/playbooks/` or `.agents/playbooks/`. The frontmatter lists the bundled playbook stems in `extends`. Use a comma-separated list, or leave it empty for a standalone playbook. Write one sentence in `when` to say which requests it serves. Read the project playbook if it extends the selected one or its `when` matches the task. Apply it to the relevant steps in the existing plan and honor its stopping point.

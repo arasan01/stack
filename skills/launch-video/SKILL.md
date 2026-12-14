@@ -1,6 +1,6 @@
 ---
 name: launch-video
-description: "Plan, storyboard, direct, and render a product introduction, launch film, product showcase, on-camera founder demo, feature demo, or release announcement. Use for skill:launch-video, 製品紹介動画, ショーケース動画, 出演者が話す製品デモ, リリース動画, or their scripts and 絵コンテ."
+description: "Use for skill:launch-video or to plan, script, storyboard, direct, and render product introductions, launch films, product showcases, on-camera demos, feature demos, and release announcements."
 ---
 
 # Launch video

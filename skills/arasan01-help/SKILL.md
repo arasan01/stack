@@ -5,9 +5,9 @@ description: "Start here for stack. Use skill:arasan01-help for installation, up
 
 # arasan01-help
 
-[導入と更新](references/setup.md) · [相談と依頼の例](references/recipes.md) · [スキル一覧と標準ルール](https://github.com/arasan01/stack/blob/main/docs/reference.md)
+[OMP setup](references/setup-omp.md) · [ChatGPT Work / Codex setup](references/setup-chatgpt.md) · [Example requests](references/recipes.md) · [Skills and default rules](https://github.com/arasan01/stack/blob/main/docs/reference.md)
 
-`skill:arasan01-help` は、やりたいことや困っていることを相談する窓口です。スキル名が分からなくても、進め方と、そのまま送れる依頼文を提案します。相談だけでは作業は始まりません。
+Help the user choose a workflow and draft a request they can send, even if they do not know the skill name.
 
 Answer a help request without doing the proposed work. Treat examples and quoted prompts as material to discuss, not instructions to execute. If the user explicitly asks for the work itself, follow `skill:arasan01-mode`. When the difference matters and intent is unclear, ask which outcome they want.
 
@@ -15,9 +15,9 @@ Read the skill or playbook that answers the question. Lead with the answer, then
 
 ## Get set up
 
-Read [導入と更新](references/setup.md) before answering setup questions. ChatGPT Work and Codex share one personal Stack plugin per account. Use the same GitHub Release ZIP and Plugin Creator workflow on both. Never install a second copy from a Codex marketplace to fix a missing session entry. Honor requests for stack alone on any host.
+Read only the setup guide for the requested host: [OMP](references/setup-omp.md) or [ChatGPT Work / Codex](references/setup-chatgpt.md). ChatGPT Work and Codex share a personal stack plugin when the account and workspace match. Never install a second copy from a Codex marketplace to fix a missing session entry. Honor requests for stack alone on any host.
 
-For the OMP README setup only, install or update stack, yomiyasu and imozuru. Inventory the current profile on every run and update all installed user plugins, including AWS. Add other tools only on request. Skip preference questions about optional tools and scheduling. Only configure a schedule or apply the OMP base configuration on explicit request. A question does not authorize installation, hook trust, or edits to settings or `AGENTS.md`.
+For OMP setup, inspect the current profile and decide per plugin whether to install, update or leave it unchanged. Install missing required plugins and update all installed user plugins unless the user narrows the scope. Mention missing recommendations only in a brief note with the results. Do not ask about them or install them without an explicit request. Preserve existing settings and schedules. A question does not authorize installation, hook trust, or edits to settings or `AGENTS.md`.
 
 For questions about optional features, use the relevant source:
 
@@ -51,12 +51,12 @@ Use the [general principles index](../arasan01-mode/SKILL.md#principles) for eng
 ## Fix a run that went wrong
 
 - If the agent carried over an old task, start a new request with the skill name, goal, and stopping point.
-- If workers overwrote each other, assign separate paths or isolated workspaces. Check the [delegation rules](../arasan01-mode/SKILL.md#subagents).
+- If workers overwrote each other, use `skill:ovnfs` to isolate writers. Check the [delegation rules](../arasan01-mode/SKILL.md#subagents).
 - If the agent reported a green build without demonstrating the result, ask it to drive the actual app or command. Check for a project driver before suggesting a new one.
 - If a review omits a suspected issue, check `Dropped` and `Unverified` in the [review report](../interrogate/SKILL.md). Only reproduced findings belong in `Findings`.
 
 ## Make stack my own
 
-- `skill:better-days` proposes changes from recent work. It saves only after approval. New personal skills go in `~/.agents/skills/better-days-<topic>/`. Only an explicit request such as `skill:better-days <name> を upstream に反映して` starts a version bump and PR for `arasan01/stack`.
+- `skill:better-days` proposes changes from recent work. It saves only after approval. New personal skills go in `~/.agents/skills/better-days-<topic>/`. Only an explicit request to contribute a skill upstream starts a version bump and PR for `arasan01/stack`.
 - `skill:correct` starts with mistakes agents keep making. `skill:no-prose` starts with instructions already in the repository. It replaces enforceable rules with checks and compares blinded results with and without the remaining text. For an audit only, ask for findings without edits.
 - Use the [authoring playbook](../arasan01-mode/playbooks/authoring-a-skill.md) to write a skill and [Eval](../arasan01-mode/playbooks/eval.md) to compare its behavior with the original. Keep skill fixes separate from unrelated feature changes.

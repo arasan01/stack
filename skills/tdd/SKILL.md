@@ -7,7 +7,7 @@ description: "Use for skill:tdd, explicit requests for TDD, a failing test, or a
 
 Write a focused test before changing production code. For a bug, require the reported behavior to fail the test. For a new behavior requested with TDD, show that the existing product lacks the promised result.
 
-If the user asked only for a failing test, stop after demonstrating the expected failure. If a fix already exists, use an isolated pre-fix revision when available. Never undo the user's changes to manufacture a failure.
+If the user asked only for a failing test, stop after demonstrating the expected failure. If a fix already exists, use `skill:ovnfs` to run the same regression test on an isolated pre-fix revision and against the fix. Never undo the user's changes to manufacture a failure.
 
 If a test would require extensive setup, brittle mocks, slow end-to-end infrastructure, production-only state, unclear reproduction steps, or large unrelated fixture changes, do not add it. Use the closest useful verification instead.
 

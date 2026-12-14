@@ -14,6 +14,8 @@ Resolve optional external helpers through the skills Codex makes available, not 
 
 ## Delegation and review
 
+Use `skill:ovnfs` when a separate workspace is needed. Reuse an assigned Codex checkout. A session hook cannot move the session or extend sandbox access to a mount.
+
 - Follow the current delegation rules, including any requirement for an explicit user request. A playbook alone does not authorize spawning agents. Use the native planning tool if available.
 - Use only the subagent roles, parameters, and lifecycle tools exposed in this session. A skill name describes a method, not a registered Codex agent. Give each delegate the absolute worker path, relevant skill IDs and resolved paths, and a self-contained assignment. Keep reviewers independent of authors.
 - Respect concurrency limits. Continue independent work while workers run. Collect results through the host, and confirm a writer stopped before reassigning its files. If the host cannot stop it, keep its output isolated.

@@ -1,8 +1,8 @@
 # stack と一緒に使う外部ツール
 
-[OMP のセットアップ](../skills/arasan01-help/references/setup.md#readme-の依頼を受けたら)には日本語の推敲用の [yomiyasu](https://github.com/nanaism/yomiyasu) と資料調査用の [imozuru](https://github.com/MaryCache/imozuru) が必要です。どちらも stack とは別に導入します。
+[OMP のセットアップ](../skills/arasan01-help/references/setup-omp.md#readme-の依頼を受けたら)には日本語の推敲用の [yomiyasu](https://github.com/nanaism/yomiyasu) と資料調査用の [imozuru](https://github.com/MaryCache/imozuru) が必要です。どちらも stack とは別に導入します。
 
-ChatGPT Work と Codex の個人版は[共通の導入・更新手順](../skills/arasan01-help/references/setup.md#chatgpt-work--codex)を使います。Codex で以下の手順を使うのは外部ツールを依頼された場合だけです。stack と旧版の pstack は対象から外します。
+ChatGPT Work と Codex の個人版は[共通の導入・更新手順](../skills/arasan01-help/references/setup-chatgpt.md)を使います。Codex で以下の手順を使うのは外部ツールを依頼された場合だけです。stack と旧版の pstack は対象から外します。
 
 初回も定期実行も、変更前に現在のプロファイルを調べます。下の表を各ツールに適用してください。AWS 以外のプラグインも同じ扱いです。
 
@@ -10,7 +10,7 @@ ChatGPT Work と Codex の個人版は[共通の導入・更新手順](../skills
 |---|---|
 | 導入済み | すべてのユーザープラグインと必須スキルを元の配布元から更新する |
 | 未導入で、必須または追加の依頼がある | 配布元が未登録なら登録し、対象だけを導入する |
-| 未導入で、それ以外 | 配布元の登録も導入も省く。希望は聞かない |
+| 未導入で、それ以外 | 配布元の登録も導入も省く。希望は聞かず、OMP の推奨プラグインは結果の備考で紹介する |
 | 導入状況や配布元が不明 | その項目は変更せず、確認できなかった理由を報告する |
 
 同じ配布元の情報は1回だけ更新します。手元の変更や同名の別の配布元を上書きせず、無効化とバージョン固定を維持します。設定を保てない項目は保留し、残りを続けます。

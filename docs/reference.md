@@ -1,6 +1,6 @@
 # stack reference
 
-Start with [arasan01-help](../skills/arasan01-help/SKILL.md) for [installation and updates](../skills/arasan01-help/references/setup.md) and [your first request](../skills/arasan01-help/references/recipes.md#最初の相談と作業依頼).
+Start with [arasan01-help](../skills/arasan01-help/SKILL.md) for setup on [OMP](../skills/arasan01-help/references/setup-omp.md) or [ChatGPT Work / Codex](../skills/arasan01-help/references/setup-chatgpt.md) and [your first request](../skills/arasan01-help/references/recipes.md#最初の相談と作業依頼).
 
 ## Skills
 
@@ -56,9 +56,9 @@ Start with [arasan01-help](../skills/arasan01-help/SKILL.md) for [installation a
 
 The marketplace entry in `.agents/plugins/marketplace.json` points to `./`. The root Agent Plugins 1.0.0 manifest, `plugin.json`, exposes the same `skills/` as OMP. Internal skills use `policy.allow_implicit_invocation: false` in their own `agents/openai.yaml`. This disables implicit selection. It does not hide them.
 
-When trusted and enabled, the `SessionStart` hook in `hooks/hooks.json` asks Codex to read `skill:arasan01-mode` and, for UI work, `skill:human-interface-design`. The hook supplies instructions, not skill bodies. It does not edit settings or `AGENTS.md`. [arasan01-help](../skills/arasan01-help/references/setup.md#codex-で自動で使う場合) describes trust and the optional project-level alternative.
+When trusted and enabled, the `SessionStart` hook in `hooks/hooks.json` asks Codex to read `skill:arasan01-mode` and, for UI work, `skill:human-interface-design`. The hook supplies instructions, not skill bodies. It does not edit settings or `AGENTS.md`. [arasan01-help](../skills/arasan01-help/references/setup-chatgpt.md#codex-で自動で使う場合) describes trust and the optional project-level alternative.
 
-When ovnfs is on PATH, the same Codex hook points to the [local checkout skill](../hooks/ovnfs/SKILL.md) for isolated work. If ovnfs is missing, Codex asks whether to use a Copy-on-Write virtual filesystem when parallel edits first need isolation, explains that this installs ovnfs, then installs and verifies it on approval. A refusal keeps the session on Git worktrees or sequential edits. The hook checks availability without running or installing ovnfs. The skill lives outside the shared skills directory so OMP keeps its own checkout guidance. After updating, review the changed hook in Codex and start a fresh session.
+OMP and Codex share [skill:ovnfs](../skills/ovnfs/SKILL.md) for isolated work. Compare alternatives from the same inputs, keep experiments out of the original folder and bring back only verified changes. The Codex hook points to the skill without running or installing ovnfs. After updating, review the changed hook in Codex and start a fresh session.
 
 OMP rules, specialist definitions, and profile settings below apply to OMP only. A workflow that needs session history, independent workers, or a browser depends on what the current host exposes and permits.
 
@@ -85,13 +85,13 @@ The bundled [nuclear review rule](../rules/nuclear-review.md) uses `alwaysApply:
 
 The rule asks the reviewer to read `skill://nuclear-code-quality-review`; the URI is not an automatic expansion of the skill body. Native skill discovery and same-name overrides remain authoritative. Existing reviewer definitions, models and tools are not replaced. The added criteria cover structural and maintainability regressions and concrete simplification opportunities, while preserving assigned scope, diff evidence, read-only execution and structured output. The skill's standalone report-file workflow does not apply.
 
-[OMP rule controls](../skills/arasan01-help/references/setup.md#omp-のルールと依存ツール) cover individual rules and discovery as a whole.
+[OMP rule controls](../skills/arasan01-help/references/setup-omp.md#omp-のルールと依存ツール) cover individual rules and discovery as a whole.
 
 See [verification](verification.md#check-changed-skill-behavior) for the loading and isolation checks. Prompt inspection proves rule delivery, not that a model followed the rubric or found every issue.
 
 ## Configuration and dependencies
 
-The README setup keeps the current profile's settings. The [optional OMP configuration procedure](../skills/arasan01-help/references/setup.md#omp-に環境全体のセットアップと更新を依頼する) requires separate approval before replacing the profile's configuration with [arasan01's settings](../config.yml).
+[OMP setup](../skills/arasan01-help/references/setup-omp.md) preserves the current profile's settings. It installs missing required plugins, updates installed user plugins and lists optional additions in the results without prompting.
 
 Dependencies vary by workflow:
 

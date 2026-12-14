@@ -18,13 +18,11 @@ test.each(["startup", "compact"])("Codex %s defers ovnfs setup to the local chec
     const original = run();
     expect(original).toContain("isolated local checkouts");
     expect(original).not.toContain("install");
-    expect(original).toContain(join(root, "hooks", "ovnfs", "SKILL.md"));
+    expect(original).toContain(join(root, "skills", "ovnfs", "SKILL.md"));
     expect(original).toContain(join(root, "skills", "arasan01-mode", "SKILL.md"));
     writeFileSync(join(root, windows ? "ovnfs.exe" : "ovnfs"), "#!/bin/sh\necho invoked > invoked\n", { mode: 0o755 });
     expect(run()).toBe(original);
     expect(existsSync(join(root, "invoked"))).toBe(false);
-    expect(existsSync(new URL("../hooks/ovnfs/SKILL.md", import.meta.url))).toBe(true);
-    expect(existsSync(new URL("../skills/ovnfs/SKILL.md", import.meta.url))).toBe(false);
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
