@@ -61,13 +61,28 @@ Read [the worked scripts and timed board](references/board.md) when turning a br
 3. Capture or sketch each available state. Pair the frame with in/out times, viewer question, framing, start and end positions, source, sound and the cue for the next shot. Show both sides of a decisive change. Tie each cut to gaze, motion, shape, sound or a deliberate break.
 4. Play the frames at their planned durations with temporary sound. Remove a beat and check what becomes unclear. Cut redundant beats. If the proof is rushed, drop a secondary claim before speeding up the action.
 
+## Soundtrack
+
+Respect silence. Keep voice, product sound, effects and music separate. Sync subtitles to speech.
+
+### Japanese narration
+
+Use [Irodori-TTS](../ketchup-video/narration.md#set-up-once). Fit one WAV per line to the film.
+
+### Effects and music
+
+Start with [procedural audio](references/music.md#build-the-procedural-pass). Sync cues to frames.
+
+### Optional score
+
+Try [ACE Music V1 Flash](references/music.md#optional-local-source--ace-music-v1-flash) locally if a performance helps and resources allow.
+
 ## Produce the cut
 
 Use the project's editor or renderer. Keep captures, editable timeline, stems and exports separate. Write new outputs to a fresh work area. Never overwrite originals. For a runnable timing study see [the loop example](scripts/loop.py). It illustrates one fictional release, with its own art direction.
 
 - Capture the real product at the target scale with clean demo data and handles on both sides. Record a full take before inserts. For hardware, lock exposure and axis across the wide view, touch and response. For UI, let the pointer arrive, act and clear the result. For code animation, derive each state from frame time, including pauses.
 - Cut the primary action first. Match the proof frame to the board before adding type, light, transitions or texture. For vertical versions, recompose the focal area, caption lines and action around platform overlays. Check actual phone size.
-- For new effects and music, start with [procedural audio](references/music.md). Keep precise cues tied to picture. Try a local ACE Music V1 Flash music bed only if the arrangement benefits and the machine has headroom. Keep speech, product sound, effects and music independently adjustable. Respect silence. Time subtitles to the final take.
 - Export in the requested format. A common web default is H.264 MP4, yuv420p, constant frame rate matching the footage, fast start and AAC when sound is present. Omit the audio stream for silent delivery.
 
 ## Watch the export
