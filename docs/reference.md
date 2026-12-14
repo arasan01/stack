@@ -12,6 +12,7 @@ Start with [arasan01-help](../skills/arasan01-help/SKILL.md) for [installation a
 | `skill:in-your-own-words` | restate the user's goal and the problem before starting |
 | `skill:sharpen` | deepen a prompt without expanding its scope; ask for small prototypes when an experiment can settle a choice |
 | `skill:reframe` | find the expert terms for what you are building, check the sources, and rewrite your description |
+| [`skill:twitter`](../skills/twitter/SKILL.md) | read public Twitter/X posts, threads, replies, profiles or recent posts via FxEmbed |
 | `skill:ketchup` | catch up on this chat's changes and every decision waiting on the user |
 | `skill:ketchup-video` | recap this chat in a subtitled video, narrate Japanese recaps and list decisions in text |
 | [`skill:launch-video`](../skills/launch-video/SKILL.md) | turn a product brief or release notes into a script, timed storyboard, or finished video |
@@ -28,21 +29,20 @@ Start with [arasan01-help](../skills/arasan01-help/SKILL.md) for [installation a
 | `skill:typescript-best-practices` | ground type-system discipline in TypeScript syntax |
 | `skill:teach` | explain a concrete case and what changes when one condition differs |
 | `skill:swarm` | check independent targets or run a race, accounting for failed or missing results |
-| `skill:technical-writing` | write docs, RFCs, readmes, PR descriptions, and commit messages to one layered standard |
+| `skill:technical-writing` | write or review docs, RFCs, readmes and commit messages |
 | `skill:bro` | restate the last message in plain human language, no jargon |
 | `skill:figure-it-out` | design a rigorous, auditable playbook for a task no bundled playbook fits |
 | `skill:show-me-your-work` | log decisions to a reviewable tsv decision trail |
 | `skill:blast-radius` | find what a change could break beyond the diff and prove safety by running code |
 | `skill:recall` | catch up on recent working context from chat history, live state, and the shared record |
 | `skill:arasan01-help` | answer a question about stack with the prompt to send and the file the answer came from |
-| `skill:unslop` | clean up writing by removing AI tells |
-| `skill:no-comments` | strip comments before review, fix the accepted findings, encode claimed constraints |
+| `skill:unslop` | edit prose including Japanese or clean up a code diff before commit |
+| `skill:no-comments` | audit source comments on request or before implementation review |
 | `skill:create-verification-skill` | generate a project-local verification skill and feature map |
 | `skill:maintain-verification-skill` | re-sync a drifted verification skill and its feature map |
 | `skill:create-formal-verification-skill` | generate a project-local check for a high-risk property beyond the cases tests reach |
 | `skill:maintain-formal-verification-skill` | re-sync formal verification with changed code and distinguish drift from bugs |
 | `skill:statechart` | show a TLA+ model's state transitions and shortest violation paths, or a Lean 4 proof's dependencies, proof tree, and gaps |
-| `skill:deslop` | clean a code diff or edit Japanese prose, PR text, and reports without changing facts |
 | [`skill:human-interface-design`](../skills/human-interface-design/SKILL.md) | design or review app UI across mobile, desktop, web, OBS, and DAW plugins |
 | `skill:babysit` | monitor an open PR, fix CI/comments, keep it merge-ready |
 | `skill:nuclear-code-quality-review` | extremely strict maintainability audit |

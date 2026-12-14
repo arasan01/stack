@@ -23,7 +23,9 @@ def previous_hashes(files):
                 continue
             metadata, path = row.decode().split("\t", 1)
             mode, _, oid = metadata.split()
-            if not mode.startswith("100") or not path.startswith(("skills/", "hooks/", "assets/stack-icon.png")):
+            if not mode.startswith("100") or path == "plugin.json":
+                continue
+            if path not in files and not path.startswith(("skills/", "hooks/", "assets/stack-icon.png")):
                 continue
             blobs.setdefault(path, set()).add(oid)
 

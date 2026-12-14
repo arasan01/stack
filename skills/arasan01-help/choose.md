@@ -8,6 +8,7 @@ Recommend the narrowest skill that fits. For a broader task, use `skill:arasan01
 | Improve a prompt without doing the work | `skill:sharpen` |
 | Learn the field's terms and rewrite a description | `skill:reframe` |
 | Trace current code, explain a decision, or teach both together | `skill:how`, `skill:why`, or `skill:teach` |
+| Read public Twitter/X posts, threads, replies or profiles | `skill:twitter` |
 | Resume a topic across sessions | `skill:recall` |
 | Catch up on this chat in text or a subtitled video (narrated in Japanese) | `skill:ketchup` or `skill:ketchup-video` |
 | Script, storyboard, or render a product introduction or release demo | [`skill:launch-video`](../launch-video/SKILL.md) |
@@ -15,7 +16,7 @@ Recommend the narrowest skill that fits. For a broader task, use `skill:arasan01
 | Design, implement, or review an interface | [Choose an interface workflow](#choose-an-interface-workflow) |
 | Choose and integrate solutions to the same task | `skill:arena` |
 | Divide work into independent assignments or run a race | `skill:swarm` |
-| Draft a PR description, guide reviewers, or clean up commits | `skill:make-pr-easy-to-review` |
+| Draft a PR title or description, guide reviewers, or organize commits | `skill:make-pr-easy-to-review` |
 | Read review threads without changing the PR | `skill:get-pr-comments` |
 | Repair a failing check or resolve a merge conflict | `skill:fix-ci` or `skill:fix-merge-conflicts` |
 | Maintain a single PR outside arasan01-mode | `skill:babysit` |
@@ -26,8 +27,8 @@ Recommend the narrowest skill that fits. For a broader task, use `skill:arasan01
 | Fix a bug with a failing test first | `skill:tdd` |
 | Work on TypeScript | `skill:typescript-best-practices` |
 | Review comments in source code | `skill:no-comments` |
-| Edit prose, clean a diff, or edit Japanese | `skill:unslop` for prose, `skill:deslop` for code or Japanese |
-| Write docs, PR descriptions, or commit messages | `skill:technical-writing` |
+| Edit prose, clean a diff, or edit Japanese | `skill:unslop` |
+| Write docs or commit messages | `skill:technical-writing` |
 | Restate the last answer in plain language | `skill:bro` |
 | Build or update a project driver and feature map | `skill:create-verification-skill` or `skill:maintain-verification-skill` |
 | Prove an invariant or check whether a proof still matches the code | `skill:create-formal-verification-skill` or `skill:maintain-formal-verification-skill` |

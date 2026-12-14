@@ -1,6 +1,6 @@
 ---
 name: no-comments
-description: "Spawn the comment-sicko subagent, fix accepted findings, and offer encodings for claimed constraints."
+description: "Audit source comments on explicit request or while preparing an implementation for review. Use an independent comment-sicko reviewer."
 ---
 
 # No comments

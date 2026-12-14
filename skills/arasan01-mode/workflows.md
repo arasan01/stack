@@ -1,45 +1,44 @@
 # Project workflows
 
-The parent owns the plan, the session's task list, and the final result. Track the original requirements and the user's later decisions together. If no task tool is available, follow the playbook without creating another tracking system. Workers reuse the plan and stop at their assigned artifact or verdict.
-
-Fix defects that prevent an agreed outcome. Report unrelated discoveries separately. Before claiming completion, show evidence for each requirement. Identify skipped, blocked, and unverified items explicitly.
+The parent owns the plan, native task list and outcome. Track later decisions with the original requirements. Workers stop at their assigned artifact or verdict. Without a task tool, follow the playbook directly.
 
 ## Project scope
 
-Read the project's instructions. Before editing, identify the affected entry point and the project's build and verification commands. Choose tools for the product, not the editor running the agent. Drive a web app in a browser, a native app with platform tools, a service with requests, and a library through a consumer. If the required tool is unavailable, say what you could not verify.
+Before editing, identify the entry point and build and verification commands. Verify through the product's actual consumer, such as a browser, native app, service request or library client. Reproduce bugs on that surface per [Bug fix](playbooks/bug-fix.md). Fix defects blocking the agreed outcome within scope and report unrelated findings separately.
+
+## Preparing a change
+
+For your own implementation diff, finish `skill:unslop` code cleanup before verification. When preparing that implementation for review, include `skill:no-comments` in cleanup. Skip code cleanup for read-only or prose-only tasks. An explicit comment audit follows its own brief.
+
+Verify the resulting diff, then obtain any independent correctness review the playbook requires. Reuse existing results for an unchanged diff and context. If either changes, repeat affected verification and required review before relying on the verdict. Run checks required for each new head.
 
 ## Select helpers
 
-Explain tradeoffs that help the user act. Do not append a principles list. If asked, cite only principles you read and the decision each changed.
+Load helpers for the next decision. Return to the current step afterward.
 
-Load the skills that affect the next decision:
-
-- Use `skill:in-your-own-words` for requested restatements. Preserve constraints in handoffs. Skip recaps of clear requests.
-- Once the goal is clear, follow [the grounding steps](SKILL.md#before-choosing-a-change). Use `skill:why` for history and the [Prototype playbook](playbooks/prototype.md) for empirical choices. Ask only about decisions the user owns.
-- For interface work, start with `skill:human-interface-design`. It owns the design principles, reference study, and preview approval. The playbook owns delivery. Pass the same task, evidence, and constraints to each designer and implementer. Resume the calling step rather than starting a second plan.
-- Name the data shape before writing logic. Use `skill:architect` for structural design, `skill:swarm` for independent slices, `skill:arena` for competing candidates, and `skill:interrogate` for contested designs.
-- Use `skill:unslop` for prose, `skill:technical-writing` for docs, PRs, and messages drafted for others, and the [authoring playbook](playbooks/authoring-a-skill.md) for skills. Use `skill:deslop` before committing and `skill:no-comments` before review.
-- To open a new PR, follow [Opening a PR](playbooks/opening-a-pr.md). To draft or revise the description, guide reviewers, or organize commits, use `skill:make-pr-easy-to-review`. Writing text does not authorize publishing it, changing history, or starting a review.
-- For a strict structural audit, use `skill:nuclear-code-quality-review`. Its rubric does not replace independent correctness review or authorize repairs.
-- Run `skill:benchmark-checklist` before acting on a measured speedup or regression. Use the project's real verification driver before shipping, and reproduce a bug on the actual surface subject to the [Bug fix playbook](playbooks/bug-fix.md).
-- Route PR-status requests in this mode to [Babysit](playbooks/babysit.md). Declare its mode before polling. Opening a PR alone does not trigger Babysit. Triage review-bot findings with [Bugbot triage](references/bugbot-triage.md); don't fix noise.
-- Use [Shipping](playbooks/shipping.md) for an authorized stack landing. Green CI does not replace an independent verdict, and only the contiguous verified run from the root lands.
-- For an authorized deployment, load the relevant platform skill before running its CLI.
-- Use `skill:show-me-your-work` for long, autonomous, or multi-phase work. Keep the decision trail local unless it needs to travel with the change.
+- Use `skill:twitter` to read public Twitter/X posts, threads or accounts through FxEmbed.
+- For requested restatements use `skill:in-your-own-words`. For empirical choices use [Prototype](playbooks/prototype.md).
+- For UI, pass the same task, evidence and constraints to designers and implementers. The design skill owns principles, references and preview approval. The playbook owns delivery.
+- Name the data shape before writing logic. Use `skill:architect` for structure, `skill:swarm` for independent work, `skill:arena` for competing candidates and `skill:interrogate` for contested designs.
+- Use `skill:technical-writing` for docs and messages, `skill:unslop` for a prose pass. Follow [skill authoring](playbooks/authoring-a-skill.md) for skills.
+- Use `skill:nuclear-code-quality-review` for strict structural audits within scope.
+- Run `skill:benchmark-checklist` before acting on a measured speedup or regression.
+- For PR titles, descriptions, reviewer guidance or commit organization, start with `skill:make-pr-easy-to-review`. Drafting grants no permission to publish, rewrite history or start review.
+- Route PR status to [Babysit](playbooks/babysit.md) and bot findings to [Bugbot triage](references/bugbot-triage.md). Opening a PR alone never starts monitoring.
+- Before authorized deployment, load the platform skill. Verify on the actual product before shipping.
+- Use `skill:show-me-your-work` for long, autonomous or multi-phase runs. Keep the decision log local unless it must accompany the change.
 
 ### External helpers
 
-These optional helpers come from other plugins. Use them when available and applicable without waiting for the user to name them.
+Use these optional plugins when applicable. If missing, tell the user and continue without installing them.
 
-- Use `skill:yomiyasu` when drafting or editing Japanese prose that the user asked for, including documents and PR descriptions. This rule explicitly invokes the skill. Do not invoke it for routine progress or completion reports.
-- Use `skill:imozuru` before searching for primary sources, surveying prior work, or exploring an unfamiliar field. Use a direct lookup for a single fact and local tools for repository searches.
-
-If the host cannot load an applicable helper, tell the user and continue with the existing writing or search workflow. Do not install or update plugins as part of the task.
+- Use `skill:yomiyasu` for requested Japanese writing and editing, including docs and PR descriptions. This explicitly invokes the skill. Skip routine progress and completion reports.
+- Use `skill:imozuru` for primary-source searches, prior work and unfamiliar fields. Look up single facts directly and search repositories locally.
 
 ## Reporting blockers
 
-If work remains blocked, say what you tried and what would unblock it. If a skill unexpectedly calls for a pause or conflicts with the request, cite the file you actually loaded and the relevant clause. Distinguish what it requires from your interpretation and from any runtime restriction.
+Say what you tried and what would unblock you. For a conflicting skill or unexpected pause, cite the loaded file and clause. Distinguish its requirement from your interpretation and runtime limits.
 
 ## Writing the reply
 
-Apply `skill:unslop` to the reply. Give the requested artifact, the evidence for the outcome, and any verification gaps. Respect the requested format and stopping point. Link only artifacts you used or produced. For an existing PR, give its URL when reporting an update or conflict. Distinguish a proposed edit from a published one. Claim a new PR only after confirming creation.
+Give the requested result, evidence and verification gaps, including skipped checks. Explain relevant tradeoffs. Cite principles only if asked, naming the decision each changed. Link only artifacts you used or produced. Link existing PRs when reporting updates or conflicts. Confirm publication before claiming it.
