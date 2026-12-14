@@ -5,7 +5,7 @@ description: "Plan, storyboard, direct, and render a product introduction, launc
 
 # Launch video
 
-Decide what someone should be able to point to, hear or try after watching. Build the film around that moment. Use the audience's language for copy, voice and captions.
+Build the film around what viewers can point to, hear or try afterward. Use their language for copy, voice and captions.
 
 Stop at the requested stage. Board ordered frames with timings and sound cues. Mark unfilmed shots in writing. For video, deliver a checked, playable export. For a chat recap use [`skill:ketchup-video`](../ketchup-video/SKILL.md).
 
@@ -17,11 +17,11 @@ Check the brief, current build, release notes and assets. Establish viewer, plac
 - **Release.** Start at a step returning users know. Show the changed action and its consequence on the same input. Keep the version, eligible platform and rollout status where they affect the invitation. If the old flow is unknown, show the new path on its own. Group related changes into one task. Give unrelated features separate cuts.
 - **Evidence.** Pair each line with a capture, measurement, sample or source. Distinguish a visible result from a performance promise. Keep real elapsed time for speed claims. Label time skips and simulations. Remove unverified claims. Keep private data out of recordings and clear the assets for the intended use.
 
-Write one sentence in the viewer's words. Sketch two different openings, such as the finished result and the obstacle. Choose the one that gets the viewer to the evidence with less explanation. Test it alongside the actual post text at feed size.
+Write one sentence in the viewer's words. Sketch two openings, such as the result and the obstacle. Pick the one that needs less explanation to reach the evidence. Test it with the actual post text at feed size.
 
 ## Choose a direction
 
-[Study the references](references/films.md#direct-from-a-reference) before boarding. Watch relevant passages from two or three films. Follow the brief if it names a specific film.
+Before boarding, [study relevant scenes](references/films.md#direct-from-a-reference) from two or three films, or the film named in the brief.
 
 | What must come across? | Start here | What holds the film together? |
 | --- | --- | --- |
@@ -79,7 +79,7 @@ Try [ACE Music V1 Flash](references/music.md#optional-local-source--ace-music-v1
 
 ## Produce the cut
 
-Use the project's editor or renderer. Keep captures, editable timeline, stems and exports separate. Write new outputs to a fresh work area. Never overwrite originals. For a runnable timing study see [the loop example](scripts/loop.py). It illustrates one fictional release, with its own art direction.
+Use the project's editor or renderer. In a fresh work area, keep captures, editable timeline, stems and exports separate. Never overwrite originals. [The loop example](scripts/loop.py) is a runnable timing study for a fictional release.
 
 - Capture the real product at the target scale with clean demo data and handles on both sides. Record a full take before inserts. For hardware, lock exposure and axis across the wide view, touch and response. For UI, let the pointer arrive, act and clear the result. For code animation, derive each state from frame time, including pauses.
 - Cut the primary action first. Match the proof frame to the board before adding type, light, transitions or texture. For vertical versions, recompose the focal area, caption lines and action around platform overlays. Check actual phone size.
