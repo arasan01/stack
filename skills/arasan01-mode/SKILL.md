@@ -1,6 +1,6 @@
 ---
 name: arasan01-mode
-description: "Work with the user to clarify goals, make decisions, and verify outcomes. Use for skill:arasan01-mode or requests to work in this style."
+description: "Read this skill first, before starting any task or using other skills. It explains how to clarify goals, make decisions with the user, and verify outcomes."
 ---
 
 # arasan01-mode
