@@ -87,28 +87,16 @@ jobs:
           console.log(process.platform, process.arch, Bun.version, process.cwd());
           if (process.platform !== process.argv[2] || process.arch !== 'x64' || Bun.version !== '1.3.14') process.exit(1);
           if (!await Bun.file('tests/worktree-audit.test.mjs').exists()) process.exit(1);
+          if (process.platform === "darwin") {
+            for (const cmd of [["git", "--version"], ["node", "--version"]]) {
+              const result = Bun.spawnSync(cmd, { stdout: "inherit", stderr: "inherit" });
+              if (!result.success) process.exit(1);
+            }
+          }
           console.log('Verified target runtime');
           JS
           if [[ $TARGET == darwin ]]; then
             guest=(darling shell "/Volumes/SystemRoot$RUNNER_TEMP/darwin-bun")
-            cat >> "$probe" <<'JS'
-          for (const cmd of [["git", "--version"], ["node", "-p", "process.platform"]]) {
-            const result = Bun.spawnSync(cmd, { stderr: "inherit" });
-            console.log(cmd[0], result.exitCode, result.stdout.toString());
-            if (!result.success) process.exit(1);
-          }
-          import fs from "node:fs";
-          const root = fs.mkdtempSync("/tmp/perm-");
-          fs.mkdirSync(root + "/sealed");
-          fs.writeFileSync(root + "/sealed/file", "");
-          fs.chmodSync(root + "/sealed", 0);
-          for (const path of ["sealed/file", "sealed/.."]) {
-            try { fs.statSync(root + "/" + path); console.log(path, "accessible"); }
-            catch (error) { console.log(path, error.code); }
-          }
-          fs.chmodSync(root + "/sealed", 0o700);
-          fs.rmSync(root, { recursive: true });
-          JS
             probe="/Volumes/SystemRoot$probe"
           else
             guest=(wine "$RUNNER_TEMP/package/bin/bun.exe")

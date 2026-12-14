@@ -93,6 +93,18 @@ afterEach(() => {
   for (const root of fixtures.splice(0)) rmSync(root, { recursive: true, force: true });
 });
 
+function sealAlias(root, destination) {
+  const sealed = join(root, "sealed");
+  const alias = join(root, "alias");
+  mkdirSync(sealed);
+  // Force a lookup inside sealed: some runtimes collapse sealed/.. before checking permissions.
+  symlinkSync(join(root, destination), join(sealed, "target"));
+  symlinkSync(join(sealed, "target"), alias);
+  expect(realpathSync(alias)).toBe(realpathSync(join(root, destination)));
+  chmodSync(sealed, 0o000);
+  locked.push(sealed);
+}
+
 const git = (...args) =>
   execFileSync("git", args, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
 
@@ -443,10 +455,7 @@ describe("pathSpellings", () => {
 
     test.skipIf(noChmod)("a link whose route this user cannot search is a failure, because it may land on the worktree", () => {
       const root = layout();
-      mkdirSync(join(root, "sealed"));
-      symlinkSync(`${root}/sealed/../real`, join(root, "alias"));
-      chmodSync(join(root, "sealed"), 0o000);
-      locked.push(join(root, "sealed"));
+      sealAlias(root, "real");
       expect(() => pathSpellings(join(root, "real/worktree"))).toThrow(/EACCES.*alias/);
     });
 
@@ -688,10 +697,7 @@ describe("a discovery failure keeps an ancestor out of safe", () => {
       return {};
     }, /^warn: could not resolve the spellings of \S+\/ancestor; LAST_CHAT column will be empty: EACCES/],
     ["a link to the worktree whose route can no longer be searched", (fixture) => {
-      mkdirSync(join(fixture.root, "sealed"));
-      symlinkSync(`${fixture.root}/sealed/../ancestor`, join(fixture.root, "alias"));
-      chmodSync(join(fixture.root, "sealed"), 0o000);
-      locked.push(join(fixture.root, "sealed"));
+      sealAlias(fixture.root, "ancestor");
       return {};
     }, /^warn: could not resolve the spellings of \S+\/ancestor; LAST_CHAT column will be empty: EACCES.*alias/],
   ];
