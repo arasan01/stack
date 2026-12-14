@@ -59,12 +59,14 @@ opencode plugin add github:arasan01/stack
 
 ### OpenCode 専用に導入する（既定）
 
-OpenCode のユーザー設定ディレクトリを [skills CLI](https://github.com/vercel-labs/skills) のプロジェクトとして使います。未導入のものだけ、次の `add` を実行します。`-g` は付けません。
+OpenCode のユーザー設定ディレクトリを [skills CLI](https://github.com/vercel-labs/skills) のプロジェクトとして使います。`-p` でプロジェクト内に限定します。未登録の `.agents/skills/` に対象外のスキルが混在している場合は、下の `cd` と更新時の `cd` を空の専用ディレクトリに変更し、読み込み先にもその配下の `.agents/skills/` を指定します。
+
+CLI の設定で `lockfile: false` なら導入を保留します。既存の設定と `skills-lock.json` を退避し、未導入のものだけ次の `add` を実行します。失敗した場合やロックに記録されなかった場合は、今回追加した分だけを取り消し、設定とロックを元に戻します。
 
 ```sh
 cd ~/.config/opencode || exit 1
-npx --yes skills@1.11.0 add nanaism/yomiyasu -a opencode --skill yomiyasu -y
-npx --yes skills@1.11.0 add MaryCache/imozuru -a opencode --skill imozuru -y
+npx --yes skills@1.11.0 add nanaism/yomiyasu -p -a opencode --skill yomiyasu -y
+npx --yes skills@1.11.0 add MaryCache/imozuru -p -a opencode --skill imozuru -y
 ```
 
 `.agents/skills/<名前>/SKILL.md` と `skills-lock.json` の配布元・コミットを確認します。`opencode.json` または `opencode.jsonc` の `skills` 配列に次のパスを一度だけ追加します。既存の `plugins` やほかの読み込み先は残してください。
@@ -79,15 +81,14 @@ npx --yes skills@1.11.0 add MaryCache/imozuru -a opencode --skill imozuru -y
 
 ### OpenCode 専用のスキルを更新する
 
-`skills-lock.json` の記録と実際の配置が一致し、手元の変更がないものだけを名前で指定します。片方だけを更新するときは、その名前だけを残してください。
+導入時と同じディレクトリで、`skills-lock.json` の記録と実際の配置が一致し、手元の変更がないものだけを名前で指定します。片方だけを更新するときは、その名前だけを残してください。実行前に対象フォルダとロックのコピーを読み込み対象外に保存します。
 
 ```sh
 cd ~/.config/opencode || exit 1
 npx --yes skills@1.11.0 update -p yomiyasu imozuru
-opencode reload
 ```
 
-更新後はロックのコミットと読み込み元を確認します。名前を省くと同じディレクトリで管理するほかのスキルも更新対象になります。
+更新後はロックのコミットと配置を確認します。更新に失敗した場合や記録と配置が一致しない場合は、今回の対象フォルダとロックをまとめて復元します。整合が取れてから `opencode reload` を実行し、読み込み元を確認します。
 
 ### 以前の手動配置から移行する
 
