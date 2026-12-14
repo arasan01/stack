@@ -89,7 +89,7 @@ jobs:
         run: |
           if [[ $TARGET == win32 ]]; then
             # PowerShell's ConsoleHost needs a terminal even when Bun captures its output.
-            timeout -k 5s 120s script -qefc 'wine "$RUNNER_TEMP/package/bin/bun.exe" test --timeout 90000 tests/omp-smoke.test.mjs' /dev/null
+            timeout -k 5s 120s script -qefc "$GUEST_BUN test --timeout 90000 tests/omp-smoke.test.mjs" /dev/null
           else
             read -ra guest <<< "$GUEST_BUN"
             timeout -k 5s 120s "${guest[@]}" test --timeout 30000 tests/omp-smoke.test.mjs
