@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Code Editor</title>
+  <link rel="stylesheet" href="shared.css">
+  <link rel="stylesheet" href="editor.css">
+  <script defer src="shared.js"></script>
+  <script defer src="editor.js"></script>
+</head>
+<body>
+  <header>
+    <button id="files" title="ファイル一覧に戻る">
+      <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M7 3 2 8l5 5M2 8h12"/></svg>
+      ファイル
+    </button>
+    <nav id="tabs" aria-label="開いているファイル"></nav>
+  </header>
+  <div class="breadcrumbs" hidden>
+    <span id="path" dir="ltr"></span>
+    <button id="example" hidden>Photo Editor を開く</button>
+    <button id="terminal" hidden>Terminal を開く</button>
+    <div role="group" aria-label="表示形式">
+      <button id="preview">プレビュー</button>
+      <button id="source">ソース</button>
+    </div>
+  </div>
+  <main>
+    <button id="empty">ファイルを開く</button>
+  </main>
+  <footer><span id="status" role="status"></span>Markdown<span>読み取り専用</span></footer>
+  <template id="tab">
+    <div class="tab">
+      <button class="tab-select">
+        <svg aria-hidden="true" viewBox="0 0 18 16"><path d="M1 12V4l4 5 4-5v8M14 4v8m-3-3 3 3 3-3"/></svg>
+        <span></span>
+      </button>
+      <button class="close"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="m4 4 8 8M4 12l8-8"/></svg></button>
+    </div>
+  </template>
+</body>
+</html>

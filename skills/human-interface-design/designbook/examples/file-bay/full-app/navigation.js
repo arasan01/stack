@@ -79,7 +79,7 @@
       if (index >= tokens.length || is(')') || is('OR') || is('AND')) throw new Error('Enter a search term after the operator.');
       const token = tokens[index++];
       const tagged = /^(name|kind|date|tags?):(.*)$/iu.exec(token);
-      const field = tagged?.[1].toLowerCase().replace(/^tags$/, 'tag') || 'name';
+      const field = tagged?.[1].toLowerCase().replace(/^tags$/, 'tag') || 'any';
       let value = tagged ? tagged[2] : token;
       if (value.startsWith('"')) {
         if (value.length < 2 || !value.endsWith('"')) throw new Error('Close the quoted phrase.');
@@ -116,6 +116,7 @@
       const day = entry.modified.slice(0, 10);
       return relation === 'before' ? day < key : relation === 'after' ? day > key : day.startsWith(key);
     }
+    if (field === 'any' && entry.keywords && normalize(entry.keywords).includes(key)) return true;
     const name = normalize(entry.name);
     return relation === 'is' ? name === key : relation === 'begins' ? name.startsWith(key) : name.includes(key);
   }
@@ -152,16 +153,17 @@
       ids: [], anchor: null, focus: null, search: null, column: location, scroll: [0, 0],
     });
     const newTab = initial => ({ id: ++serial, entries: [initial], index: 0 });
-    function newWindow(location, view, withListening = false) {
+    function newWindow(location, view, secondFolder) {
       const first = newTab(route(location, view));
       const win = { id: ++serial, tabs: [first], tab: first.id, zoom: false, minimized: false };
-      if (withListening) win.tabs.push(newTab(route('listening', view)));
+      if (secondFolder) win.tabs.push(newTab(route(secondFolder, view)));
       windows.push(win);
       return win;
     }
-    windowId = newWindow('project', 'list', true).id;
-    current().ids = ['project-mix'];
-    current().anchor = current().focus = 'project-mix';
+    const start = app.collection ?? { folder: 'project', secondFolder: 'listening', selected: 'project-mix' };
+    windowId = newWindow(start.folder, 'list', start.secondFolder).id;
+    current().ids = [start.selected];
+    current().anchor = current().focus = start.selected;
     const isTag = id => id.startsWith('tag:');
     const isSmart = id => saved.has(id);
     const parentOf = id => model.get(id)?.parent;
@@ -418,7 +420,8 @@
       if (record.kind === 'folder') go(record.id);
       else {
         model.open(record.id);
-        app.run('quick-look', record.id);
+        if (record.documentPath) app.collection.open(record.documentPath);
+        else app.run('quick-look', record.id);
       }
     }
 
@@ -718,6 +721,15 @@
           const node = element('section', 'fb-sidebar-section');
           node.append(element('h2', '', name), ...items);
           sidebar.append(node);
+        }
+        if (app.collection) {
+          const items = app.collection.folders.filter(id => model.get(id) && !model.inTrash(id)).map(id => sidebarItem(id, 'folder'));
+          for (const action of app.collection.actions) {
+            const item = button('', action.run, 'fb-sidebar-item');
+            item.append(icon(action.icon), element('span', 'fb-sidebar-label', action.name));
+            items.push(item);
+          }
+          section(app.collection.name, items);
         }
         const first = [sidebarItem('recents', 'recents'), sidebarItem('shared', 'shared')];
         if (defaults.favorites) section('Favorites', [...first, ...pins.map(id => sidebarItem(id, icons[id] ? id : 'folder'))]);
@@ -1030,8 +1042,12 @@
         const { expand: id } = expand.dataset;
         toggleExpanded(id);
         findBy(content, 'data-expand', id)?.focus();
-      } else if (item) selectGesture(item.dataset.file || item.dataset.row, event);
-      else if (!event.target.closest('button, .fb-gallery-stage, .fb-column-preview')) app.run('clear-selection');
+      } else if (item) {
+        const id = item.dataset.file || item.dataset.row;
+        selectGesture(id, event);
+        if (model.get(id).documentPath && !event.shiftKey && !event.metaKey && !event.ctrlKey &&
+            (!event.detail || app.$('#preview').hidden)) open(id);
+      } else if (!event.target.closest('button, .fb-gallery-stage, .fb-column-preview')) app.run('clear-selection');
     });
     content.addEventListener('dblclick', event => {
       const item = event.target.closest('[data-file], [data-row]');
@@ -1079,6 +1095,11 @@
       if (!item && event.target !== content) return;
       const all = Array.from((columnMode(state) && item ? item.closest('.fb-column') : content).querySelectorAll('[data-file]'));
       const id = item?.dataset.file;
+      if (event.key === 'Enter' && model.get(id)?.documentPath) {
+        event.preventDefault();
+        open(id);
+        return;
+      }
       const index = all.indexOf(item);
       let next;
       if (event.key === 'Home') next = all[0];
@@ -1401,7 +1422,8 @@
       const files = entries.filter(entry => entry.kind !== 'folder');
       if (files.length) {
         for (const entry of files) model.open(entry.id);
-        app.run('quick-look', files.length === 1 ? files[0].id : undefined);
+        if (files.every(entry => entry.documentPath)) app.collection.open(...files.map(entry => entry.documentPath));
+        else app.run('quick-look', files.length === 1 ? files[0].id : undefined);
       } else {
         const { view } = current();
         for (const entry of entries) addTab(entry.id, view);

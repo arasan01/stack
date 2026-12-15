@@ -392,7 +392,8 @@ button.fb-path-item:hover { background: #edf0f4; }
 @media (max-width: 560px) {
   .finder-window.fb-sidebar-hidden { grid-template-columns: minmax(0, 1fr); }
   .fb-sidebar-hidden .finder-sidebar-frame { min-height: 24px; }
-  .finder-sidebar { display: flex; align-items: stretch; gap: 8px; overflow: auto hidden; }
+  .finder-sidebar { display: flex; align-items: stretch; gap: 8px; overflow: auto hidden; scrollbar-width: none; }
+  .finder-sidebar::-webkit-scrollbar { display: none; }
   .fb-sidebar-section { display: flex; align-items: center; flex: none; margin: 0; }
   .fb-sidebar-section h2 { margin: 0; padding-inline: 4px; }
   .fb-sidebar-item { width: auto; min-height: 29px; padding-inline: 5px; }

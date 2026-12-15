@@ -276,7 +276,7 @@
       }
       const record = records[0];
       const visual = node('div','fb-preview-specimen');
-      visual.append(specimen(record));
+      visual.append(record.summary ? node('pre','fb-inspect-text',record.summary) : specimen(record));
       content.append(visual,node('h2',null,record.name),node('p','fb-preview-kind',`${kind[record.kind]}${record.kind==='folder' ? '' : ` · ${formatSize(record.size)}`}`));
       const title = node('div','fb-preview-heading');
       const more = button(metadataExpanded ? 'Show Less' : 'Show More', () => {
@@ -289,7 +289,8 @@
       content.append(title,metadata(properties(record,metadataExpanded)));
       if (previewOptions.has('Quick Actions')) {
         const actions = node('div','fb-preview-actions');
-        if (record.kind !== 'folder') actions.append(button('Quick Look',()=>app.run('quick-look',record.id)));
+        if (record.documentPath) actions.append(button('Open in Code Editor',()=>app.run('open',record.id)));
+        else if (record.kind !== 'folder') actions.append(button('Quick Look',()=>app.run('quick-look',record.id)));
         actions.append(button('Get Info',()=>openInfo()));
         if (downloadable(record)) actions.append(button('Share',()=>openShare(record)));
         content.append(actions);

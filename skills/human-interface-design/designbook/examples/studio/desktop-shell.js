@@ -150,9 +150,10 @@
     const detail = entry.querySelector('small').textContent;
     const searchText = `${name} ${name.replaceAll(' ', '')} ${detail} ${entry.dataset.keywords}`.toLowerCase();
     entry.dataset.app = id;
-    entry.prepend(glyph(glyphs[id], id));
     const app = { id, name, searchText, entry, entryPath, win: null, task: null };
     apps.set(id, app);
+    if (entry.hasAttribute('data-pinned')) pins.add(id);
+    entry.prepend(glyph(glyphs[id], id));
     entry.addEventListener('click', (event) => {
       if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
@@ -541,6 +542,11 @@
   }
 
   function glyph(path, appId) {
+    const icon = apps.get(appId)?.entry.dataset.icon;
+    if (icon) {
+      appId = icon;
+      path = glyphs[icon];
+    }
     const node = document.createElement('span');
     node.className = 'app-icon';
     node.setAttribute('aria-hidden', 'true');

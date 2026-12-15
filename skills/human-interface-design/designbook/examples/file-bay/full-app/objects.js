@@ -66,9 +66,11 @@
 
   function mount(app) {
     const records = new Map(fixture().map(entry => [entry.id, entry]));
+    for (const entry of app.collection?.entries ?? []) records.set(entry.id, entry);
     const trashRoot = folder(trashId, null, 'Trash', { created: date('02'), modified: date('02'), tags: [] });
     const tags = { Review: colors.Blue, Approved: colors.Green };
     const fixed = new Set(['root', 'home', 'studio', 'desktop', 'documents', 'downloads', 'applications', trashId]);
+    for (const entry of app.collection?.entries ?? []) fixed.add(entry.id);
     const recentlyOpened = new Set();
     const past = [];
     const future = [];

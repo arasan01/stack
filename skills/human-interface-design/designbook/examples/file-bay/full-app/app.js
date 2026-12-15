@@ -5,7 +5,7 @@
   const commands = {};
   const listeners = new Set();
   const app = {
-    $, commands,
+    $, commands, collection: window.FileBayCollection,
     on(listener) {
       listeners.add(listener);
       return () => listeners.delete(listener);
