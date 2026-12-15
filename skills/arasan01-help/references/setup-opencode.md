@@ -6,6 +6,8 @@ README のセットアップでは、stack に加えて日本語の推敲用の 
 
 ## 導入前の確認
 
+stack のリポジトリでは、コメントを書ける [`opencode.jsonc`](../../../opencode.jsonc) を使います。設定ファイルを手動で新しく作るときも `opencode.jsonc` を使います。すでに `opencode.json` がある場合はそのファイルを編集し、同じ設定を両方に書かないでください。
+
 stack を使うプロジェクトで次のコマンドを実行します。
 
 ```sh
@@ -19,7 +21,7 @@ OpenCode 2.5.1 では起動直後に `opencode plugin list` を実行すると�
 
 ### 同名のエージェントがある場合
 
-設定と `debug agents` の一覧で `architect`、`comment-sicko`、`reviewer` を確認します。既存の定義がある名前だけ `options` で `false` にします。たとえば `reviewer` がある場合は `opencode.json` または `opencode.jsonc` の `plugins` 配列に次のどちらか一方を追加します。
+設定と `debug agents` の一覧で `architect`、`comment-sicko`、`reviewer` を確認します。既存の定義がある名前だけ `options` で `false` にします。たとえば `reviewer` がある場合は設定ファイルの `plugins` 配列に次のどちらか一方を追加します。
 
 - GitHub 版：`{"package":"github:arasan01/stack","options":{"reviewer":false}}`
 - ローカル版：`{"package":"/home/me/src/arasan01-stack","options":{"reviewer":false}}`
@@ -39,7 +41,7 @@ opencode plugin add github:arasan01/stack
 公開前や手元の変更を試すときは、GitHub 版の代わりにローカルのディレクトリを指定します。
 
 1. stack のルートで `bun install --frozen-lockfile` を実行します。
-2. 試したいプロジェクトの `opencode.json` または `opencode.jsonc` の `plugins` 配列に stack を追加します。同名のエージェントがあれば上のローカル版の指定を使います。なければ次の例のように stack のルートの絶対パスを指定します。
+2. 試したいプロジェクトの設定ファイルの `plugins` 配列に stack を追加します。同名のエージェントがあれば上のローカル版の指定を使います。なければ次の例のように stack のルートの絶対パスを指定します。
 
 ```json
 {
@@ -69,7 +71,7 @@ npx --yes skills@1.11.0 add nanaism/yomiyasu -p -a opencode --skill yomiyasu -y
 npx --yes skills@1.11.0 add MaryCache/imozuru -p -a opencode --skill imozuru -y
 ```
 
-`.agents/skills/<名前>/SKILL.md` と `skills-lock.json` の配布元・コミットを確認します。`opencode.json` または `opencode.jsonc` の `skills` 配列に次のパスを一度だけ追加します。既存の `plugins` やほかの読み込み先は残してください。
+`.agents/skills/<名前>/SKILL.md` と `skills-lock.json` の配布元・コミットを確認します。ユーザー設定の `skills` 配列に次のパスを一度だけ追加します。既存の `plugins` やほかの読み込み先は残してください。
 
 ```json
 {
