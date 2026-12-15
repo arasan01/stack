@@ -1,0 +1,47 @@
+name: Publish Interface Studio
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - skills/human-interface-design/**
+      - .github/workflows/studio-pages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Package Interface Studio
+        run: |
+          node skills/human-interface-design/scripts/studio-add.mjs interface-studio _site
+          cd _site/studio
+          test -f designbook/examples/index.html
+          cat > index.html <<'HTML'
+          <!doctype html>
+          <html lang="en">
+          <meta charset="utf-8">
+          <title>Interface Studio</title>
+          <script>location.replace('designbook/examples/' + location.search + location.hash)</script>
+          <a href="designbook/examples/">Open Interface Studio</a>
+          HTML
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: _site/studio
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
