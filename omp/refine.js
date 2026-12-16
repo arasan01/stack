@@ -14,7 +14,7 @@ const chipSymbols = [
 
 function containsChip(draft, symbols) {
   // Session cards use their own icon instead of the theme's mention glyph.
-  if (/[\p{Co}\p{Emoji}]\S{0,7} [A-Z0-9]{1,8}: \S/u.test(draft)) return true;
+  if (/[\p{Co}\p{Extended_Pictographic}\p{Regional_Indicator}][^\x00-\x7f\s]{0,7} [A-Z0-9]{1,8}: \S/u.test(draft)) return true;
   return chipSymbols.some(key => {
     const glyph = symbols.symbol(key);
     return glyph && draft.includes(`${glyph} `);
