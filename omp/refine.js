@@ -3,6 +3,24 @@ import { USER_INTERRUPT_LABEL } from "@oh-my-pi/pi-coding-agent/session/transcri
 import { decodeInput } from "@oh-my-pi/pi-tui/driver/input/decoder";
 import { untilAborted } from "@oh-my-pi/pi-utils";
 
+// OMP exposes chip labels through getEditorText(), but setEditorText() discards their payloads.
+const chipSymbols = [
+  "chip.paste", "chip.image", "chip.video", "chip.audio", "chip.secret", "icon.extensionSkill",
+  "mention.agent", "mention.peer", "mention.diff", "mention.branch", "mention.commit", "mention.tag",
+  "mention.pr", "mention.issue",
+  "mention.model", "mention.session", "mention.integration", "mention.ssh", "mention.git",
+  "mention.file", "mention.secret", "cmd.computer", "cmd.globe",
+];
+
+function containsChip(draft, symbols) {
+  // Session cards use their own icon instead of the theme's mention glyph.
+  if (/[\p{Co}\p{Emoji}]\S{0,7} [A-Z0-9]{1,8}: \S/u.test(draft)) return true;
+  return chipSymbols.some(key => {
+    const glyph = symbols.symbol(key);
+    return glyph && draft.includes(`${glyph} `);
+  });
+}
+
 async function rewrite(sdk, ctx, draft, signal) {
   const parent = sdk.AgentRegistry.global().get(ctx.agent.id)?.session;
   const rootSessionId = ctx.sessionManager.getSessionId();
@@ -115,11 +133,8 @@ export default function refine(pi) {
       const draft = ui.getEditorText();
       const completed = result && !controller.signal.aborted;
       const prefix = completed ? result : `/refine ${args}`;
-      // The editor API exposes attachment labels, not the data behind them.
-      if (["paste", "image", "video", "audio", "secret"].some(type =>
-        draft.includes(`${ui.theme.symbols.symbol(`chip.${type}`)} #`)
-      )) {
-        ui.notify(`Draft contains attachments. Copy this above your draft:\n\n${prefix}`, "info");
+      if (draft && containsChip(draft, ui.theme.symbols)) {
+        ui.notify(`Copy this above your draft to preserve its chips:\n\n${prefix}`, "info");
         return;
       }
       ui.setEditorText(completed || draft ? `${prefix}\n\n${draft}` : prefix);
