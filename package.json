@@ -1,7 +1,7 @@
 {
   "name": "stack",
   "private": true,
-  "version": "1.10.0",
+  "version": "1.11.0",
   "description": "Engineering workflows, skills and principles for Oh My Pi, Codex and OpenCode.",
   "author": {
     "name": "arasan01",
@@ -26,7 +26,9 @@
     "code-review",
     "tdd"
   ],
-  "omp": {},
+  "omp": {
+    "extensions": ["./omp/refine.js"]
+  },
   "scripts": {
     "validate": "node tools/validate-package.mjs",
     "test": "bun test tests/",
