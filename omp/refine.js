@@ -1,4 +1,7 @@
 import { MCPManager } from "@oh-my-pi/pi-coding-agent/mcp/manager";
+import { USER_INTERRUPT_LABEL } from "@oh-my-pi/pi-coding-agent/session/transcript/messages";
+import { decodeInput } from "@oh-my-pi/pi-tui/driver/input/decoder";
+import { untilAborted } from "@oh-my-pi/pi-utils";
 
 async function rewrite(sdk, ctx, draft, signal) {
   const parent = sdk.AgentRegistry.global().get(ctx.agent.id)?.session;
@@ -23,13 +26,12 @@ async function rewrite(sdk, ctx, draft, signal) {
   const manager = MCPManager.instance();
   const mcp = manager && sdk.followMCPTools(manager, { scope: id });
   let child;
-  const abort = () => child.abort();
+  const abort = () => child.abort({ reason: USER_INTERRUPT_LABEL });
   try {
     const { session } = await sdk.createAgentSession({
       cwd: ctx.cwd,
       sessionManager: branch,
       parentTaskPrefix: `Refine${id.slice(-12)}`,
-      parentAgentId: ctx.agent.id,
       rootSessionId,
       tanFork: true,
       model: ctx.model,
@@ -60,8 +62,8 @@ async function rewrite(sdk, ctx, draft, signal) {
     await child.setActiveToolPresentation(tools, mounted, signal);
     child.setTodoPhases([]);
     signal.throwIfAborted();
-    await child.prompt(`skill:sharpen skill:reframe ${draft}`, { attribution: "user" });
-    await child.waitForRunEnd();
+    await child.prompt(`skill:sharpen skill:reframe ${draft}`, { attribution: "user", throwOnDrop: true });
+    await untilAborted(signal, child.waitForRunEnd());
     signal.throwIfAborted();
     const last = child.getLastAssistantMessage();
     if (last?.stopReason !== "stop") throw new Error(last?.errorMessage || "Incomplete reply");
@@ -91,7 +93,11 @@ export default function refine(pi) {
       const widget = `refine-${crypto.randomUUID()}`;
       ui.setWidget(widget, ["Refining prompt…  Esc to cancel"]);
       const removeHandler = ui.onTerminalInput(data => {
-        if (data !== "\x1b" && data !== "\x03") return;
+        if (data !== "\x03" && !data.startsWith("\x1b")) return;
+        if (data.startsWith("\x1b[200~")) return;
+        const [event] = decodeInput(data, { kitty: true });
+        if (event?.type !== "key" || event.key.kind === "release") return;
+        if (event.key.id !== "escape" && event.key.id !== "ctrl+c") return;
         controller.abort();
         return { consume: true };
       });
@@ -107,11 +113,16 @@ export default function refine(pi) {
       if (ctx.sessionManager.getSessionId() !== session) return;
 
       const draft = ui.getEditorText();
-      if (result && !controller.signal.aborted) {
-        ui.setEditorText(`${result}\n\n${draft}`);
-      } else {
-        ui.setEditorText(`/refine ${args}${draft ? `\n\n${draft}` : ""}`);
+      const completed = result && !controller.signal.aborted;
+      const prefix = completed ? result : `/refine ${args}`;
+      // The editor API exposes attachment labels, not the data behind them.
+      if (["paste", "image", "video", "audio", "secret"].some(type =>
+        draft.includes(`${ui.theme.symbols.symbol(`chip.${type}`)} #`)
+      )) {
+        ui.notify(`Draft contains attachments. Copy this above your draft:\n\n${prefix}`, "info");
+        return;
       }
+      ui.setEditorText(completed || draft ? `${prefix}\n\n${draft}` : prefix);
     },
   });
 }
