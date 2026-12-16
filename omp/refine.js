@@ -88,28 +88,29 @@ export default function refine(pi) {
 
       const session = ctx.sessionManager.getSessionId();
       const controller = new AbortController();
-      let draft = `/refine ${args}`;
-      try {
-        const result = await ui.custom((_ui, _theme, _keys, done) => {
-          rewrite(pi.pi, ctx, args, controller.signal).then(
-            text => { if (!controller.signal.aborted) done({ text }); },
-            error => { if (!controller.signal.aborted) done({ error }); },
-          );
-          return {
-            render: () => ["Refining prompt…  Esc to cancel"],
-            handleInput(data) {
-              if (data === "\x1b" || data === "\x03") done();
-            },
-            dispose: () => controller.abort(),
-          };
-        });
-        if (result?.error) throw result.error;
-        if (result?.text) draft = result.text;
-      } catch (error) {
-        ui.notify(`Refine failed: ${error.message}`, "error");
-      } finally {
+      const widget = `refine-${crypto.randomUUID()}`;
+      ui.setWidget(widget, ["Refining prompt…  Esc to cancel"]);
+      const removeHandler = ui.onTerminalInput(data => {
+        if (data !== "\x1b" && data !== "\x03") return;
         controller.abort();
-        if (ctx.sessionManager.getSessionId() === session) ui.setEditorText(draft);
+        return { consume: true };
+      });
+      let result;
+      try {
+        result = await rewrite(pi.pi, ctx, args, controller.signal);
+      } catch (error) {
+        if (!controller.signal.aborted) ui.notify(`Refine failed: ${error.message}`, "error");
+      } finally {
+        removeHandler();
+        ui.setWidget(widget, undefined);
+      }
+      if (ctx.sessionManager.getSessionId() !== session) return;
+
+      const draft = ui.getEditorText();
+      if (result && !controller.signal.aborted) {
+        ui.setEditorText(`${result}\n\n${draft}`);
+      } else {
+        ui.setEditorText(`/refine ${args}${draft ? `\n\n${draft}` : ""}`);
       }
     },
   });
