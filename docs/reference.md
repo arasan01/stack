@@ -91,7 +91,7 @@ OMP rules, specialist definitions, and profile settings below apply to OMP only.
 
 stack installs as a canonical OMP package at the repository root:
 - **Skills (`skills/`)**: Discovered natively by OMP. Skills contain procedural guidance and playbooks.
-- **[Prompt editing (`/polish <draft>`)](../skills/arasan01-help/references/recipes.md#omp-で送信前に依頼文を推敲する)**: A separate session receives `skill:sharpen skill:reframe <draft>` with the current conversation and tools. Its final reply goes to the editor, not the main conversation.
+- **[Prompt editing (`/refine <draft>`)](../skills/arasan01-help/references/recipes.md#omp-で送信前に依頼文を推敲する)**: A separate session receives `skill:sharpen skill:reframe <draft>` with the current conversation and tools. Its final reply goes to the editor, not the main conversation.
 - **Specialist agents (`agents/`)**: [architect](../agents/architect.md) uses the architecture skill and lists its native model preferences. [comment-sicko](../agents/comment-sicko.md) audits comments. Project and user agent definitions take native precedence.
 - **Rules (`rules/`)**: See [default session rules](#default-session-rules) and [additional review criteria](#additional-review-criteria).
 - **Model roles and execution**: Native `modelRoles`, `task.agentModelOverrides`, permissions, delegation, reasoning, fallback, and session lifecycle remain authoritative. stack does not maintain a second runtime or parallel model sheet.

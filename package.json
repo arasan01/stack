@@ -27,7 +27,7 @@
     "tdd"
   ],
   "omp": {
-    "extensions": ["./omp/polish.js"]
+    "extensions": ["./omp/refine.js"]
   },
   "scripts": {
     "validate": "node tools/validate-package.mjs",

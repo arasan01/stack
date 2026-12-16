@@ -2,9 +2,9 @@
 
 This file is the release changelog, with one `## <version> - <title>` entry per release, newest first.
 
-## 1.11.0 - polish prompts in the OMP editor
+## 1.11.0 - refine prompts in the OMP editor
 
-- Type `/polish <draft>` to rewrite a prompt using the current conversation. Edit the result before sending it, or press Esc during rewriting to restore the original input.
+- Type `/refine <draft>` to rewrite a prompt using the current conversation. Edit the result before sending it, or press Esc during rewriting to restore the original input.
 - Ask `skill:arasan01-help` which interface workflow or engineering principle fits your task. The Japanese prompt guide now includes examples for all 45 primary skills.
 
 ## 1.10.0 - resume the current task after compaction

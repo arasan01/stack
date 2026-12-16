@@ -28,7 +28,7 @@ async function rewrite(sdk, ctx, draft, signal) {
     const { session } = await sdk.createAgentSession({
       cwd: ctx.cwd,
       sessionManager: branch,
-      parentTaskPrefix: `Polish${id.slice(-12)}`,
+      parentTaskPrefix: `Refine${id.slice(-12)}`,
       parentAgentId: ctx.agent.id,
       rootSessionId,
       tanFork: true,
@@ -78,17 +78,17 @@ async function rewrite(sdk, ctx, draft, signal) {
   }
 }
 
-export default function polish(pi) {
-  pi.registerCommand("polish", {
+export default function refine(pi) {
+  pi.registerCommand("refine", {
     description: "Rewrite a prompt in the editor without sending it",
     async handler(args, ctx) {
       const { ui } = ctx;
-      if (!ui.composer) return ui.notify("/polish requires the OMP terminal editor", "warning");
-      if (!args.trim()) return ui.setEditorText("/polish ");
+      if (!ui.composer) return ui.notify("/refine requires the OMP terminal editor", "warning");
+      if (!args.trim()) return ui.setEditorText("/refine ");
 
       const session = ctx.sessionManager.getSessionId();
       const controller = new AbortController();
-      let draft = `/polish ${args}`;
+      let draft = `/refine ${args}`;
       try {
         const result = await ui.custom((_ui, _theme, _keys, done) => {
           rewrite(pi.pi, ctx, args, controller.signal).then(
@@ -96,7 +96,7 @@ export default function polish(pi) {
             error => { if (!controller.signal.aborted) done({ error }); },
           );
           return {
-            render: () => ["Polishing prompt…  Esc to cancel"],
+            render: () => ["Refining prompt…  Esc to cancel"],
             handleInput(data) {
               if (data === "\x1b" || data === "\x03") done();
             },
@@ -106,7 +106,7 @@ export default function polish(pi) {
         if (result?.error) throw result.error;
         if (result?.text) draft = result.text;
       } catch (error) {
-        ui.notify(`Polish failed: ${error.message}`, "error");
+        ui.notify(`Refine failed: ${error.message}`, "error");
       } finally {
         controller.abort();
         if (ctx.sessionManager.getSessionId() === session) ui.setEditorText(draft);

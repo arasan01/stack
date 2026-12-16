@@ -7,7 +7,7 @@ Recommend the narrowest skill that fits. Read the selected skill before recommen
 | Ask about setup, choose a workflow, or draft a request without starting it | `skill:arasan01-help` |
 | Carry a task through the applicable playbook and verification steps | `skill:arasan01-mode` |
 | Check what the agent understood | `skill:in-your-own-words` |
-| Revise a draft in the OMP terminal before sending it | [`/polish <draft>`](references/recipes.md#omp-で送信前に依頼文を推敲する) |
+| Revise a draft in the OMP terminal before sending it | [`/refine <draft>`](references/recipes.md#omp-で送信前に依頼文を推敲する) |
 | Improve a prompt without doing the work | `skill:sharpen` |
 | Learn the field's terms and rewrite a description | `skill:reframe` |
 | Trace current code, explain a decision, or teach both together | `skill:how`, `skill:why`, or `skill:teach` |
