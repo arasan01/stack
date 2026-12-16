@@ -36,7 +36,7 @@ Ask for an outcome and a way to check it. Name the stopping point if the user wa
 
 ## Pick a skill
 
-Use the [task-to-skill guide](choose.md) for recommendations, including which interface workflow to follow.
+Use the [task-to-skill guide](choose.md) for recommendations. It also explains the [interface workflows](choose.md#choose-an-interface-workflow) and [engineering principles](choose.md#engineering-principles) that support a task.
 
 ## Playbooks and principles
 

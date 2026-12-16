@@ -53,6 +53,11 @@ Start with [arasan01-help](../skills/arasan01-help/SKILL.md) for setup on [OMP](
 | `skill:get-pr-comments` | fetch and summarize review comments from the active PR |
 | `skill:what-did-i-get-done` | summarize authored commits over a user-chosen period |
 
+### Supporting skills
+
+- `skill:human-interface-design` selects an [interface workflow](../skills/arasan01-help/choose.md#choose-an-interface-workflow) for reference studies, specifications, examples, previews and reviews.
+- `skill:arasan01-mode` selects [engineering principles](../skills/arasan01-help/choose.md#engineering-principles) for decisions about design, implementation and verification.
+
 ## OpenCode v2
 
 The `arasan01.stack` [server plugin](https://opencode.ai/docs/build/plugins/server/) registers the shared skills under their original IDs and adds `architect` and `comment-sicko` as subagents. By default, it also supplies a read-only `reviewer` subagent. At runtime, stack exposes only `read`, `glob`, `grep`, and `skill` to this reviewer, subject to OpenCode permissions. It blocks edits, shell commands, and delegation even when global settings allow them.
@@ -86,6 +91,7 @@ OMP rules, specialist definitions, and profile settings below apply to OMP only.
 
 stack installs as a canonical OMP package at the repository root:
 - **Skills (`skills/`)**: Discovered natively by OMP. Skills contain procedural guidance and playbooks.
+- **[Prompt editing (`/polish <draft>`)](../skills/arasan01-help/references/recipes.md#omp-で送信前に依頼文を推敲する)**: `skill:reframe` and `skill:sharpen` use the current conversation to rewrite a draft in the terminal editor. Only the text you send enters the conversation.
 - **Specialist agents (`agents/`)**: [architect](../agents/architect.md) uses the architecture skill and lists its native model preferences. [comment-sicko](../agents/comment-sicko.md) audits comments. Project and user agent definitions take native precedence.
 - **Rules (`rules/`)**: See [default session rules](#default-session-rules) and [additional review criteria](#additional-review-criteria).
 - **Model roles and execution**: Native `modelRoles`, `task.agentModelOverrides`, permissions, delegation, reasoning, fallback, and session lifecycle remain authoritative. stack does not maintain a second runtime or parallel model sheet.
