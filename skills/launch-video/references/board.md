@@ -13,7 +13,7 @@ For mixed briefs combine only the necessary checks. Before drawing, each beat ne
 
 ## Outline and read
 
-Write the ending first: “After seeing ___, this viewer can ___ because they saw or heard ___.” Work back to the minimum setup. Try a result-first and an obstacle-first opening. Choose the one that reaches the proof with less explanation.
+Write the ending first: “After seeing `___`, this viewer can `___` because they saw or heard `___`.” Work back to the minimum setup. Try a result-first and an obstacle-first opening. Choose the one that reaches the proof with less explanation.
 
 Use one row per change in understanding or feeling, even when several happen in one take. Copy only the fields that matter.
 
