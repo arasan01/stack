@@ -1,0 +1,10 @@
+const scene = C.scene;
+scene.view_settings.look = 'None';
+scene.view_settings.view_transform = 'Standard';
+scene.world.node_tree.nodes.get('Background').inputs.get('Strength').default_value = 0;
+const tree = D.materials.get('Persimmon lacquer').node_tree;
+const white = tree.nodes.new('ShaderNodeEmission');
+tree.links.new(white.outputs.get('Emission'), tree.nodes.get('Material Output').inputs.get('Surface'));
+scene.render.resolution_x = 96;
+scene.render.resolution_y = 72;
+scene.cycles.use_denoising = false;

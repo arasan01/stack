@@ -8,7 +8,7 @@ import { agentSkills, markdownFiles, markdownTargets } from "../tools/validate-p
 const skillsDir = fileURLToPath(new URL("../skills", import.meta.url));
 const names = new Set(agentSkills(skillsDir).map((s) => s.name));
 
-const EXTERNAL_SKILLS = new Set(["imozuru", "yomiyasu"]);
+const EXTERNAL_SKILLS = new Set(["baku", "imozuru", "yomiyasu"]);
 
 // Runtime built-ins and explanatory mentions of Cursor commands.
 const BUILT_IN_SLASH = new Set([
