@@ -37,6 +37,8 @@ python3 "<このスキルのフォルダ>/scripts/imogui.py" build <topic_dir>
 - `init`: 横断洞察（`--topics ... --category ...`）または単独動作時の `synthesis.json` の雛形を作成する。
 - `check`・`build`: `synthesis.json` を10の機械検査にかけ、合格したものだけを `insight.md` と `insight.html` に書き出す。
 
+`insight.html` では、目次から論証を選び、各節の「前提」から結論が覆る条件を確認できる。本文の注番号を選ぶと、欄外（狭い画面では下部）に引用と出典が開く。「前後を読む」で原文を広げ、「本文へ戻る」または Esc で選んだ注番号に戻る。JavaScript が無効な場合は巻末の「注と原文」を開く。
+
 終了コードは、`0` が PASS、`1` が検証の FAIL（`--strict` では警告も `1`）、`2` が引数・ファイル・JSON の破損・パス境界違反などの実行エラーである。
 `check` の終了コード `0` を確認せず、`insight.md` や `insight.html` を直接書き出して完了としない。
 
