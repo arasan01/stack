@@ -450,23 +450,25 @@ def _after_minus(region: str, at: int) -> bool:
     return not WORD_CHAR.fullmatch(head[-2:-1] or " ")
 
 
-# 数の途中（「112」の「12」・「0.5」の「5」）に当たった位置は、数で始まる抜き書きの一致に数えない
-_DIGIT_OR_POINT = re.compile(r"[0-9\uff10-\uff19.\uff0e]")
-
-
 def _inside_number(region: str, at: int) -> bool:
-    return at > 0 and bool(_DIGIT_OR_POINT.fullmatch(region[at - 1]))
+    if at == 0 or at == len(region):
+        return False
+    left, right = region[at - 1], region[at]
+    if left.isdigit():
+        return right.isdigit() or (right in ".,．，" and at + 1 < len(region) and region[at + 1].isdigit())
+    if left in ",，":
+        return at >= 2 and region[at - 2].isdigit() and right.isdigit()
+    return left in ".．" and right.isdigit()
 
 
 def _in_order(pieces: list[str], region: str) -> bool:
-    """区切り（…）がどれも、前の区切りより後ろに region の中で現れるか。
-    数で始まる区切りは、負号の直後の位置と、別の数の途中の位置では数えない
-    （「- 5 mg」の中の「5 mg」、「−12 mg」の中の「2 mg」を通さない）"""
+    """「…」で区切った断片を順に照合し、負号の脱落や数値の途中での切り出しを拒む。"""
     pos = 0
     for piece in pieces:
         number = bool(SIGNED_NUMBER.match(piece))
         at = region.find(piece, pos)
-        while at >= 0 and number and (_after_minus(region, at) or _inside_number(region, at)):
+        while at >= 0 and (_inside_number(region, at) or _inside_number(region, at + len(piece))
+                           or (number and _after_minus(region, at))):
             at = region.find(piece, at + 1)
         if at < 0:
             return False
