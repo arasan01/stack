@@ -2,6 +2,8 @@
 
 Start with [arasan01-help](../skills/arasan01-help/SKILL.md) for setup on [OMP](../skills/arasan01-help/references/setup-omp.md), [OpenCode v2](../skills/arasan01-help/references/setup-opencode.md), or [ChatGPT Work / Codex](../skills/arasan01-help/references/setup-chatgpt.md) and [your first request](../skills/arasan01-help/references/recipes.md#最初の相談と作業依頼).
 
+[Choose by situation](../skills/arasan01-help/choose.md) or [find a ready-to-send Japanese request by name](../skills/arasan01-help/references/recipes.md). The [automatic helper guide](../skills/arasan01-help/choose.md#作業中に任せられること) explains when mode selects a skill and when to ask for its result separately.
+
 ## Skills
 
 `skill:name` is a logical ID in the shared [skills tree](../skills/), not a command. Oh My Pi (OMP), OpenCode v2, Codex CLI, and Codex in ChatGPT desktop each control discovery, available tools, permissions, and model selection.
@@ -13,9 +15,10 @@ Start with [arasan01-help](../skills/arasan01-help/SKILL.md) for setup on [OMP](
 | `skill:sharpen` | deepen a prompt without expanding its scope; ask for small prototypes when an experiment can settle a choice |
 | `skill:reframe` | find the expert terms for what you are building, check the sources, and rewrite your description |
 | [`skill:twitter`](../skills/twitter/SKILL.md) | read public Twitter/X posts, threads, replies, profiles or recent posts via FxEmbed |
-| `skill:ketchup` | catch up on this chat's changes and every decision waiting on the user |
-| `skill:ketchup-video` | recap this chat in a subtitled video, narrate Japanese recaps and list decisions in text |
-| [`skill:launch-video`](../skills/launch-video/SKILL.md) | turn a product brief or release notes into a script, timed storyboard, or finished video |
+| `skill:ketchup` | return to the task in this chat: recover the goal, decisions, last confirmed state and next safe action or no action |
+| `skill:ketchup-video` | get the same actionable text first, then a subtitled demonstration when seeing the change helps (Japanese narration by default) |
+| [`skill:launch-video`](../skills/launch-video/SKILL.md) | review a product film before production, [recut a storyboard with synced audio](../skills/launch-video/references/board.md#build-a-playable-animatic), prepare a shoot or finish the edit |
+| [`skill:three-dimensional-design`](../skills/three-dimensional-design/SKILL.md) | Study or critique images without editing. Create or revise forms and scenes with [Baku](../skills/arasan01-help/references/setup-baku.md). [Compare working studies](../skills/three-dimensional-design/examples/index.md) of growth, sculpture in the round and light passing through air. Reopen and edit the subject. |
 | `skill:how` | explain the current system or draw a source-grounded pre-change sketch of the feature, state owners and target region |
 | `skill:why` | explain the reasons for a change from commits, PR discussions, and other sources when the record is thin |
 | `skill:architect` | design caller interfaces and state ownership, comparing alternatives where the choice is open |
@@ -44,7 +47,7 @@ Start with [arasan01-help](../skills/arasan01-help/SKILL.md) for setup on [OMP](
 | `skill:create-formal-verification-skill` | generate a project-local check for a high-risk property beyond the cases tests reach |
 | `skill:maintain-formal-verification-skill` | re-sync formal verification with changed code and distinguish drift from bugs |
 | `skill:statechart` | show a TLA+ model's state transitions and shortest violation paths, or a Lean 4 proof's dependencies, proof tree, and gaps |
-| [`skill:human-interface-design`](../skills/human-interface-design/SKILL.md) | design or review app UI across mobile, desktop, web, OBS, and DAW plugins |
+| [`skill:human-interface-design`](../skills/human-interface-design/SKILL.md) | design, implement, or review app interfaces on mobile, desktop, web, TV, OBS, and DAW hosts |
 | `skill:babysit` | monitor an open PR, fix CI/comments, keep it merge-ready |
 | `skill:nuclear-code-quality-review` | extremely strict maintainability audit |
 | `skill:make-pr-easy-to-review` | draft or revise a PR description from the diff, suggest where to start reviewing, or organize commits on request |
@@ -55,7 +58,7 @@ Start with [arasan01-help](../skills/arasan01-help/SKILL.md) for setup on [OMP](
 
 ### Supporting skills
 
-- `skill:human-interface-design` selects an [interface workflow](../skills/arasan01-help/choose.md#choose-an-interface-workflow) for reference studies, specifications, examples, previews and reviews.
+- `skill:human-interface-design` [sets the scope](../skills/human-interface-design/workflows.md#choose-the-outcome) for each part of a screen. Combine **Preserve** for approved constraints, **Adapt** for retained implementation and **Original** for new decisions. Compare [how the app works on each platform](../skills/human-interface-design/designbook/workspace-families.md#design-the-working-surface) or [choose a review workflow](../skills/arasan01-help/choose.md#choose-an-interface-workflow).
 - `skill:arasan01-mode` selects [engineering principles](../skills/arasan01-help/choose.md#engineering-principles) for decisions about design, implementation and verification.
 
 ## OpenCode v2

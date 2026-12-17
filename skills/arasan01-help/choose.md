@@ -1,90 +1,96 @@
-# Pick a skill
+# 今の困りごとから選ぶ
 
-Recommend the narrowest skill that fits. Read the selected skill before recommending it. For questions about supporting skills, see [interface workflows](#choose-an-interface-workflow) and [engineering principles](#engineering-principles).
+名前を知らなくても、近い場面を開いてください。各項目のリンク先に、送れる依頼文と、そこで何が返るかを並べました。名前だけ知っているときは、このページでその名前を検索してください。
 
-| Goal | Start here |
+[頼む前](#頼む前) · [コードを読む](#コードを読む) · [作り方を決める](#作り方を決める) · [動作を確かめる](#動作を確かめる) · [レビューとPR](#レビューとpr) · [離席から戻る](#離席から戻る) · [チームに伝える](#チームに伝える) · [同じ注意を繰り返す](#同じ注意を繰り返す)
+
+## 頼む前
+
+- 相談しただけで修正が始まると困る → [依頼文を一緒に作る `skill:arasan01-help`](references/recipes.md#最初の相談と作業依頼)。直して実際に確かめてほしいなら [作業を頼む `skill:arasan01-mode`](references/recipes.md#最初の相談と作業依頼)。
+- こちらの意図が伝わったか不安 → [相手の理解を聞く `skill:in-your-own-words`](references/recipes.md#依頼のすれ違いを防ぐ)。
+- 「ちゃんと調べて」では何を確認するか曖昧 → [根拠と完了条件を補う `skill:sharpen`](references/recipes.md#依頼のすれ違いを防ぐ)。そもそも何と呼ぶのか分からない → [用語の違いを知る `skill:reframe`](references/recipes.md#依頼のすれ違いを防ぐ)。OMP の入力欄で両方使うなら [送信前の `/refine <依頼文>`](references/recipes.md#omp-で送信前に依頼文を推敲する)。
+
+## コードを読む
+
+- どこで値が変わる？ → [処理を追う `skill:how`](references/recipes.md#調査と理解)。なぜこの仕様？ → [判断の記録を探す `skill:why`](references/recipes.md#調査と理解)。自分でも説明できるようになりたい → [一例を追って学ぶ `skill:teach`](references/recipes.md#調査と理解)。
+- 問題の発端が X の投稿で、返信と投稿者の続きが混ざっている → [公開スレッドを読む `skill:twitter`](references/recipes.md#調査と理解)。
+
+## 作り方を決める
+
+- 今の保存処理に機能を足すと、誰が状態を持つか曖昧になる → [変更後の境界を決める `skill:architect`](references/recipes.md#設計の進め方)。移行をどこで区切れば再開できる？ → [手順を設計する `skill:figure-it-out`](references/recipes.md#設計の進め方)。
+- 同じ問題に別解が欲しい → [比較して一案に仕上げる `skill:arena`](references/recipes.md#並行して進める)。調べたい箇所が多い → [分担して全件を報告する `skill:swarm`](references/recipes.md#並行して進める)。今の編集を残して試したい → [作業場所を分ける `skill:ovnfs`](references/recipes.md#並行して進める)。
+- どんな画面なら迷わず操作できる？ → [動く画面で試す `skill:human-interface-design`](references/recipes.md#設計と計画)。彫刻を一周したときの見え方や、成長による形の変化、霧を通る光を比べたい → [立体を作る・批評する `skill:three-dimensional-design`](references/recipes.md#3dの造形見せ方を相談する)。見せる順番や音を決めたい → [絵コンテや動画を作る `skill:launch-video`](references/recipes.md#製品紹介とリリース動画)。
+
+## 動作を確かめる
+
+- 直す前に不具合が出るテストを残したい → [失敗を先に示す `skill:tdd`](references/recipes.md#実装と修正)。型で成功と失敗を区別したい → [TypeScript の書き方 `skill:typescript-best-practices`](references/recipes.md#実装と修正)。
+- ビルドは通ったが、本当に操作した？ → [繰り返し試せる手順を作る `skill:create-verification-skill`](references/recipes.md#動作と性能の検証)。検証手順が古そう → [実物と照合する `skill:maintain-verification-skill`](references/recipes.md#動作と性能の検証)。
+- たまにしか起きない二重処理が心配 → [操作の順序をモデルで検査する `skill:create-formal-verification-skill`](references/recipes.md#競合や再試行を調べる)。実装を変えた後なら [モデルのずれを調べる `skill:maintain-formal-verification-skill`](references/recipes.md#競合や再試行を調べる)。反例や証明を読み解くなら [図で追う `skill:statechart`](references/recipes.md#競合や再試行を調べる)。
+- 速くなったのはキャッシュのせい？ → [計測条件を疑う `skill:benchmark-checklist`](references/recipes.md#動作と性能の検証)。
+
+## レビューとPR
+
+- 小さな変更なのに影響先が不安 → [差分の外を試す `skill:blast-radius`](references/recipes.md#レビューとマージ)。自分の見落としを探したい → [複数の視点で反証する `skill:interrogate`](references/recipes.md#レビューとマージ)。修正のたびに分岐が増える → [保守性を厳しく見る `skill:nuclear-code-quality-review`](references/recipes.md#レビューとマージ)。コメントを残すか迷う → [ソースの注釈を点検する `skill:no-comments`](references/recipes.md#レビューとマージ)。
+- 読む順番を伝えたい → [PR本文を下書きする `skill:make-pr-easy-to-review`](references/recipes.md#prを出す前と出した後)。何を指摘された？ → [レビューの会話を読む `skill:get-pr-comments`](references/recipes.md#prを出す前と出した後)。
+- チェックが落ちた → [ログから直す `skill:fix-ci`](references/recipes.md#prを出す前と出した後)。変更が衝突した → [両方の意図を残す `skill:fix-merge-conflicts`](references/recipes.md#prを出す前と出した後)。この先も見てほしい → [PRの継続対応 `skill:babysit`](references/recipes.md#prを出す前と出した後)。
+
+## 離席から戻る
+
+- 前のチャットで何を決めた？ → [過去の会話を探す `skill:recall`](references/recipes.md#離席と再開)。今のチャットで何が変わった？ → [判断待ちを読む `skill:ketchup`](references/recipes.md#離席と再開)・[字幕付きで見る `skill:ketchup-video`](references/recipes.md#離席と再開)。直前の答えだけ難しい → [短く言い直す `skill:bro`](references/recipes.md#離席と再開)。
+- 留守中の判断を後で調べたい → [理由と証拠を記録する `skill:show-me-your-work`](references/recipes.md#離席と再開)。会話の圧縮後にエージェント自身が続きを確認するのは [自動の `skill:resume`](#作業中に任せられること)。
+
+## チームに伝える
+
+- 週報に書く成果を拾いたい → [自分のコミットを集計する `skill:what-did-i-get-done`](references/recipes.md#文章の作成と推敲)。利用者向けに書き起こしたい → [読み手に合わせる `skill:technical-writing`](references/recipes.md#文章の作成と推敲)。原稿はあるが長い → [意味を保って直す `skill:unslop`](references/recipes.md#文章の作成と推敲)。
+
+## 同じ注意を繰り返す
+
+- また同じミスをされた → [過去の失敗を防げる仕組みに変える `skill:correct`](references/recipes.md#エージェントへの指示を整理する)。指示が増えすぎた → [削っても困らないか試す `skill:no-prose`](references/recipes.md#エージェントへの指示を整理する)。うまくいった手順を別の案件でも使いたい → [個人スキルを提案してもらう `skill:better-days`](references/recipes.md#個人スキルの見直し)。
+
+## 作業中に任せられること
+
+上の例は自分で目的を指定したいときの頼み方です。次の表は [mode](../arasan01-mode/SKILL.md) が[作業の種類](../arasan01-mode/workflows.md)や[手順](../arasan01-mode/playbooks.md)に応じて選ぶものです。両方にあるものは、普段は名前を省けます。**途中の判断だけを結果として受け取りたいとき**に指名してください。表にないスキルも、各スキルの説明と依頼内容が合えばホストが選ぶことがあります。
+
+| 任せられる場面 | あえて指名するとき |
 | --- | --- |
-| Ask about setup, choose a workflow, or draft a request without starting it | `skill:arasan01-help` |
-| Carry a task through the applicable playbook and verification steps | `skill:arasan01-mode` |
-| Check what the agent understood | `skill:in-your-own-words` |
-| Revise a draft in the OMP terminal before sending it | [`/refine <draft>`](references/recipes.md#omp-で送信前に依頼文を推敲する) |
-| Improve a prompt without doing the work | `skill:sharpen` |
-| Learn the field's terms and rewrite a description | `skill:reframe` |
-| Trace current code, explain a decision, or teach both together | `skill:how`, `skill:why`, or `skill:teach` |
-| Read public Twitter/X posts, threads, replies or profiles | `skill:twitter` |
-| Resume a topic across sessions | `skill:recall` |
-| Continue the current conversation after compaction | `skill:resume` |
-| Catch up on this chat in text or a subtitled video (narrated in Japanese) | `skill:ketchup` or `skill:ketchup-video` |
-| Script, storyboard, or render a product introduction or release demo | [`skill:launch-video`](../launch-video/SKILL.md) |
-| Compare designs before implementation | `skill:architect` |
-| Design, implement, or review an interface | [Choose an interface workflow](#choose-an-interface-workflow) |
-| Choose and integrate solutions to the same task | `skill:arena` |
-| Divide work into independent assignments or run a race | `skill:swarm` |
-| Isolate local edits, compare snapshots or recover a checkout | `skill:ovnfs` |
-| Draft a PR title or description, guide reviewers, or organize commits | `skill:make-pr-easy-to-review` |
-| Read review threads without changing the PR | `skill:get-pr-comments` |
-| Repair a failing check or resolve a merge conflict | `skill:fix-ci` or `skill:fix-merge-conflicts` |
-| Maintain a single PR outside arasan01-mode | `skill:babysit` |
-| Summarize authored commits over a period | `skill:what-did-i-get-done` |
-| Challenge a diff with several reviewers | `skill:interrogate` |
-| Check what could break outside the diff | `skill:blast-radius` |
-| Audit structure and maintainability | `skill:nuclear-code-quality-review` |
-| Fix a bug with a failing test first | `skill:tdd` |
-| Work on TypeScript | `skill:typescript-best-practices` |
-| Review comments in source code | `skill:no-comments` |
-| Edit prose, clean a diff, or edit Japanese | `skill:unslop` |
-| Write docs or commit messages | `skill:technical-writing` |
-| Restate the last answer in plain language | `skill:bro` |
-| Build or update a project driver and feature map | `skill:create-verification-skill` or `skill:maintain-verification-skill` |
-| Prove an invariant or check whether a proof still matches the code | `skill:create-formal-verification-skill` or `skill:maintain-formal-verification-skill` |
-| Diagram a TLA+ violation path or a Lean 4 proof | `skill:statechart` |
-| Check a performance claim | `skill:benchmark-checklist` |
-| Design a workflow when no playbook fits | `skill:figure-it-out` |
-| Keep a decision log | `skill:show-me-your-work` |
-| Learn from a session and propose personal skill edits | `skill:better-days` |
-| Prevent a recurring mistake | [`skill:correct`](../correct/SKILL.md) |
-| Audit existing instructions and measure which ones to keep | [`skill:no-prose`](../no-prose/SKILL.md) |
+| 開始時は `arasan01-mode`。目的や許可の範囲が曖昧なら `in-your-own-words` | 作業の前に理解の確認だけで止める |
+| 変更前は `how`、経緯を調べるなら `why`、構造が未決なら `architect` | 今の仕組み、過去の判断、次の設計のどれかに絞る |
+| 独立した分担は `swarm`、同じ課題の競合案は `arena`。別の作業場所が必要なら `ovnfs` | 全件の結果か、選び抜いた一案かを指定する。隔離だけでも頼める |
+| 既存の手順で扱えない複合作業は `figure-it-out`。長時間・自律・複数段階の作業は `show-me-your-work` | 実行前に計画を受け取る。短い作業にも判断記録を残す |
+| 不具合を手元で安く再現できるなら `tdd`。性能の数値で判断する前は `benchmark-checklist` | 失敗するテストだけ、または測定の妥当性だけを求める |
+| 設計への反論を検討するなら `interrogate`、厳しい構造監査は `nuclear-code-quality-review`、実装をレビューに出す準備では `no-comments` | 疑う箇所を決め、修正せず指摘だけ受け取る |
+| 公開 X 投稿の参照は `twitter`。文書作成は `technical-writing`、返答の推敲や実装差分の整理は `unslop`、PRの説明やコミット整理は `make-pr-easy-to-review` | 投稿の出典、特定の読者向けの原稿、公開しないPR本文など成果物を絞る |
+| [以前の作業の引き継ぎ](../arasan01-mode/playbooks/session-pickup.md)で記録への参照がなければ `recall`。Autopilot の状況報告は `ketchup` | 作業を再開せず、過去の決定や今の判断待ちだけを聞く |
+
+圧縮後は `skill:resume` が同じ会話の目的、直近の訂正、未完了の作業を確認します。利用者への報告ではありません。[PRの状況確認](../arasan01-mode/playbooks/babysit.md)は mode 内の手順で、外で使う同名のスキルとは別です。PRを作っただけでは監視を始めません。
 
 ## Choose an interface workflow
 
-Start focused UI requests with [`skill:human-interface-design`](../human-interface-design/SKILL.md). Read the matching workflow and adapt an [interface prompt](references/recipes.md#設計と計画). Name the operation and what must stay unchanged.
+画面の設計・実装・レビューでは `skill:human-interface-design` が[目的別の手順](../human-interface-design/workflows.md#choose-the-outcome)を選びます。[依頼例](references/recipes.md#設計と計画)のように、操作、使う環境、変えてはいけない部分を伝えます。既存部分を保つ Preserve、作例から借りる Adapt、新しく設計する Original は同じ画面でも組み合わせられます。
 
-| Goal | Workflow |
+| ここだけ頼むときの言い方 | 選ばれる手順と結果 |
 | --- | --- |
-| Try a comparable example and inspect its source before designing | `skill:interface-design-workflow-study-reference` |
-| Create or check a `DESIGN.md` against rendered components | `skill:interface-design-workflow-visual-specification` |
-| Build a runnable example that teaches a design decision without changing live services | `skill:interface-design-workflow-build-example` |
-| Compare the rendered layout, typography and visual priorities with a reference | `skill:interface-design-workflow-review-appearance` |
-| Verify and share a working HTML preview for approval before changing production UI | `skill:interface-design-workflow-review-preview` |
-| Check whether users can complete a task, recover from errors and use the interface in its intended host | `skill:interface-design-workflow-evaluate` |
+| 「字幕と再生位置が連動する作例を調べて」 | `skill:interface-design-workflow-study-reference` で動作とソースを照合し、応用できる条件を説明 |
+| 「実際に予約せず座席選択を試せる作例を作って」 | `skill:interface-design-workflow-build-example` で操作できる教材を作成 |
+| 「今の配色を DESIGN.md にまとめて」 | `skill:interface-design-workflow-visual-specification` で仕様と描画結果を照合 |
+| 「空き時間より部屋名が目立っていない？」 | `skill:interface-design-workflow-review-appearance` で見た目を参照例と比較 |
+| 「本番を変えず、触れる案を見せて」 | `skill:interface-design-workflow-review-preview` で確認済みのプレビューを共有。新しい方向を本番に反映するには承認と実装依頼が必要 |
+| 「キーボードで予約を取り消して元の席に戻れる？」 | `skill:interface-design-workflow-evaluate` で実際の環境での操作、復帰、アクセシビリティと見た目を評価 |
 
 ## Engineering principles
 
-`skill:arasan01-mode` selects [principles](../arasan01-mode/principles.md) as needed. Users can describe the problem without naming a principle. When asked about one, explain the decision it changes.
+[設計・検証の原則](../arasan01-mode/principles.md)は個別の作業ではありません。「保存中に切断して再送しても注文が増えないようにして」のように、守りたい条件を伝えます。表では名前の先頭の `principle-` を省いています。
 
-| Decision | Principle |
+| どんなときに何を判断するか | 原則 |
 | --- | --- |
-| Choose data owners, representations and the order of work | `skill:principle-foundational-thinking` |
-| Reconsider an existing design when a new requirement strains it | `skill:principle-redesign-from-first-principles` |
-| Compare product choices by what users can accomplish | `skill:principle-experience-first` |
-| Try competing designs when precedent cannot settle a choice | `skill:principle-exhaust-the-design-space` |
-| Choose the smallest change that solves the whole problem | `skill:principle-laziness-protocol` |
-| Remove obsolete code before adding its replacement | `skill:principle-subtract-before-you-add` |
-| Make values and state changes easier to trace | `skill:principle-minimize-reader-load` |
-| Represent state transitions instead of repeating branch conditions | `skill:principle-model-the-domain` |
-| Prevent invalid states and swapped arguments with types | `skill:principle-type-system-discipline` |
-| Validate external input at the boundary and trust parsed values inside | `skill:principle-boundary-discipline` |
-| Make retries converge on the same result after interruption | `skill:principle-make-operations-idempotent` |
-| Isolate concurrent writers before adding locks | `skill:principle-separate-before-serializing-shared-state` |
-| Migrate callers and remove the old internal API together | `skill:principle-migrate-callers-then-delete-legacy-apis` |
-| Avoid temporary compatibility layers during a planned rewrite | `skill:principle-outcome-oriented-execution` |
-| Split a migration into independently verifiable changes | `skill:principle-sequence-verifiable-units` |
-| Trace a symptom to the first incorrect state | `skill:principle-fix-root-causes` |
-| Test a shared assumption after two fixes fail the same check | `skill:principle-attack-the-premise` |
-| Give reviewers a repeatable way to verify a result | `skill:principle-build-the-lever` |
-| Test observable behavior without pinning implementation details | `skill:principle-test-behavior-not-implementation` |
-| Check the actual result rather than relying on a build or report | `skill:principle-prove-it-works` |
-| Identify what limits a measurement before trusting it | `skill:principle-explain-the-number` |
-| Keep large outputs from displacing evidence needed for the next decision | `skill:principle-guard-the-context-window` |
-| Proceed with reversible work within the agreed scope | `skill:principle-never-block-on-the-human` |
-| Turn recurring corrections into checks instead of more instructions | `skill:principle-encode-lessons-in-structure` |
+| 実装前にデータの持ち主と作業順を決める。新要件に無理があれば設計から見直す | `foundational-thinking`、`redesign-from-first-principles` |
+| 使う人が目的を果たせるかで比べる。前例で決まらない案は試作する | `experience-first`、`exhaust-the-design-space` |
+| 変更を小さく保ち、不要な処理を先に外し、値の出所を追いやすくする | `laziness-protocol`、`subtract-before-you-add`、`minimize-reader-load` |
+| 分岐が増えたら状態を表現し直す。不正な組み合わせは型で防ぎ、外部入力は入口で検証する | `model-the-domain`、`type-system-discipline`（TypeScript では `typescript-best-practices` も参照）、`boundary-discipline` |
+| 再試行で結果が重複しないようにする。同時書き込みはロックの前に保存先を分けられるか検討する | `make-operations-idempotent`、`separate-before-serializing-shared-state` |
+| 移行時は確認できる単位に分け、仮の互換層を増やさず、呼び出し元を移して旧APIを撤去する | `sequence-verifiable-units`、`outcome-oriented-execution`、`migrate-callers-then-delete-legacy-apis` |
+| 不具合は最初の誤りまでたどる。同じ前提の修正が二度失敗したら前提を試す | `fix-root-causes`、`attack-the-premise` |
+| 検証を再現可能にし、利用者が観察できる動作をテストし、完了前に実物で確認する | `build-the-lever`、`test-behavior-not-implementation`、`prove-it-works` |
+| 測定前や数値を信頼する前に、何が結果を左右するか調べる | `explain-the-number` |
+| 大量の出力で根拠を見失わないようにする。返事待ちでも許可済みの可逆な作業は進める | `guard-the-context-window`、`never-block-on-the-human` |
+| 同じ注意を繰り返すなら検査や型で防ぐ | `encode-lessons-in-structure` |
