@@ -5,7 +5,7 @@ description: "Resume the current session after compaction. Recover the user's in
 
 # Resume the current session
 
-Recover your own working context. Stay in this conversation. For a search across past sessions use `skill:recall`; for a progress report to the user use `skill:ketchup`.
+Recover your own working context. Stay in this conversation. For a search across past sessions use `skill:recall`; to help the user pick up this task without continuing it yourself use `skill:ketchup`.
 
 1. Read the original request for the unfinished task and the user's later corrections, including messages after compaction. Start with the retained turns. Use the summary to locate gaps, not as proof of what the user asked for.
 2. If a decision is missing, retrieve only the relevant turns from this session. Never substitute the most recent chat. If you cannot identify or access this session, rely on the visible turns.
