@@ -11,12 +11,12 @@ A request to review a specification does not authorize edits to it. A request fo
 
 ## Initialize the project specification
 
-Before sketching a new visual direction, find the app's project directory. In a monorepo, follow the existing specification and directory conventions.
+Find existing constraints before exploration. For a new direction, write the proposed tokens after comparing renders and choosing a direction. In a monorepo, follow the existing specification and directory conventions.
 
 1. If a `DESIGN.md` applies, read the parts for the target screen. Keep the file and trace its tokens to their rendered roles, states, and platform choices.
-2. If no specification applies and the task has a worked example, use the example's rendered color roles, type, and spacing to start the project file. Use a [visual baseline](../human-interface-design/designbook/baselines/index.md) only for a setup request or a visual decision the example does not cover.
+2. Follow the [boundaries for each part](../human-interface-design/workflows.md#choose-what-is-fixed). Preserve approved roles, identify retained source under `Keep` and departures under `Replace`, and derive new roles from the chosen render. A [visual baseline](../human-interface-design/designbook/baselines/index.md) is optional.
 3. For a preview, work in its own directory. Base its `DESIGN.md` on the applicable project specification without overwriting approved decisions. For a project specification request, use the project's established location or its root. To install a baseline, run `node <human-interface-design-directory>/scripts/init-design.mjs <baseline-id> <target-directory>`. The command leaves existing files untouched.
-4. Remove unused roles from the proposal, not from shared specifications. Keep `Keep` and `Replace` notes under the relevant layout or component section. For setup only, report the path and stop. When called during design, return to the calling step. Do not restart the design workflow.
+4. Remove unused roles from the proposal, not from shared specifications. For setup only, report the path and stop. When called during design, return to the calling step. Do not restart the design workflow.
 
 ## Write and check tokens
 

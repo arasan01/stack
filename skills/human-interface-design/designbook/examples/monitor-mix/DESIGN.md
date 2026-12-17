@@ -94,7 +94,7 @@ Use **Music to Broadcast send** for the connection and **Mute Music track** for 
 ## Components
 
 - **Selected insert.** Keep the name, stereo meter, held peaks, pan, and fader associated with the same insert. Show exact gain on hover or keyboard focus without covering an adjacent strip.
-- **Destination switch.** Toggle the selected source's connection to that named destination. Disconnecting Music from Broadcast leaves Music to Master and Speech to Broadcast intact. The Current meter still reports Music while it has signal.
+- **Destination switch.** Name both ends of the route even when its cable disappears. Disconnecting Music from Broadcast leaves Music to Master and Speech to Broadcast intact. The Current meter still reports Music while it has signal. Neither that meter nor the combined output identifies [which route changed](../../design-md.md#component-rationale-for-a-live-mixer).
 - **Route inspector.** Keep each named edge value separate from the Broadcast output aggregate. A disconnected edge reads **Disconnected**, not zero or silence. The browser study routes and exports audio locally. It does not send audio to external broadcast hardware.
 
 ## Do's and Don'ts

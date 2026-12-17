@@ -19,6 +19,5 @@
     "architect": { "model": "openai/gpt-6.3-astra#xhigh" },
     "reviewer": { "model": "openai/gpt-6.3-astra#high" },
     "comment-sicko": { "model": "openai/gpt-6.3-astra#low" }
-  },
-  "skills": ["~/.config/opencode/.agents/skills"]
+  }
 }

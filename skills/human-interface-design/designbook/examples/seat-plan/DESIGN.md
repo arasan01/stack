@@ -165,5 +165,5 @@ Use **Virtual View** to inspect, **Select Seat** to add to the draft, **Seats Se
 ## Do's and Don'ts
 
 - Keep the narrow sightline label and full seat identity visible together. A low viewpoint can be clear or obstructed even when two seats cost the same.
-- Do not turn a marker click, viewpoint gesture, or tentative best-available group into a selection.
+- A patron may [compare sightlines](../../industry-studio.md#when-inspection-is-not-a-selection) before choosing a seat. Keep the price and **Select Seat** together in the view. Do not turn a marker click, viewpoint gesture, or tentative best-available group into a selection.
 - Keep the selection action unavailable for a confirmed rehearsal seat. Preserve the square in the map and legend so it remains distinct from the draft check under forced colors.

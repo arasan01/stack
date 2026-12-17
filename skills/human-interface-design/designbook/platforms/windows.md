@@ -10,6 +10,8 @@ The compact rail keeps the destinations in the same order. The example reuses on
 
 **Recording manager example.** **Library**, **Devices**, and **Settings** are destinations. **Rescan Devices** starts an operation on the **Devices** page. Keep the command on that page. Use the list to show whether the scan is running, has finished, or has found no devices.
 
+**[CommandBar](https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/command-bar).** Try a frequent command beside its target and a shared command at the window level. As primary commands move into overflow, check that their scope, labels and keyboard access survive. Do not hide the way to stop a running operation.
+
 **Back and focus.** Specify separately how users expand the hierarchy, select a page, and move through navigation history. Loading a slow page on each arrow key press slows down keyboard navigation. Use the actual time it takes to switch pages to decide whether selection follows focus. When the pane hides labels, keep the accessible names and give users a way to expand the pane.
 
 **Retest navigation at a narrow width.** Snap the window to a narrow width and open a child page with the keyboard. Go back, then widen the window. Check the page heading, selection, and focus after each step. In a contrast theme, verify that you can tell focus from selection.

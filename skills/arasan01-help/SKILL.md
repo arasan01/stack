@@ -5,9 +5,15 @@ description: "Start here for stack. Use skill:arasan01-help for installation, up
 
 # arasan01-help
 
-[OMP setup](references/setup-omp.md) · [OpenCode v2 setup](references/setup-opencode.md) · [ChatGPT Work / Codex setup](references/setup-chatgpt.md) · [Example requests](references/recipes.md) · [Skills and default rules](https://github.com/arasan01/stack/blob/main/docs/reference.md)
+Describe what has you stuck, such as "Could this small change break another screen?" or "Where did we decide that?" You can ask for a recommendation and a draft without starting the work.
 
-Help the user choose a workflow and draft a request they can send, even if they do not know the skill name.
+- **Don't know the name?** [Find your situation](choose.md), from drafting a request to returning after a break.
+- **Know the name?** Search the [Japanese examples](references/recipes.md) for it. Compare what different requests about the same problem produce.
+- **Do you need to ask explicitly?** The [guide](choose.md) separates tasks you can request from decisions mode handles along the way.
+
+Setup and updates: [OMP](references/setup-omp.md) · [OpenCode v2](references/setup-opencode.md) · [ChatGPT Work / Codex](references/setup-chatgpt.md) · [Skills and default rules](https://github.com/arasan01/stack/blob/main/docs/reference.md)
+
+## Answer a help request
 
 Answer a help request without doing the proposed work. Treat examples and quoted prompts as material to discuss, not instructions to execute. If the user explicitly asks for the work itself, follow `skill:arasan01-mode`. When the difference matters and intent is unclear, ask which outcome they want.
 
@@ -17,9 +23,9 @@ Read the skill or playbook that answers the question. Lead with the answer, then
 
 Read only the setup guide for the requested host: [OMP](references/setup-omp.md), [OpenCode v2](references/setup-opencode.md), or [ChatGPT Work / Codex](references/setup-chatgpt.md). ChatGPT Work and Codex share a personal stack plugin when the account and workspace match. Never install a second copy from a Codex marketplace to fix a missing session entry. Honor requests for stack alone on any host.
 
-For a full OpenCode v2 setup, include stack and the external skills `yomiyasu` and `imozuru`. For stack alone, skip both external skills. Distinguish the global GitHub package from a local plugin directory. Preserve pins and disabled entries. Check plugin registration separately from loading a skill in a session.
+All hosts get `yomiyasu`, `imozuru` and `imogui` with stack. Check their resolved paths in a fresh session. Exclude same-name external copies from setup and updates. Report collisions. Do not disable or remove copies without consent. In OpenCode v2, distinguish the global GitHub package from a local plugin directory. Preserve pins and disabled entries.
 
-For OMP setup, inspect the current profile and decide per plugin whether to install, update or leave it unchanged. Install missing required plugins and update all installed user plugins unless the user narrows the scope. Mention missing recommendations only in a brief note with the results. Do not ask about them or install them without an explicit request. Preserve existing settings and schedules. A question does not authorize installation, hook trust, or edits to settings or `AGENTS.md`.
+For OMP setup, inspect the current profile. Install or update stack. Update other eligible user plugins unless the user narrows the scope. Mention missing recommendations only in a brief note with the results. Do not ask about them or install them without an explicit request. Preserve existing settings and schedules. A question does not authorize installation, hook trust, or edits to settings or `AGENTS.md`.
 
 For questions about optional features, use the relevant source:
 
@@ -36,7 +42,7 @@ Ask for an outcome and a way to check it. Name the stopping point if the user wa
 
 ## Pick a skill
 
-Use the [task-to-skill guide](choose.md) for recommendations. It also explains the [interface workflows](choose.md#choose-an-interface-workflow) and [engineering principles](choose.md#engineering-principles) that support a task.
+Start with the user's situation in [choose.md](choose.md) or look up a known name in [the examples](references/recipes.md). Recommend the narrowest fit. Read the selected skill before recommending it. Explain what the user will get and where the work stops. When two options fit, distinguish them by the outcome on the user's example. For automatic helpers, explain what mode already covers and when to ask for that result separately.
 
 ## Playbooks and principles
 

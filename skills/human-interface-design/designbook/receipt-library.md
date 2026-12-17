@@ -11,7 +11,13 @@ If you've already changed the sample records, open the Studio in a fresh browser
 3. Read the printed time and receipt number on each original. Both totals are £140.00. The later purchase says `08:29:05` and `EH-0893`. The first original says `08:24:19` and `EH-0821`.
 4. Choose **No, it's a different purchase** to keep both records. Check that `2191550120` stays in Costs. To check both IDs, also look up the original in **Submission history**.
 
-Lead with the merchant and date in the register. Align the amounts so the operator can scan them. When those details match, place both originals beside the decision. A repeated filename or a matching total cannot establish identity.
+## When the summary cannot settle the decision
+
+**Observation.** The review places the matching fields above the originals and the decision below them. Narrow the view until the papers appear one at a time. Switching papers changes the visible receipt, not which item the decision affects. Compare the [wide capture](../assets/worked-examples/receipt-library-compare-originals.png) with the [compact layout](examples/receipt-library/DESIGN.md#layout).
+
+**Hypothesis.** Seeing both printed numbers at once may spare the bookkeeper a memory test. Shrinking the papers until the numbers blur defeats that purpose. Sketch both arrangements at the same narrow width. Can you read both numbers and identify the item that **Delete image** would affect?
+
+**Transfer.** Try two deliveries of the same quantity from the same supplier. If the scanned labels are the only reliable source, keep both lot codes legible at the decision. If verified codes already appear in the register, compare those cells directly. Do not reproduce the paper viewer or the deletion action.
 
 ## Confirm and restore a duplicate
 

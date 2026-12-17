@@ -1,13 +1,19 @@
 ---
 name: launch-video
-description: "Use for skill:launch-video or to plan, script, storyboard, direct, and render product introductions, launch films, product showcases, on-camera demos, feature demos, and release announcements."
+description: "Use for skill:launch-video or to plan, script, storyboard, make animatics and shot lists, direct, or render product introductions, brand films, showcases, on-camera demos, feature demos, and release announcements."
 ---
 
 # Launch video
 
 Build the film around what viewers can point to, hear or try afterward. Use their language for copy, voice and captions.
 
-Stop at the requested stage. Board ordered frames with timings and sound cues. Mark unfilmed shots in writing. For video, deliver a checked, playable export. For a chat recap use [`skill:ketchup-video`](../ketchup-video/SKILL.md).
+To help someone return to this chat's task with a demonstration, use [`skill:ketchup-video`](../ketchup-video/SKILL.md). For an audio-only repair of a locked film go to [dialogue](references/dialogue.md). For a new or changed cut, first read [the stage choices and production checks](references/board.md). Stop at the requested deliverable.
+
+## Before production
+
+1. Map the change for the viewer. Time spoken lines aloud. A script can stop here. A storyboard must show actual pictures for every cut, including the cause and result. Inspect them at viewing size.
+2. Map shots to sources and setups. A shoot plan stops with usable crew instructions. For an animatic or finished film, assemble timed pictures with intended sound or silence. A matching timed take can serve as the preview.
+3. [Review and revise](references/board.md#review-and-handoff) **before delivering the animatic or starting production**. Open the encoded preview. Inspect the hardest join on both sides and report the time and result. Show the preview now. Stop here for an animatic, requested approval or a material choice. Only a passing version and a request for a finished film authorize production. Self-review is not user approval.
 
 ## Find the shot that earns the claim
 
@@ -21,7 +27,7 @@ Write one sentence in the viewer's words. Sketch two openings, such as the resul
 
 ## Choose a direction
 
-Before boarding, [study relevant scenes](references/films.md#direct-from-a-reference) from two or three films, or the film named in the brief.
+For a new direction, [study the relevant scene](references/films.md#direct-from-a-reference). Add another only for an unresolved choice.
 
 | What must come across? | Start here | What holds the film together? |
 | --- | --- | --- |
@@ -31,13 +37,13 @@ Before boarding, [study relevant scenes](references/films.md#direct-from-a-refer
 | A voice, sound or performance | 4 Eleven v4 or 7 Chimera | Follow the breath or pass a line from host to sample |
 | Credibility of a live interaction | 9 Y Combinator | Show the constraint and response in a continuous view |
 
-Choose one idea to carry through the film. Mark the source time, movement, sound cue and intended effect on the relevant beat. Distinguish playback from notes. Disclose gaps.
+Mark the source time, movement, sound cue and intended effect. Distinguish playback from notes.
 
-Define the look in shootable terms. Pick a focal object, scale, lighting direction, palette, type hierarchy, movement rule and sound perspective. State what stays still. Prove the look on the hardest frame at delivery size. A busy backdrop behind a small result usually needs lower contrast or less motion.
+Test the hardest frame at delivery size. Define the focal object, scale, lighting, palette, type, movement and sound perspective. State what stays still.
 
 ## Include an on-camera speaker
 
-For even a brief appearance, follow [the live-action guide](references/presenter.md). Cut to the product on the speaker’s cue. Use real footage and recorded speech. Before filming, supply a script, shot list and available inserts. Leave the speaker unpictured.
+For any speaker on camera, follow [the live-action guide](references/presenter.md). Board their position without inventing their likeness or voice. Cut to the product on their cue.
 
 For phone recordings or unclear speech, [compare dialogue treatments](references/dialogue.md) before adding music. Match loudness, keep the natural voice and verify sync after encoding.
 
@@ -50,16 +56,7 @@ Open on a detail unique to the product. Follow it into the tool and back to the 
 
 Fill the frame with the work or its surroundings. Avoid black backdrops, empty margins, fades through black and isolated logos on black by default. Keep real shadows and dark controls. Use a dark field only when the brief or the subject calls for it. Carry a surface, light source or moving shape through the last frame.
 
-Compare opening, action and sign-off side by side at viewing size. Render the hardest join. Check gaze, sharpness, reflections, labels and contact shadows before adding effects.
-
-## Write and board the beats
-
-Read [the worked scripts and timed board](references/board.md) when turning a brief into shots. Use a beat whenever the viewer learns something. Several beats can share one take.
-
-1. Write the ending first. Work back to the minimum setup that makes it convincing. Budget real reading and listening time for the reveal and the last action.
-2. Write the exact on-screen text, spoken line or silence, and visible action separately. Give the voice a reason to speak when the picture already explains the step. Read a scratch take aloud, trim formal phrasing and time the pauses.
-3. Capture or sketch each available state. Pair the frame with in/out times, viewer question, framing, start and end positions, source, sound and the cue for the next shot. Show both sides of a decisive change. Tie each cut to gaze, motion, shape, sound or a deliberate break.
-4. Play the frames at their planned durations with temporary sound. Remove a beat and check what becomes unclear. Cut redundant beats. If the proof is rushed, drop a secondary claim before speeding up the action.
+Test the hardest join with rough panels before finishing any shot. Check gaze, reflections, labels and contact shadows at viewing size.
 
 ## Soundtrack
 
@@ -79,7 +76,7 @@ Try [ACE Music V1 Flash](references/music.md#optional-local-source--ace-music-v1
 
 ## Produce the cut
 
-Use the project's editor or renderer. In a fresh work area, keep captures, editable timeline, stems and exports separate. Never overwrite originals. [The loop example](scripts/loop.py) is a runnable timing study for a fictional release.
+Start from the reviewed panel timings and shot list. Replace drawings and scratch cues by ID in the project's editor or renderer. Keep captures, editable timeline, stems and exports separate. Never overwrite originals. [The loop example](scripts/loop.py) is a runnable timing study for a fictional release.
 
 - Capture the real product at the target scale with clean demo data and handles on both sides. Record a full take before inserts. For hardware, lock exposure and axis across the wide view, touch and response. For UI, let the pointer arrive, act and clear the result. For code animation, derive each state from frame time, including pauses.
 - Cut the primary action first. Match the proof frame to the board before adding type, light, transitions or texture. For vertical versions, recompose the focal area, caption lines and action around platform overlays. Check actual phone size.
@@ -87,8 +84,10 @@ Use the project's editor or renderer. In a fresh work area, keep captures, edita
 
 ## Watch the export
 
+Match setup, reveal and exit to the reviewed shots by ID. Check gaze, sound and intended response. Record departures. [Recheck changed sequences](references/board.md#review-and-handoff).
+
 Compare the key transition with its reference at speed. Decode the file. Check dimensions, duration, frame rate, audio streams and the first and last frames. Play through every transition at normal speed. Check for clipped text, missing glyphs, black flashes, drift, clicks and buried speech. Watch muted for comprehension and listen without the picture for pacing. For sound-led products, ensure the muted view signals what to listen for. Check reduced motion when requested.
 
 If the destination has a size cap, keep the master and [check the smaller copy](references/showcase.md#check-the-copy-people-will-watch) at its actual dimensions.
 
-Can a cold viewer identify the product, what changed or became possible, the evidence and what to do next? Fix the first unclear beat and check the new export. Deliver the requested artifact with any assumptions, placeholders, rights questions or checks still open. When real material is missing, label a playable mock-up as an animatic and identify the shots to replace. A publish request is separate.
+Check the brief with fresh eyes. Fix the first unclear beat and replay. Deliver with outstanding checks and rights questions. If real material is missing, label the preview as an animatic and list replacements. Publishing requires separate authorization.

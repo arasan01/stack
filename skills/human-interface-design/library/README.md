@@ -2,6 +2,8 @@
 
 Open the [component catalog](index.html) from a local checkout. These are browser sketches, not native implementations for SwiftUI, UIKit, or other platform toolkits.
 
+[Choose the outcome](../workflows.md#choose-the-outcome) first. Use the instructions below only for the control or region you choose to **Adapt**. Studying an example requires no installation.
+
 The shadcn registry is local only. Never publish it, host it as a remote registry, or upload Studio or project files and assets to a registry service. Use local item files and dependencies only.
 
 ## Adapt a working area
@@ -23,13 +25,17 @@ node "$HID/scripts/studio-add.mjs" subtitle-fit-cue-editor-synchronized-with-med
 
 This uses shadcn 4.24.1 offline. If it is not cached, omit `--shadcn`. Neither path needs a server. Use `interface-studio` instead of the example ID to install the full launcher.
 
-Try the action in the copy before editing. Record what to keep in `DESIGN.md`. [Check the styles](#check-that-the-work-area-keeps-its-styles) and [capture the installed view](#compare-the-rendered-work-area). Adapt the renderer or data file rather than rebuilding the workspace. In [registry.json](../registry.json), `meta.entry` identifies an app. For a block, `meta.reference` identifies its app and `meta.source` points to the block.
+Try the action in the copy before editing. In `DESIGN.md`, name what to **Keep** and **Replace**. For example, keep the waveform and its timing scale but replace the cue text editor with a list of recording markers. Installing the whole example does not make the rest of it a requirement.
+
+Before editing, [check any stylesheets you intend to keep intact](#check-that-the-work-area-keeps-its-styles) and [capture the visual properties you intend to retain](#compare-the-rendered-work-area). For behavior alone, compare the same action and result instead. In [registry.json](../registry.json), `meta.entry` identifies an app. For a block, `meta.reference` identifies its app and `meta.source` points to the block.
 
 The manifest uses [shadcn's universal item contract](https://github.com/shadcn-ui/ui/blob/e4734c7c1a09272e5fad0713cee2b35979eedad4/packages/registry/src/registry/utils.ts#L28-L59): `registry:item` with explicit `registry:file` targets. List only UTF-8 source files in shadcn. Keep recordings, raster images, video, and fonts out of the registry, including item metadata.
 
 ### Check that the work area keeps its styles
 
-Choose the app-specific stylesheets that define the regions you plan to keep. Use their paths relative to the original entry, not shell or utility CSS. For the Subtitle Editor's cue editor and waveform:
+This check compares entire files. Pass only app stylesheets you agreed to keep unchanged, relative to the original entry. Do not pass shell, utility, or replacement CSS. If a file mixes retained and replaced rules and must change, [compare the retained regions in the browser](#compare-the-rendered-work-area) instead. Skip the file check when no whole stylesheet is retained.
+
+For example, if you keep the Subtitle Editor's cue editor and waveform with their original stylesheet, run:
 
 ```sh
 bun "$HID/scripts/check-work-area.mjs" subtitle-fit-cue-editor-synchronized-with-media ./mockup subtitle.css
@@ -37,13 +43,15 @@ bun "$HID/scripts/check-work-area.mjs" subtitle-fit-cue-editor-synchronized-with
 
 Run the same command on the installed work area before and after editing. For a block with an outer shell entry, pass `--entry=<installed-html-path>` before the stylesheet paths to select the installed work-area HTML. The check requires the installed entry to still link those original files with matching contents. If it fails, restore the original links and styles instead of selecting a different stylesheet after the edit.
 
-A passing check confirms that links and file contents match. It does not show that the original rules still style the work area. Open both versions at the same size and confirm those rules still apply to the intended regions. Scope new CSS to the missing behavior or control, not the inherited layout.
+A passing check confirms that links and file contents match. It does not show that the original rules still style the retained regions. Open both versions at the same size and check for overrides. Evaluate replaced regions against the new design, not the original CSS.
 
 ### Compare the rendered work area
 
-Before editing, pick the visible regions under `Keep` in `DESIGN.md`. Include geometry and type or color. Use the work area, not the shell. Leave out properties you intend to change and record them under `Replace` before editing.
+Pick the visible regions and properties under **Keep** in `DESIGN.md`. Include geometry, type, or color only where the agreement covers them. Leave out properties under **Replace**.
 
-Open the installed copy before editing and move to the working view. Add `within: '<selector>'` when a region must stay under a specific ancestor. Use `box-left` and `box-top` to measure its position from that ancestor's border box, or from the viewport without `within`. Use `box-width` and `box-height` for size. In OMP's JavaScript `eval`, set `skill` to the absolute skill directory and import the helper:
+Open the installed copy before editing and move to the working view. Add `within: '<selector>'` when a region must stay under a specific ancestor. Use `box-left` and `box-top` to measure its position from that ancestor's border box, or from the viewport without `within`. Use `box-width` and `box-height` for size.
+
+This example assumes you keep both the waveform and the cue fields. If you plan to replace the editor, omit `.fields` before the first capture. In OMP's JavaScript `eval`, set `skill` to the absolute skill directory and import the helper:
 
 ```js
 const {captureWorkArea, compareWorkArea} = await import(`${skill}/scripts/work-area-render.mjs`);
@@ -82,13 +90,13 @@ To check local installation and asset copies, run `npm exec --offline --yes --pa
 
 Desktop examples and their parts include `studio-window`. Keep the entire printed preview URL, including its fragment. The shared host loads the installed work area in a movable, resizable window. Edit the app files rather than its wrapper. To make a permanent entry for an adapted app, set `data-app-src` and `data-app-name` on `#desktop` as in the [Studio Shell registration](workspace/index.html#studio-app). A fixed entry takes precedence over URL parameters.
 
-Open the shell entry with `file://`. Keep the shell styles and scripts unchanged. Keep existing mobile and TV work in its platform shell.
+Open the shell entry with `file://`. When using it as a test host, leave its styles and scripts unchanged. For mobile and TV, check the result in the intended platform shell.
 
 ## Reuse a standalone block or a single component
 
-Use a block for a working arrangement of controls or a component for one control. For a new desktop preview, put the reused pieces in the app's work area rather than using a standalone block as the entry.
+Use a block for a working arrangement of controls or a component for one control. For an app preview, put the reused pieces in the app's work area. A request for a standalone block needs no desktop shell.
 
-1. Choose a task and try the action in its preview. Open the linked Studio example to see how the controls fit into a full app.
+1. Try the action in the block preview. Use the linked app if you need to see the surrounding controls.
 2. Follow the copy instructions beside the preview. For a standalone block, copy the listed files and keep their relative paths. For a single component, copy only the listed markup, styles, and any required script.
 3. Open the copied preview with `file://`.
 4. Replace the sample data and edit the copied HTML and CSS to suit your app. Keep native controls, accessible names, and visible focus. If the component uses JavaScript, load its classic script and call the `globalThis.HID` function shown in its source.

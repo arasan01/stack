@@ -1,34 +1,55 @@
 ---
 name: interface-design-workflow-review-appearance
-description: "Judge the appearance of a rendered interface against a task-matched reference. Check visual priority, app identity, layout, typography, and restraint. Report blockers separately from preferences and task results."
+description: "Critique rendered interfaces for craft, direction and product identity. Compare matched captures and distinguish visual problems from task failures."
 ---
 
 # Review a rendered interface
 
+Use this review for a first render, a revision, or an approved screen. Return findings tied to what you saw. A critique alone does not authorize edits.
+
 ## Compare the screens
 
-Open the actual screens before reading the author's rationale. Use the normal and smallest sizes. Put the reference and the chosen layout side by side. If a layout was revised or rejected, compare the versions with the same data, size, and state. Include long labels or a busy state when they affect the work. Read the project `DESIGN.md` for the agreed direction and exceptions.
+Open the running interface before reading the author's rationale. Capture the first render before changing it. Inspect the full screen at working size and the smallest supported size. Include the state that changes the decision, such as a conflict among ordinary bookings. Watch motion in use. If you have only a still, limit the verdict to what it shows.
 
-Use the approved screen for an existing design. For a new direction, compare the regions the worked example actually informed. Check the agreed layout, type, spacing, and state cues. If the reference itself obscures a warning or loses focus, report the defect rather than requiring the new screen to reproduce it. A difference alone is not a defect.
+Match the task, data, selection, scroll position, input, viewport, and scale across versions. Compare alternatives in the same state. Vary one fact to test whether the design still works when the answer changes.
 
-At working size, note what draws your eye first. Judge the full screen, including colored content. Check text contrast separately. If an accent competes with a warning, name the competing elements and the consequence. Only when edits are authorized, try a quieter treatment and repeat the task with the same data.
+Judge each part against its [agreed constraints](../human-interface-design/workflows.md#choose-what-is-fixed), including the joins. A reference is not a parity target unless specified. Name missing comparisons.
 
-If no comparable reference is available, report visible defects and leave the reference comparison unverified.
+## Judge the result
 
-| Look for | Send the design back if |
+| Question | Evidence to look for |
 | --- | --- |
-| First glance | The first thing you notice is not the evidence or action needed in that state. Check the initial screen and a state where action is needed. |
-| App identity | The working screen starts with an [app name or mark](../human-interface-design/SKILL.md#prioritize-the-cues-for-the-next-decision) instead of the task or workspace. Small icons and text-only headers count. |
-| Task-specific character | Hiding the title makes it hard to tell what the tool does. Make the timeline, waveform, ledger, spatial view, or other work object identifiable. |
-| Fit and finish | Alignment, color, type, material, or motion makes the content or a state harder to read. Inspect realistic values and long labels. |
-| Restraint | Copy or framing repeats an existing cue. Try removing it. Preserve information needed for consent, recovery, or a choice users cannot otherwise make. |
+| Can people operate it? | Trace the target, action, result, and recovery. Use observed [task results](../interface-design-workflow-evaluate/SKILL.md). A visible control does not prove it works. |
+| How well is it made? | Compare the whole composition with its most-used detail at actual size. Follow the rhythm from type and spacing to icon weight, edges, light and depth. Watch contact, movement and release. What feels precise, lively or deliberate, and what breaks the effect? |
+| Does the direction fit? | Name the impression before reading the rationale. Which perceptible choices produce it? Compare the effect with the brief and approved direction, not just the tokens. |
+| What belongs to this product? | Try another record or state. What about this particular subject, behavior or point of view would be lost in the closest substitute? A fitting mood may still be generic. Distinctiveness can also undermine the intended mood. |
+
+Before the reveal, keep your first impression separate from the effect after use. Compare the same detail across candidates or states. A claim that fits both unchanged does not distinguish them. Then read the intent. What came through without explanation? If you made the work, acknowledge that you already know the intent.
+
+For each open comparison, report **offer now** and **try next** together. Tie the next trial to an observed difference and name a result that would reverse the call. In [review only](../human-interface-design/design.md#converge-on-evidence), propose it without making changes. Never reward unfamiliarity or finish by itself.
+
+Keep helpful conventions. If identity is weak where it matters, compare the strongest alternative in use before adding detail. Do not force novelty into an approved surface.
+
+## Develop a strength
+
+When a consequential expressive choice is open, test a promising relationship, not just a flaw. Predict where it helps and where it would overwhelm the work. Within authorized scope, weaken or intensify it in comparable renders until the difference is perceptible. Keep the original. Check the full composition, the frequently used detail and the next state. Reject an impressive change that erases a more important quality. Skip this exploration for a settled direction with a straightforward repair.
+
+## Test a correction
+
+1. **Observe.** Point to a screen, state, and visible consequence. For example, the selected booking stands out, but the overlapping minutes disappear in the surrounding blocks.
+2. **Hypothesize.** Separate the suspected cause from the observation. Predict what would change if the overlap shared a time axis with the selection. For a review only, recommend the test and stop at the findings.
+3. **Change.** Within authorized work, address the most consequential issue first. Isolate the suspected cause. Preserve the strengths you identified.
+4. **Recapture and compare.** Repeat the task and the contrasting case. Put the result beside the previous capture at the same scale. Say what improved, stayed weak, or regressed. Reject a change that hides another conflict or merely moves the problem.
+5. **Reconsider the composition.** If local changes leave the same weakness, revisit what shares space, what leads, and what remains in view. For example, compare stacked schedules with aligned lanes instead of trying another accent. If that exceeds the approved scope, report the limit and propose the comparison without making it.
+
+If a correction reopens a creative decision, follow [the choice rule](../human-interface-design/design.md#converge-on-evidence).
 
 ## Record the decision
 
-When a separate review is required and permitted, give the reviewer the task, state, reference, and specification without the author's verdict. Keep captures local. Report any missing independent review. An author's inspection cannot substitute for it or for user approval.
+Keep the first and final captures. Tie each finding to the evidence and mark it resolved, unresolved, or new. Separate blockers, such as a missed warning or a departure from the agreed character, from preferences among viable treatments. A passing task or valid tokens cannot clear a visual blocker.
 
-For each finding, name the screen and state, quote or point to the visible evidence, and say what would pass at the same size. Mark violations of the brief and defects that impede the task as blockers. Label viable alternatives within the brief as preferences. Measure contrast, target size, or control distance where useful. Do not assign a beauty score or apply a landing-page element budget to a workbench.
+Compare the prior prediction with what the renders and actions actually showed. If it failed, name the mistaken assumption and the next comparison it changes. Keep independent observations, human preference and demonstrated improvement distinct. One person's choice is not a style rule. Stop when the work supports the task and intended character without regressions; state any missing evidence or permission.
 
-When edits are in scope, fix the most consequential blocker first. Capture the same state again and mark findings resolved, unresolved, or new. Missing captures, a passing task, valid tokens, and completed todo items cannot clear an appearance blocker. For review-only work, report the findings without editing the UI.
+When independent review is required and permitted, provide the task and [matched evidence without the pitch](../human-interface-design/evaluation/task-review.md#compare-without-the-pitch). Keep captures local. Report missing independent review. Self-review cannot substitute for it or for user approval.
 
 Adapted from [oh-my-design's slop audit](https://github.com/kwakseongjae/oh-my-design/blob/HEAD/skills/omd-slop-audit/SKILL.md) and [designer reviewer](https://github.com/kwakseongjae/oh-my-design/blob/HEAD/.claude/agents/omd-designer-review.md).

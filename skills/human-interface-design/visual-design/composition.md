@@ -4,15 +4,16 @@
 
 In a mastering plugin, an engineer can see the scale, the gain-reduction reading, and the main control before playing audio. During playback, the digits change without shifting the controls. Part of the appeal may come from how readily the engineer can read the display. [Processing fluency](https://pubmed.ncbi.nlm.nih.gov/15582859/) offers one explanation for aesthetic pleasure. It does not predict individual preferences or prescribe a style.
 
-A musician might like an engraved dial, recognize it as a control, and still struggle to read its value. Assess visual consistency, character, and behavior separately:
+A musician might like an engraved dial, recognize it as a control, and still struggle to read its value. Separate these judgments:
 
 | Judgment | Design choice | What to check |
 | --- | --- | --- |
-| Visual consistency | Repeat a few alignments, edge treatments, and type roles. | Compare the default, selected, and error views. Which element looks out of place? |
-| Character | Give one feature a distinct treatment that fits the work. Try a larger gain dial, a distinctive waveform, or a different title face. | Ask what people remember after closing the screen. Did that feature help with the task? |
-| Behavior during use | Keep targets steady and values aligned. Make edits reversible and use consistent feedback. | Repeat an adjustment ten times. Resize the window during one adjustment, then undo. Record jumps, missed inputs, and interruptions separately from preferences. |
+| Operation | Keep the value visible while the dial turns. | Adjust, resize, and undo. Can the musician read and restore the setting? |
+| Craft | Set the tick lengths and label spacing along the arc. | At actual size, do the end labels crowd the stops or drift from their ticks? |
+| Direction | Suppose the brief calls for the feel of a vintage instrument. | Which details suggest age and use? Does the finish look worn or merely blurry? |
+| Identity | Let the spacing of the scale echo the distinctive rhythm of this instrument's steps. | What would someone recognize on a second control? A convincing vintage finish alone might fit dozens of instruments. |
 
-To compare two visual treatments, keep the content, wording, and behavior the same. Alternate which treatment people see first. Ask which suits the tool and what detail led them to that answer. Then ask them to find a clipping channel in each. Revise a preferred treatment if people miss the warning. Record both observations in `DESIGN.md` so you can fix the warning without losing the detail people valued.
+To compare finishes, keep the content, wording, and behavior the same. Alternate which finish people see first. Ask which suits the tool and why. Then ask them to find a clipping channel in each. Report a missed warning separately from a preference for the engraving. Can the correction preserve the detail people valued?
 
 ## Budget space by relationship
 

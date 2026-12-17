@@ -2,10 +2,10 @@
 
 Choose a screen with real data. Identify what users need to find first, what helps them decide, and what they can look up later. For input monitoring, the channel that is clipping may come first, its meter next, and elapsed time last. If all labels have equal emphasis, a clipping warning is harder to spot.
 
-1. Work in grayscale first. Use size, weight, and alignment to order headings, values, units, and commands. Keep digits and units in stable positions when users compare rows.
-2. Use different gaps within and between groups. Hide row backgrounds and check whether readers still associate each value with the correct row.
+1. Inspect the view in color, then in grayscale. If a necessary distinction disappears, try size, weight, position, or a label. Keep digits and units stable when users compare rows.
+2. If readers match a value to the wrong row, compare changes in spacing with changes in row backgrounds.
 3. Give status, selection, and focus distinct cues. If all three use the same background, one can cover another. Check combinations in light, dark, and high-contrast appearances.
-4. Use motion to show an item's origin, its new position, or that work is pending. Keep the interface responsive to repeated commands during transitions. Check that users can recognize the result with reduced motion.
+4. If items move, check that users can follow them through repeated commands and recognize the result with reduced motion.
 
 See [Visual techniques](../tips/visual.md) for optical alignment, Japanese text with numerals, and hairlines at fractional scales. Use the temperature example below to check scales and missing data in comparisons.
 

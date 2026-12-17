@@ -4,9 +4,9 @@ Use this when a founder, maker, customer or host appears for part of a launch. D
 
 ## Start with the material you have
 
-- **Before the shoot.** Deliver a script the presenter can read aloud and a shot list the crew can shoot in setup order. Include a real frame for each available insert. For missing shots write the shot ID, framing, line, action and cut cue. Mark the take as needed. Leave the person unpictured until camera footage arrives.
+- **Before the shoot.** Deliver a script the presenter can read aloud and a shot list the crew can shoot in setup order. Include a real frame for each available insert. For missing shots [draw the set and framing](board.md#draw-the-panels) with a position mark and eyeline arrow. Note the shot ID, line, action and cut cue. Mark the take as needed. Leave the person unpictured until camera footage arrives.
 - **With footage.** Inventory camera files, separate microphones and screen recordings. Log take, source timecode, exact words, usable handles, continuity and clearance for the intended use. Transcribe the best complete take first. Preserve the speaker’s meaning and qualifications. Use a pickup list for missing lines or angles.
-- **With gaps.** Finish the independent product inserts. For a timing preview, label missing shots and use take IDs over a light field. Keep the presenter’s track open for production sound. Never fill it with a drawn or generated person, a talking avatar or a substitute voice. Label the cut as a preview and list the takes still needed.
+- **With gaps.** Finish the independent product inserts. For a timing preview, label missing shots with take IDs on the blocking diagrams. Keep the presenter’s track open for production sound. Never fill it with a drawn or generated person, a talking avatar or a substitute voice. Label the cut as a preview and list the takes still needed.
 
 ## Rehearse and shoot
 

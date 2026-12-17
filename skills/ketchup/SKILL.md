@@ -1,46 +1,46 @@
 ---
 name: ketchup
-description: "Catch the user up on what changed in this chat since their last message, in plain words and small visuals. List every item waiting on them with what they need to decide it from the reply alone. Use for skill:ketchup."
+description: "Help the user return to work in this chat after a break. Recover the goal, last confirmed state and next safe move in text, even if nothing changed. Use for skill:ketchup. Do not resume the work yourself."
 ---
 
 # Ketchup
 
-Start after the last message the user wrote in this chat before `skill:ketchup`. Ignore notifications and subagent results when finding that boundary. Explain each change and every decision still waiting on the user. Assume the user remembers their last message and nothing after it.
+Help someone who has forgotten the conversation pick up the right task. A good reply lets them act correctly, or know to do nothing, without scrolling back. Stay read-only. Don't restart a job, change files, publish, send a suggested reply or treat this request as approval. Use only this conversation and read-only checks of work it identifies. Don't create a checkpoint.
 
-Use the plain language of [`skill:bro`](../bro/SKILL.md), but write a recap rather than a restatement. Say what changed for the user, not how you did it. Say "the tests pass", not "CI is green". Leave out hashes, file paths, commands, build numbers, and test counts unless the user needs one to act. Use names the user recognizes for PRs, branches, and agents. If a fact needs context, give the context or leave the fact out.
+## Find the work, not a message boundary
 
-## Gather what changed
+Start with the task the user names, otherwise the active or most recently finished work. Trace the latest event back to the outcome the user wanted. A short reply, a failed check, an interruption or another ketchup request doesn't start a new task. Keep independent threads separate. Include every outstanding user decision, even on an older thread, and preserve required details from a calling workflow.
 
-Keep this turn read-only. Use existing material for visuals. Don't change code, start an app or a job, or post anything. Collect work you've done since the user's last message, subagent reports, and messages from anyone else in the chat. Check the current state of every PR, CI run, or agent involved. Verify each number against its source and mention any correction.
+Recover what the user chose and why, their latest correction, the last confirmed effect and the first unfinished step. Distinguish an obstacle from the goal. Check later messages for work already done, rolled back, superseded or stopped. A plan isn't a result. A successful retry of a subset isn't a full check. Preserve the scope of permission: approval of a preview doesn't grant publication. Never turn a conditional request about this task into a standing rule for future work.
 
-If the chat was shortened, recover the missing turns from this session only. If the boundary is unavailable, say which part you can cover. Don't report "nothing happened" for a missing record. If this is the first message in an empty chat, say there's nothing to recap and stop.
+Use visible evidence first. If context was shortened, recover only the missing parts from this session. Give a useful partial answer if possible; identify gaps instead of guessing. If the task itself is unclear, ask the smallest question that distinguishes the possibilities. In an empty chat say there's no work here to pick up and stop.
 
-Check later replies and results before carrying a request forward. If the user approved a preview and rendering failed, report the failure. Don't ask them to approve the same preview again or assume they approved publication. If a job stopped reporting, give its last confirmed result and mark its current state unknown.
+## Give the user a way back immediately
 
-An action item is a decision or step only the user can take, such as a product choice, an approval, or granting access you lack. Include unresolved items even if they predate the recap. Give a pending irreversible step one line and no visual. Omit work you can do yourself and steps the user didn't request and the work doesn't need.
+Before any remote lookup, long history search or media work, send the useful part you already know as a visible message, not a promise to investigate. Name the goal, where it stood and what the user should do or avoid. Mark volatile facts as last known and name any check needed before acting. Don't recommend execution on stale evidence. If the answer is already sufficient, make it the final reply.
 
-One decision can cover several items, such as a set of PRs awaiting merge. For each item, collect its link, what it changes for users, your recommendation, the evidence for it, and the risk. Write "unknown" for any fact the user needs to decide but you can't establish. Omit links you don't have.
+Check the opening sentence against the evidence. Report checks, readiness, permission and execution separately when they differ. “No checks failed” proves neither “ready to merge” nor “awaiting only approval”, even at the time of the check. If readiness wasn't established, say so up front.
 
-## Write the reply
+Then check only facts that could change the next move, such as whether a job ended or a PR already merged. Use the owning source. Don't wait for a running job to finish. If unavailable, say what remains unknown and give the safe next check. Correct the earlier message explicitly if needed. Keep the final answer usable on its own. On hosts with only one delivery, give the safe text answer without blocking on slow checks; never claim an early delivery that the host can't make.
 
-Keep the summary of what happened under 100 words, excluding visuals. Use fewer words if less happened. Omit work that changed nothing for the user. Allow about 30 words per action item. With two items, the full reply should be well under 150 words, excluding visuals. With thirty items, it needs far more. Never omit or shorten an item to meet a word count. Don't replace a list with a count or an item with a link. A link can provide more detail, but the reply alone must be enough to decide.
+## Choose the next move
 
-Open with one short sentence that names what waits on the user, or says nothing does. The action items give the detail. If nothing happened and nothing waits on the user, say so and stop.
+Use the distinction that matters for each thread, not a checklist of labels:
 
-Show what happened, starting with visuals. Embed screenshots and videos from the work first, then any diagram that explains a change. Give one short bullet per request. Say what happened and whether the work is done, still running, failed, or not checked. Use plain sentences: "Search was slow from a missing index", not "Search review: done" or "Slow search: missing index". Name any bug you found and fixed. Each line must be accurate on its own. Don't mark work done if it still waits on the user. Don't repeat details from the action items. Under the summary, give at most three short lines that tell the user something new or change what they must do. Then name any remaining work you can do yourself in one line.
+| Situation | What the user needs |
+| --- | --- |
+| Work is running | Who or what is still working, what result to watch for, and that no reply or duplicate launch is needed. Silence alone doesn't prove it's running. |
+| Finished | The confirmed outcome and where to use it. Say no action is needed. Don't invent another assignment. |
+| A choice is open | The question, recommendation and consequence of each live alternative that could change the choice. Don't reopen settled options. |
+| Execution needs approval | The exact action, target, prerequisites, effects and any irreversible consequence. Separate readiness from permission. Offer a way to hold off. |
+| Stopped or failed | What blocked progress, what survived, who can unblock it and the first safe recovery step. Distinguish a stopped attempt from a retry already underway. |
 
-List the action items next. Ask the user to make the decision or take the step they own, such as merging, approving, or choosing an option. Give your recommendation. Include what you would do first, what must happen first, and anything that cannot be undone. Give the number or link of each PR, issue, or agent involved, including those tied to individual options.
+**Decide who owns the next step before drafting a reply.** If a job or monitor was already handling it, an unavailable live result does not transfer that work to the user. Say “No reply needed. Last seen watching the existing run; the result is unknown.” Don't ask them to check, send a message or restart anything unless there's evidence they must intervene. For finished work, name the user's original purpose and what they can now do with the result. Say no reply is needed. In either case omit suggested commands for that thread.
 
-For one item, use one bullet. Name the item once and state the decision or step, your recommendation, what it changes for users, the evidence for your recommendation, and the risk. When several items share a decision, state it and your recommendation once. List the items in separate bullets, riskiest first. Give each item's link and name, what it changes for users, the evidence for your recommendation, and the risk. Give a separate recommendation for an item only if it differs from the shared one. State each item's risk even if it is low, such as "Low risk: only the colors change." Mention the cost of waiting only if it goes beyond delay, such as a missed deadline or lost data.
+When input is needed, offer a natural reply the user can send as written. Name the target. **Stop the suggestion at the first unmet prerequisite.** If current status is unknown, suggest checking it, never “check and merge if green”. If review found a defect, suggest fixing and verifying it, not shipping. “I want to merge” states a goal, not approval. Don't ask again for approval already given. If the next step belongs to the agent but nothing is running, offer a continuation request rather than implying automatic progress.
 
-When the user must choose, list every option considered. State each option's benefit, cost, and current status if it has one. The costs describe the risks, so don't add a separate risk line. If screenshots above show the options, put each option's benefit and cost below its screenshot.
+## Make the answer easy to scan
 
-## Visuals
+Write in the user's language. Open with a concrete sentence they could act on if they stopped reading there. Skip generic headings, progress inventories and closing disclaimers. Don't list brainstormed alternatives unless they are still contenders. Keep all unresolved issues and decision-critical evidence in view. Put optional history or checks behind a link or in expandable detail. Use a capture or diagram only if it helps recognition. Don't fabricate a screen. Repeat a critical fact where forgetting it would cause a mistake.
 
-A visual is a picture: a screenshot, a video, a Mermaid diagram, a runtime-native chart or diagram, or a generated image. A Markdown table is not a visual unless the runtime renders it as a chart.
-
-Draw when a picture is clearer than text. Examples include how a design or system works, a PR stack or dependency chain with each PR's state, a before and after of a fix, or options side by side. Don't draw status lists, action item lists, or unconnected boxes. Don't repeat a fact across visuals or between a visual and the text.
-
-Use at most six boxes per visual and at most eight words per box. Use plain labels, not tags like "Tests: pass". If a fact needs a full sentence, put it in the text or omit it.
-
-Embed screenshots and videos inline when the change is visible, not only as links. If a visible change has none, mark its summary line "No screenshot yet," and say there what changed on screen. Draw diagrams and charts from facts you have: Mermaid for how things connect, and the runtime's supported charts or Markdown tables for numbers. Never invent a number, and never draw or generate a picture of a screen you did not capture. Link only artifacts that exist.
+For example, after “retry those”, a complete answer might be: “You wanted all contacts imported. The three rejected files loaded on retry, but the total hasn't been reconciled. To continue: ‘Compare the imported contacts with the source list without importing again.’”

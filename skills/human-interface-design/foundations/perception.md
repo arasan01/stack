@@ -8,7 +8,7 @@ Lay out frequency, gain, and Q for four EQ bands. For a task that adjusts Band 3
 
 ## Visual search and competing demands on attention
 
-An unusual color or orientation can draw attention. If red marks warnings, selection, recording, and decoration, the user still has to interpret each red mark. In a monitoring view, reduce routine motion and color saturation. Keep a stable indicator and the reason for it near the affected item. A user looking elsewhere may miss a brief red peak. If you use peak hold, make the held peak distinct from the current level.
+An unusual color or orientation can draw attention. If red marks warnings, selection, recording, and decoration, the user still has to interpret each red mark. Can an operator find an overload during normal meter activity? Try a persistent indicator next to the affected channel. If you use peak hold, distinguish the held peak from the current level.
 
 ## Recognition, recall, and external memory
 

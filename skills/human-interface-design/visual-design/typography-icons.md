@@ -6,7 +6,7 @@ Cover the duration in the right panel. The title still identifies the recording 
 
 ## Decide which words belong in the screen
 
-Work from what the user can see at the moment they must decide. Keep the words and the space only when they have a job. Typography cannot make an unnecessary introduction useful.
+A heading can orient a returning reader or set the tone of a story. In a repeated booking task, the same introduction might push the next available room out of view. Compare what readers gain and lose in that state.
 
 | Candidate in a working screen | What to do instead |
 | --- | --- |
@@ -34,7 +34,7 @@ Use the heading structure and landmark names that let people navigate with assis
 | Instruction or error | "Could not save the new name. Reconnect and retry." | Let the message wrap before hiding the action or reducing the type size. Put the message next to the affected item so users can see what failed. |
 | Dense command or shortcut | "Return to automation" beside a key chord | Align command names and put shortcuts in a trailing column. When the layout narrows, preserve the verb and keep the full command name available. |
 
-Use the fewest type roles that make the reading order clear. Size, weight, case, position, and spacing all affect what people notice first. If position and grouping already distinguish three levels, larger headings can take up space without helping people find information. Thin strokes can be hard to read over a dark texture even at sufficient nominal contrast. Inspect the strokes at the size users see. Compare similar numerals such as 1 and 7 or 0 and 8, and test file identifiers that contain uppercase I, lowercase l, and 1. See [Carbon typography](https://carbondesignsystem.com/elements/typography/overview/).
+Check how size, weight, case, position, and spacing affect reading order. Thin strokes can be hard to read over a dark texture even at sufficient nominal contrast. Inspect the strokes at the size users see. Compare similar numerals such as 1 and 7 or 0 and 8, and test file identifiers that contain uppercase I, lowercase l, and 1. See [Carbon typography](https://carbondesignsystem.com/elements/typography/overview/).
 
 To compare levels or follow movement, start with aligned scales and marks. Keep exact values available for calibration and inspection. In the [mixer](../designbook/examples/index.html#app=monitor-mix), hover over a channel name, tap it once, or give it keyboard focus. The mixer reveals gain in dB and peak readings in dBFS without moving the meter. The units are smaller than their values. For accessible readings, include the unit with each value. Show the numbers all the time only if the task requires exact values at a glance.
 
@@ -44,7 +44,7 @@ Choose typography for the work separately from typography for the controls. In a
 
 ## Choose type styles by platform
 
-Use the system font and semantic text styles. Start with the role each piece of text has in the task. Keep the selected object and the values people act on easy to find. Keep row titles readable and use a quieter style for IDs, units, and times that only support scanning. Keep IDs and numeric columns aligned. Put a value back in the primary style when people use it to choose between rows.
+For native controls, match the platform's semantic text styles. With a custom face, check scaling, fallback glyphs, and line breaks against the same roles. A time can support a title in a library but lead the row in a timetable. Align the values people compare.
 
 | Host | Starting point | When space gets tight |
 | --- | --- | --- |

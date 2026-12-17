@@ -2,6 +2,8 @@
 
 Start with [arasan01-help](../skills/arasan01-help/SKILL.md) for setup on [OMP](../skills/arasan01-help/references/setup-omp.md), [OpenCode v2](../skills/arasan01-help/references/setup-opencode.md), or [ChatGPT Work / Codex](../skills/arasan01-help/references/setup-chatgpt.md) and [your first request](../skills/arasan01-help/references/recipes.md#最初の相談と作業依頼).
 
+[Choose by situation](../skills/arasan01-help/choose.md) or [find a ready-to-send Japanese request by name](../skills/arasan01-help/references/recipes.md). The [automatic helper guide](../skills/arasan01-help/choose.md#作業中に任せられること) explains when mode selects a skill and when to ask for its result separately.
+
 ## Skills
 
 `skill:name` is a logical ID in the shared [skills tree](../skills/), not a command. Oh My Pi (OMP), OpenCode v2, Codex CLI, and Codex in ChatGPT desktop each control discovery, available tools, permissions, and model selection.
@@ -13,9 +15,12 @@ Start with [arasan01-help](../skills/arasan01-help/SKILL.md) for setup on [OMP](
 | `skill:sharpen` | deepen a prompt without expanding its scope; ask for small prototypes when an experiment can settle a choice |
 | `skill:reframe` | find the expert terms for what you are building, check the sources, and rewrite your description |
 | [`skill:twitter`](../skills/twitter/SKILL.md) | read public Twitter/X posts, threads, replies, profiles or recent posts via FxEmbed |
-| `skill:ketchup` | catch up on this chat's changes and every decision waiting on the user |
-| `skill:ketchup-video` | recap this chat in a subtitled video, narrate Japanese recaps and list decisions in text |
-| [`skill:launch-video`](../skills/launch-video/SKILL.md) | turn a product brief or release notes into a script, timed storyboard, or finished video |
+| [`skill:imozuru`](../skills/imozuru/SKILL.md) | follow authors and citations, save original sources and check quotes, or watch feeds |
+| [`skill:imogui`](../skills/imogui/SKILL.md) | test conclusions against collected sources, reject quotes that omit part of a number, or connect topics in a knowledge map |
+| `skill:ketchup` | return to the task in this chat: recover the goal, decisions, last confirmed state and next safe action or no action |
+| `skill:ketchup-video` | get the same actionable text first, then a subtitled demonstration when seeing the change helps (Japanese narration by default) |
+| [`skill:launch-video`](../skills/launch-video/SKILL.md) | review a product film before production, [recut a storyboard with synced audio](../skills/launch-video/references/board.md#build-a-playable-animatic), prepare a shoot or finish the edit |
+| [`skill:three-dimensional-design`](../skills/three-dimensional-design/SKILL.md) | Study or critique images without editing. Create or revise forms and scenes with [Baku](../skills/arasan01-help/references/setup-baku.md). [Compare working studies](../skills/three-dimensional-design/examples/index.md) of growth, sculpture in the round and light passing through air. Reopen and edit the subject. |
 | `skill:how` | explain the current system or draw a source-grounded pre-change sketch of the feature, state owners and target region |
 | `skill:why` | explain the reasons for a change from commits, PR discussions, and other sources when the record is thin |
 | `skill:architect` | design caller interfaces and state ownership, comparing alternatives where the choice is open |
@@ -30,6 +35,7 @@ Start with [arasan01-help](../skills/arasan01-help/SKILL.md) for setup on [OMP](
 | `skill:teach` | explain a concrete case and what changes when one condition differs |
 | `skill:swarm` | check independent targets or run a race, accounting for failed or missing results |
 | `skill:technical-writing` | write or review docs, RFCs, readmes and commit messages |
+| [`skill:yomiyasu`](../skills/yomiyasu/SKILL.md) | edit Japanese for a specific reader and document type, checking claims, conditions and certainty against the original |
 | `skill:bro` | restate the last message in plain human language, no jargon |
 | `skill:figure-it-out` | design a rigorous, auditable playbook for a task no bundled playbook fits |
 | `skill:show-me-your-work` | log decisions to a reviewable tsv decision trail |
@@ -44,7 +50,7 @@ Start with [arasan01-help](../skills/arasan01-help/SKILL.md) for setup on [OMP](
 | `skill:create-formal-verification-skill` | generate a project-local check for a high-risk property beyond the cases tests reach |
 | `skill:maintain-formal-verification-skill` | re-sync formal verification with changed code and distinguish drift from bugs |
 | `skill:statechart` | show a TLA+ model's state transitions and shortest violation paths, or a Lean 4 proof's dependencies, proof tree, and gaps |
-| [`skill:human-interface-design`](../skills/human-interface-design/SKILL.md) | design or review app UI across mobile, desktop, web, OBS, and DAW plugins |
+| [`skill:human-interface-design`](../skills/human-interface-design/SKILL.md) | design, implement, or review app interfaces on mobile, desktop, web, TV, OBS, and DAW hosts |
 | `skill:babysit` | monitor an open PR, fix CI/comments, keep it merge-ready |
 | `skill:nuclear-code-quality-review` | extremely strict maintainability audit |
 | `skill:make-pr-easy-to-review` | draft or revise a PR description from the diff, suggest where to start reviewing, or organize commits on request |
@@ -55,7 +61,9 @@ Start with [arasan01-help](../skills/arasan01-help/SKILL.md) for setup on [OMP](
 
 ### Supporting skills
 
-- `skill:human-interface-design` selects an [interface workflow](../skills/arasan01-help/choose.md#choose-an-interface-workflow) for reference studies, specifications, examples, previews and reviews.
+- `skill:human-interface-design` [sets the scope](../skills/human-interface-design/workflows.md#choose-the-outcome) for each part of a screen. Combine **Preserve** for approved constraints, **Adapt** for retained implementation and **Original** for new decisions. Compare [how the app works on each platform](../skills/human-interface-design/designbook/workspace-families.md#design-the-working-surface) or [choose a review workflow](../skills/arasan01-help/choose.md#choose-an-interface-workflow).
+  In an [open comparison](../skills/human-interface-design/design.md#converge-on-evidence), distinguish what is ready from which idea merits another trial. For [review without the recommendation](../skills/human-interface-design/evaluation/task-review.md#compare-without-the-pitch), `pair-review.mjs` prepares matched stills in opposite orders. A review alone does not authorize a revision.
+  A creative revision keeps its prediction and outcome with the review, or in `forecast.txt` beside the draft if extra files are allowed. A routine repair doesn't need a forecast.
 - `skill:arasan01-mode` selects [engineering principles](../skills/arasan01-help/choose.md#engineering-principles) for decisions about design, implementation and verification.
 
 ## OpenCode v2
@@ -117,7 +125,7 @@ See [verification](verification.md#check-changed-skill-behavior) for the loading
 
 ## Configuration and dependencies
 
-[OMP setup](../skills/arasan01-help/references/setup-omp.md) preserves the current profile's settings. It installs missing required plugins, updates installed user plugins and lists optional additions in the results without prompting.
+[OMP setup](../skills/arasan01-help/references/setup-omp.md) installs or updates stack, updates eligible user plugins and lists optional additions without prompting. All hosts get the writing and research forks with stack. If you previously installed them separately, [check which copy loads](awesome-other-plugins.md) before using them.
 
 Dependencies vary by workflow:
 
@@ -125,10 +133,13 @@ Dependencies vary by workflow:
 | --- | --- |
 | Authenticated GitHub CLI, `gh` | PR monitoring and shipping. |
 | Bun | Bundled `watch-pr` scripts under `skills/arasan01-mode/scripts`. |
+| Python | `yomiyasu` checks use the standard library (3.9+). `imozuru` and `imogui` require 3.10+. [PDF extraction, OCR and video](../skills/imozuru/references/tools.md) have separate optional dependencies. |
 | everystate | `skill:statechart` TLA+ model checking. CI and the mise fallback use everystate 0.4.8. |
 | Lean 4 and Lake | [`skill:statechart`](../skills/statechart/SKILL.md) proof charts use Lean v4.34.1. |
 
 ## Maintenance
+
+In the Stack checkout only, use [maintain-forks](../.omp/skills/maintain-forks/SKILL.md) to compare upstream changes with [recorded imports](../NOTICE.md#fork-review) and the working tree. For example: "Use maintain-forks to compare imozuru with upstream HEAD, including imogui. Report recommendations only." This OMP project skill is not part of the shared skill catalog.
 
 ### Repository layout
 

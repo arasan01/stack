@@ -1,6 +1,6 @@
 # Motion, continuity, and interruption
 
-Use the [motion principle](../SKILL.md#tie-motion-to-state) to decide whether to animate. These examples show what to inspect during a transition and after it is interrupted.
+Decide what must stay aligned as the user moves. A marker on a 3D part should follow the same point while the camera turns. Watch the sequence between endpoints. Let the next input interrupt it without losing selection or suggesting premature completion.
 
 ![Room tone moves from second to third in the queue and stays selected. Interview moves up.](../assets/appearance/motion.webp)
 

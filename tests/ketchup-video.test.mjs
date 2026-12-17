@@ -32,6 +32,23 @@ test.skipIf(!Bun.which("python3"))("missing weights stop the recap before synthe
   }
 });
 
+test.skipIf(!Bun.which("python3"))("a corrected decision cannot reuse the old narration", async () => {
+  const cwd = mkdtempSync(join(tmpdir(), "ketchup-video-"));
+  try {
+    const cache = join(cwd, "speech-gentle-v2");
+    mkdirSync(cache);
+    writeFileSync(join(cache, "script.txt"), "公開しました。");
+    writeFileSync(join(cwd, "script.txt"), "公開を取り消しました。");
+    writeFileSync(join(cwd, "1.png"), "");
+    const result = spawnSync("python3", [helper, "3"], { cwd, encoding: "utf8" });
+    expect(result.status).toBe(2);
+    expect(result.stderr).toContain("Script changed");
+    expect(await Bun.file(join(cwd, "recap.mp4")).exists()).toBe(false);
+  } finally {
+    rmSync(cwd, { recursive: true });
+  }
+});
+
 test.skipIf(!Bun.which("ffmpeg") || !Bun.which("python3"))(
   "narration stays inside each hold even when speech outlasts the reading time",
   () => {

@@ -13,6 +13,12 @@ The exercises use bundled content and sample records. Do not use their dimension
 | [Pick face](examples/index.html#app=pick-face) · Warehouse operations | In **Item Inquiry**, find `C-100` in `A-01-01` and `B-02-01`. Open work ticket `P00442`. Try an unknown shelf, then verify the correct one and return to the quantity for the same item. Interrupt the pick with another location inquiry before you finish. The correct container goes through pick, pack, and ship; processing it again after shipment is refused. |
 | [Seat Plan](examples/index.html#app=seat-plan) · Performing arts | In **Performances**, open **Night Crossing**, choose **Order Now**, and inspect row D seat 14 in **Lower Balcony**. Drag in **Virtual View** and close it. The selection stays empty until you choose **Select Seat**. Select one seat, open **Cart**, and choose **Check out** and **Confirm rehearsal order**. Select another seat and choose **Expire rehearsal hold**. The hold releases only the unconfirmed seat. The rehearsal receipt remains. No real reservation, purchase, or account is involved. |
 
+### When inspection is not a selection
+
+In [Seat Plan](examples/index.html#app=seat-plan), open **Virtual View** for **Lower Balcony Row D, Seat 14**. The seat name, view, and price belong to the same candidate. Closing the view adds nothing. In [the venue controls](examples/seat-plan/experience/venue-workspace.js), compare `openView` with `select`, which calls `booking.addSeat`. See the [compact arrangement](examples/seat-plan/DESIGN.md#layout).
+
+The separate action may help patrons compare sightlines without accumulating unwanted seats. Try a room scheduler with two rooms of equal capacity but different equipment. Compare a floor plan with a list that expands in place. Can someone inspect both, add just one, and identify it in the draft? If the task is only to open room details, there is no draft to protect. Omit the selection step. Neither task requires the hall's camera controls.
+
 ## Compare measurements
 
 | Study | Try it and check the outcome |
@@ -21,6 +27,12 @@ The exercises use bundled content and sample records. Do not use their dimension
 | [Type proof](examples/index.html#app=type-proof) · Editorial design | Check out **Night ferry** and set the type to 54 px. **Layout** displays only `Evening`, but **Galley** still shows `Evening edition`. At 34 px both words fit without moving the frame. Review the changes, save, and check in. Open the returned file and check that it excludes another story's uncommitted draft. |
 | [Connection board](examples/index.html#app=connection-board) · Rail operations | Carry the 13:38 itinerary from **Plan** to **Trips**. Compare arrival at 14:14 on platform 1A–D with departure at 14:22 on platform 7. Add an eight-minute arrival delay on the step-free route. Arrival at the onward platform slips to 14:26. Choose 14:42 and check the new 16-minute margin. |
 | [Subtitle fit](examples/index.html#app=subtitle-fit) · Localization | Select the second subtitle and overlay the waveform and spectrogram. At the edge, press End. Frame F095 shows `[Engine rises]`. Advance to F096: `[Latch clicks]` appears, but the second subtitle stays selected for editing. Undo the edge change and check the restored focus. Use **Point Sync** separately to apply two timing anchors, then inspect the downloaded SRT before undoing that track's change. |
+
+### When playback leaves the edit behind
+
+Start with **Last Ferry** before extending cue 2. Select cue 2 and step the picture through F095 and F096. The empty caption gives way to `[Latch clicks]`. The row fill stays on cue 2 while a bar appears on cue 3. Compare the [cue times](examples/subtitle-fit/documents.js), the independent `selected` and `on-frame` states in [the renderer](examples/subtitle-fit/subtitle.js), and the [row styles](examples/subtitle-fit/subtitle.css). Extending cue 2 in the exercise above changes what appears at F095.
+
+The two marks may help an editor predict where the next keystroke will go. Test that prediction when both marks share a row and when they separate. In a dispatch tool, try a moving arrival marker beside a stable edit field for a later stop. Advance the vehicle while typing. Check which stop receives the edit. A passenger display needs no edit mark, and neither view needs a waveform.
 
 ## Inspect the object
 
@@ -43,8 +55,6 @@ The exercises use bundled content and sample records. Do not use their dimension
 
 ## Carry an observation back into the design
 
-Lead the receipt register with merchant and date. When the amounts also match, show both originals so the printed times and receipt numbers can distinguish them. Keep the receipt on screen while the operator makes the decision. The active receipt is not the same thing as the record marked as a duplicate.
+Choose the constraint that survives the change of subject. In Type proof the print column has a fixed width. Resizing it to fit the browser would change which words fit. In a reading app the text can reflow. Keeping that same column could force horizontal scrolling without protecting any print decision. See [other transfers and their limits](catalog.md#try-a-lesson-in-another-domain).
 
-Do not make the printed column wider or narrower to fit the browser. In Type proof, compare the same story and type size across layouts. Check which text fits the column. The proof may extend beyond the viewport while the physical print dimensions stay fixed.
-
-Repeat the task with one plausible wrong action, such as picking from a similarly named shelf. Change the smallest design decision that affects the result. Repeat the same task and one related workflow. Use the [study specifications](design-md.md#study-specifications) to locate tokens and component states. Passing an offline exercise does not verify native hardware, assistive technology, or a live service.
+Try a plausible mistake, such as picking from a similarly named shelf. Would a clearer label suffice, or does the layout hide the difference between shelves? Test the proposed explanation in your design. The [study specifications](design-md.md#study-specifications) describe local choices. Passing an offline exercise does not verify native hardware, assistive technology, or a live service.

@@ -1,33 +1,19 @@
 # Build and verify the interface
 
-### 3. Adapt the working area in place
+## 3. Build the chosen direction
 
-For a new local HTML preview, set `HID` to this skill's absolute directory. From the target project, run `node "$HID/scripts/studio-find.mjs" <operation>`. Select by the evidence and action, not the top search rank. [Install the work area](library/README.md#adapt-a-working-area) with `node "$HID/scripts/studio-add.mjs" <item> <destination>`. Use `--shadcn` for the cached local CLI. Open the printed Studio window URL for desktop work or the standalone entry for other hosts. Perform the reference task before editing. Save a screenshot and [capture the regions under `Keep`](library/README.md#compare-the-rendered-work-area), including navigation. Record the original stylesheets in `DESIGN.md`. For an existing app, start with its current work area. For one control, follow the [part installation steps](library/README.md#install-an-individual-part).
+Work from the [agreed scope](workflows.md#choose-what-is-fixed). Keep project files, references, and captures local. Use the intended host for verification. A simulated desktop window cannot establish native behavior.
 
-Keep the shadcn registry and previews local. Never upload or publish the registry, Studio files, project files, or assets to a registry service. Use local item files with a cached CLI, or copy the source directly without the CLI.
+For **Adapt**, operate the source before editing. For a Studio work area, [install a local copy](library/README.md#adapt-a-working-area) and capture the retained regions. Record the entry, renderer and retained styles under `Keep` and scope changes to `Replace`. For behavior alone, trace the source interaction and reproduce its effects with the new presentation.
 
-Edit the installed renderer. Replace the records, labels, and actions under `Replace`. Keep the markup, stylesheets, and interaction code for the regions under `Keep`. Do not wrap existing panes in cards, enlarge titles, or add gaps to give the new task a different look. Keep existing tokens for controls and state cues. Scope new CSS to a required new control or drawing.
+Build the first end-to-end action with real content. Check the contrasting case, then connect navigation, drafts, commit, interruption, reopening, and recovery as required. Keep review notes outside the app. Save the first working render before refining it.
 
-Start the work area with the object, queue, or location the user works on. Show its name in the switcher or in a heading, not in both side by side. If the heading names the object, label the nearby switcher by its action. Do not put a generic app name, workflow label, or decorative icon above the work, even in an unfilled row. Remove the space that row used. Put preview notices and design rationale on the review page.
+## 4. Critique, revise, and verify
 
-On TV, use the [Directional shelf layout](library/media/index.html#tv-shelf) when people browse or resume items by category. Keep focus visible as the shelf scrolls and restore it on return. Lead with the first category rather than repeating the collection title. For a program guide, align broadcasts by time instead. A viewer comparing what airs at 20:00 needs the time relationship more than a row of posters.
+For a creative pass, [record the forecast](SKILL.md#design-and-build-an-interface) before editing, not in the app. Point to a detail in the draft, predict what the change will make more apparent and name a visible result that would refute it. [Test that difference](../interface-design-workflow-review-appearance/SKILL.md#develop-a-strength). Keep the first render alongside the result, including a failed attempt if it changed the decision.
 
-Use Studio Shell for a new desktop preview. Put the adapted work area in the Studio window without changing the shell styles or scripts. The shell manages the window. The app manages selection, drafts, and history. A Web app opens as a browser page, without a simulated desktop window. Keep mobile, TV, and native apps in their own hosts. Importing the shell and utility CSS alone does not reuse a work area.
+Run [interface evaluation](../interface-design-workflow-evaluate/SKILL.md) on the actual entry before handoff. Replay the moment that justified the choice after finishing and adding features. If that quality disappeared, compare with the first working render; restore the relationship or return to [exploration](design.md#render-alternatives) within scope. Keep unresolved work visible as a draft.
 
-If a record list depends on location or time, use the scope line from [Work queue](library/records/index.html#worklists). Keep the scope beside the records and the frequent action within reach. Check that a long location name and the on-screen keyboard do not hide the target.
+Only for inherited styling, [check retained source](library/README.md#check-that-the-work-area-keeps-its-styles) and [compare the rendered regions](library/README.md#compare-the-rendered-work-area). Restore unintended drift. For different compositions, `compareCompositions` in [work-area-render.mjs](scripts/work-area-render.mjs) describes movement by role, not quality.
 
-Make the first task work before adding other destinations. Open a second case and perform the different action its evidence calls for. For continuous work, change the active object and check the result and a nearby object that should stay unchanged. Support the same task with each supported input method. Then connect the rest of the requested workflow, including navigation, drafts, committing changes, reopening, and recovery. If you delegate, give the implementer the opening state, the action to try in the reference, the target cases, the UI text decisions, and the host entry point.
-
-### 4. Inspect the running screen before handing it over
-
-Open the actual entry point at the usual working size and the smallest supported size. Without consulting the design notes, find the object, perform the action, interrupt or undo it, and resume. Check the change on the object itself and check that nearby objects were not affected. If only a badge tells you which case is open, show the evidence. If a control needs a paragraph to explain what it affects, fix its placement or label first.
-
-At both sizes, inspect the first view and a busy or unusual state. Cover the app name and check whether the task and next action are clear. Remove text that does not identify the work, explain scope or units, state a consequence, or help the user proceed. Remove its space too. Do not replace it with a smaller label, pill, or empty header. Check that new content has not changed the priority of the evidence, selection, or warnings. Keep headings that help users navigate, including with assistive technology.
-
-Compare the first view and the action state at both sizes. If the strongest color draws attention away from the work, remove it from the competing element. Check the full frame in color, then in grayscale. Keep the warning, selection, and focus readable when they coincide.
-
-For an installed Studio adaptation, run the [source check](library/README.md#check-that-the-work-area-keeps-its-styles). [Compare the rendered regions](library/README.md#compare-the-rendered-work-area) at the same size and task state captured before editing. Restore unintended changes under `Keep`. Do not change the list to make the comparison pass.
-
-Repeat the contrasting case from the study. Change the underlying input, not the label announcing the result. Check the result independently of the control you pressed. A selected room does not prove that the booking moved. Reopen the schedule and check both rooms.
-
-For a preview, use the [HTML review workflow](../interface-design-workflow-review-preview/SKILL.md). For production work, [verify in the intended host](../interface-design-workflow-evaluate/SKILL.md). Report which task worked, what remained unchanged, and what you could not observe. Do not infer user preference, ease of learning, or parity from a successful scripted run.
+For a preview, [package the review](../interface-design-workflow-review-preview/SKILL.md) and stop at the approval boundary. For production, report the verified task, unaffected objects, visual result, and any gaps in host coverage.

@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { runInNewContext } from 'node:vm';
-import { captureWorkArea, compareWorkArea } from '../skills/human-interface-design/scripts/work-area-render.mjs';
+import { captureWorkArea, compareCompositions, compareWorkArea } from '../skills/human-interface-design/scripts/work-area-render.mjs';
 
 const skill = fileURLToPath(new URL('../skills/human-interface-design/', import.meta.url));
 
@@ -52,31 +52,111 @@ test('reusing the original CSS filename does not hide a rewritten stylesheet', (
   });
 });
 
-function captureControls(keep, controls) {
-  const nodes = controls.map(({ ancestors, left = 10, top = 10, width = 100, workTop = 0 }) => {
+function captureControls(regions, controls, devicePixelRatio = 1) {
+  const nodes = controls.map(({ selector = '.control', ancestors = [], left = 10, top = 10, width = 100, workTop = 0, color, transparent, clipped }) => {
     const box = { left, right: left + width, top, bottom: top + 20, width, height: 20 };
     return {
+      selector, color,
+      checkVisibility: ({ opacityProperty }) => !opacityProperty || !transparent,
+      boundingClientRect: box,
+      intersectionRect: {
+        width: clipped ? 0 : Math.max(0, Math.min(800, box.right) - Math.max(0, left)),
+        height: Math.max(0, Math.min(600, box.bottom) - Math.max(0, top)),
+      },
       parentElement: { closest: selector => ancestors.includes(selector) ? { getBoundingClientRect: () => ({left: 0, top: workTop}) } : null },
-      getClientRects: () => [box],
-      getBoundingClientRect: () => box,
     };
   });
-  return runInNewContext(`(${captureWorkArea})([keep])`, {
-    keep,
+  return runInNewContext(`(${captureWorkArea})(regions)`, {
+    regions: [regions].flat(),
+    IntersectionObserver: class {
+      entries = [];
+      constructor(callback) {
+        queueMicrotask(() => callback(this.entries, this));
+      }
+      observe(target) {
+        this.entries.push({ target, boundingClientRect: target.boundingClientRect, intersectionRect: target.intersectionRect });
+      }
+      disconnect() {
+        this.entries = [];
+      }
+    },
     document: {
       fonts: { ready: Promise.resolve() },
-      querySelector: selector => selector === '.control' ? nodes[0] : null,
-      querySelectorAll: selector => selector === '.control' ? nodes : [],
+      querySelectorAll: selector => nodes.filter(node => node.selector === selector),
     },
-    getComputedStyle: () => ({ visibility: 'visible', getPropertyValue: () => '' }),
+    getComputedStyle: node => ({ getPropertyValue: property => property === 'color' ? node.color : '' }),
     innerWidth: 800,
     innerHeight: 600,
-    devicePixelRatio: 1,
+    devicePixelRatio,
   });
 }
 
 const controlSize = { selector: '.control', properties: ['box-width', 'box-height'] };
 const inWorkArea = { ...controlSize, within: '#work' };
+
+test('compositions match task roles across reordered selectors and measure placement from the viewport', async () => {
+  const a = await captureControls([
+    { role: 'proof', selector: '.paper', within: '.column' },
+    { role: 'commit', selector: '.control', properties: ['color'] },
+  ], [
+    { selector: '.paper', ancestors: ['.column'], top: 100, workTop: 90 },
+    { color: 'red' },
+  ]);
+  const b = await captureControls([
+    { role: 'commit', selector: '.save', properties: ['color'] },
+    { role: 'proof', selector: '.sheet', within: '.row' },
+  ], [
+    { selector: '.save', color: 'blue' },
+    { selector: '.sheet', ancestors: ['.row'], top: 200, workTop: 190, width: 250 },
+  ]);
+  expect(compareCompositions(a, b)).toEqual([
+    { role: 'proof', property: 'box-top', before: '100px', after: '200px' },
+    { role: 'proof', property: 'box-width', before: '100px', after: '250px' },
+    { role: 'commit', property: 'color', before: 'red', after: 'blue' },
+  ]);
+  expect(() => compareWorkArea(a, b)).toThrow('compareCompositions');
+});
+
+test('compositions reject unmatched, duplicate and missing roles, unequal metrics and mixed scales', async () => {
+  const proof = { role: 'proof', selector: '.control' };
+  const a = await captureControls(proof, [{}]);
+  for (const other of [{ ...proof, role: 'action' }, controlSize]) {
+    const b = await captureControls(other, [{}]);
+    expect(() => compareCompositions(a, b)).toThrow('role');
+  }
+  const duplicates = await captureControls([proof, proof], [{}]);
+  expect(() => compareCompositions(duplicates, duplicates)).toThrow('role');
+  const fewer = await captureControls({ ...proof, properties: ['box-top'] }, [{}]);
+  expect(() => compareCompositions(a, fewer)).toThrow('property');
+  const scaled = await captureControls(proof, [{}], 2);
+  expect(() => compareCompositions(a, scaled)).toThrow('viewport');
+});
+
+test('an offscreen match cannot stand in for a visible region even without a named ancestor', async () => {
+  const proof = { role: 'proof', selector: '.control' };
+  await expect(captureControls(proof, [{ top: 600 }])).rejects.toThrow('not visible');
+  const a = await captureControls(proof, [{ left: -100 }, { left: 40 }]);
+  const b = await captureControls(proof, [{ left: 40 }]);
+  expect(compareCompositions(a, b)).toEqual([]);
+});
+
+test('transparent and fully clipped matches cannot mask a partially visible control', async () => {
+  const hidden = [{ transparent: true, width: 180 }, { clipped: true, width: 160 }];
+  const proof = { role: 'proof', selector: '.control' };
+  const visible = { left: -70, width: 150 };
+  const before = await captureControls(proof, [visible]);
+  const after = await captureControls(proof, [...hidden, visible]);
+  expect(compareCompositions(before, after)).toEqual([]);
+  await expect(captureControls(controlSize, hidden)).rejects.toThrow('not visible');
+  const retained = await captureControls(controlSize, [visible]);
+  expect(compareWorkArea(retained, await captureControls(controlSize, [{ width: 150 }]))).toEqual([]);
+});
+
+test('a retained control cannot switch selectors even when its geometry matches', async () => {
+  const before = await captureControls(controlSize, [{}]);
+  const after = await captureControls({ ...controlSize, selector: '.other' }, [{ selector: '.other' }]);
+  expect(() => compareWorkArea(before, after)).toThrow('same selector');
+});
 
 test('capture keeps the control in its named work area, not a visible match elsewhere', async () => {
   const before = await captureControls(inWorkArea, [

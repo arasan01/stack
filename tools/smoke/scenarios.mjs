@@ -24,8 +24,12 @@ export async function packageDiscovery({ repoRoot, ompBin, outputDir, timeoutMs 
     saveEvidence();
     requireSuccess(install, "Isolated OMP package installation");
     const names = [
-      "arasan01-mode", "resume", "ovnfs", "human-interface-design", "principle-experience-first",
+      "arasan01-mode", "resume", "ovnfs", "human-interface-design", "three-dimensional-design",
+      "yomiyasu", "imozuru", "imogui", "principle-experience-first",
       "principle-prove-it-works", "principle-explain-the-number", "interface-design-workflow-evaluate",
+      "interface-design-workflow-study-reference", "interface-design-workflow-visual-specification",
+      "interface-design-workflow-review-appearance", "interface-design-workflow-review-preview",
+      "interface-design-workflow-build-example",
     ];
     for (const name of names) {
       const result = await run(ompBin, ["read", `skill://${name}`], { cwd: fixture.workspace, env, timeoutMs });

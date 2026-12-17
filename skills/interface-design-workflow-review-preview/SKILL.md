@@ -1,25 +1,24 @@
 ---
 name: interface-design-workflow-review-preview
-description: "Package and verify a working HTML preview with its reference and layout comparison. Share it for review and record explicit approval before a new visual direction replaces production UI."
+description: "Package a working HTML preview and its rendered revisions for local review. Verify the package, share the evidence, and record what the user approved before production work."
 ---
 
 # Review an HTML preview
 
-For a new interface or a new look and feel, get explicit approval before editing production UI. A design request or silence does not grant approval. If the user requests a preview only, share the review and stop.
+Use this workflow to deliver a preview, not to replace production UI. If asked only to critique an existing preview, use [`skill:interface-design-workflow-evaluate`](../interface-design-workflow-evaluate/SKILL.md) without editing it.
 
 ## Prepare the review
 
-Use the [review entry reference](references/review-entry.md) to write a local HTML review outside production routes. Include the working preview, reference capture, and layout comparison. Make the review open without a server or a build.
+Use the [review entry reference](references/review-entry.md) to package the working preview and its first and final renders. Include applicable variants and references. Open the local entry without a build or server. A bare app link or a study panel inside the app cannot show the review separately.
 
 ## Verify the review
 
-1. Open the review in a fresh browser session at the normal and smallest sizes. Open the preview, reference, and comparison. Check that all three images render and that switching views preserves work.
-2. Perform the task, make a likely mistake, and recover with the intended input. Check the target, result, and next action. Confirm that an object outside the action's scope stays unchanged. If a cue is out of view, reach it without losing the target.
-3. Reopen the state that decided the layout at the smallest size. Check that actions are reachable, necessary copy is intact, and [formatted values fit after blur](../human-interface-design/evaluation/checks.md#check-formatted-values).
-4. Fix missing review files, failed images, blocking dialogs, covered controls, clipped values, and errors that name the wrong object. Repeat the affected checks. A bare app link or a reference panel inside the app does not count as a review entry.
+1. Open the entry in a fresh browser session at the normal and smallest sizes. Check every included view, link, and image. Make a selection or draft an edit. Switch views and return to it.
+2. Repeat the decisive task and recovery in the packaged preview with the intended input. Check the target, result, next action, and an unrelated object. At the smallest size, reach the controls without losing the target. Check that necessary copy is intact and [formatted values fit after blur](../human-interface-design/evaluation/checks.md#check-formatted-values).
+3. Fix packaging failures. For a UI defect, follow the [rendered critique](../interface-design-workflow-review-appearance/SKILL.md#test-a-correction) within scope. Refresh affected captures and repeat the affected checks. Mark the review as a draft if a blocker remains or you could not verify the preview or required comparisons.
 
 ## Share the review and record approval
 
-Share the local review and preview `DESIGN.md` paths. Give the user one action to try and a case where the result should differ. State what you simulated. If an [appearance blocker](../interface-design-workflow-review-appearance/SKILL.md) remains or you could not render the screen, mark the review as a draft, not ready for approval.
+Share the local review and preview `DESIGN.md` paths. Give the user one action to try and a case where the result should differ. State what you simulated. For an open choice, let the user see the alternatives before revealing your recommendation. For a preview-only request, stop after sharing.
 
-For requested implementation, check [what the approval covers](../human-interface-design/workflows.md#choose-the-outcome). Present only decisions outside that scope, including a changed interaction on the same platform. Record the approved version, interaction, platforms, and constraints in the existing review. Carry the agreed visual decisions into the product specification within scope. Do not copy rejected variants or study notes.
+Apply the [production approval rules](../human-interface-design/workflows.md#choose-the-outcome). Record the approved version, interaction, platforms and constraints in the existing review. When implementation is authorized, carry only approved decisions into the product specification.
