@@ -1,11 +1,15 @@
 # HTML review entry
 
-Keep the working preview, reference capture, and two layout captures in one portable folder outside production routes. Write `review.html` beside the preview, using relative links. If the project already has an HTML review entry, use that page instead.
+Keep the working preview, captures, and preview `DESIGN.md` in one portable folder outside production routes. Write `review.html` beside the preview with relative links. Reuse the project's existing HTML review entry if it has one.
 
-Show the working preview first. Put the study notes and comparison outside the app:
+Show the working preview first. Keep it mounted when switching views so selections and edits survive. Put the evidence outside the app:
 
-- **Reference.** Show the capture. Name the example, action, result, unchanged object, and code that explains it. Distinguish what you observed from what you expect to transfer. Give a case where the pattern would be a poor choice.
-- **Layout comparison.** Show both layouts with the same data, task state, and viewport. Point to what each arrangement makes easier or harder. Explain why you chose one.
-- **Findings.** State where the screen falls short and what changed in the contrasting case. Mark the review as a draft for unresolved [appearance blockers](../../interface-design-workflow-review-appearance/SKILL.md) or an unverified preview. Distinguish preferences from blockers.
+- **First and final renders.** Show the first capture of the chosen composition beside its final capture. Match data, state, viewport, and scale. Label the version and size. Explain what changed, why, and what stayed strong. If nothing changed, label one capture as both first and final. If a capture is missing, identify the gap rather than reconstructing it from memory.
+- **Findings.** Show what happens when one relevant fact changes. Include the [separate judgments](../../interface-design-workflow-review-appearance/SKILL.md#judge-the-result), blockers, preferences and unverified conditions. Identify simulations.
 
-Keep the working preview mounted when switching views so the user's selections and edits survive. Share the review and preview `DESIGN.md` together. A browser preview can show a design for a native app, but it cannot verify native behavior.
+Include these comparisons only when they informed the decision:
+
+- **Variants.** Include the [deciding comparison](../../human-interface-design/design.md#converge-on-evidence) for open and delegated directions. Keep the rival visible after selection. Label who chose or mark the decision open. Alternatives are not revisions.
+- **Reference.** Show the relevant capture or region. Name the source, action, result, and unchanged object. Separate what you observed from what you expected to transfer. For an adaptation, identify what you kept and replaced. A study is not an approval target.
+
+Omit unused views. Flag missing evidence for a required comparison rather than treating it as optional.
