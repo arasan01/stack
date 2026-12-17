@@ -1,6 +1,6 @@
 # Principles
 
-Read each applicable general principle's leaf skill in full. Use `skill:principle-<title>` in kebab case unless an entry specifies a name. For interface work, `skill:human-interface-design` contains all the interface design principles.
+Read each applicable general principle's leaf skill in full. Use `skill:principle-<title>` in kebab case unless an entry specifies a name. For interface work, `skill:human-interface-design` gives the shared requirements and routes to topic guides.
 
 **Core**
 
