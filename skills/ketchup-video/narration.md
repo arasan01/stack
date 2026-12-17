@@ -1,4 +1,4 @@
-# Render a Japanese recap
+# Narrate a Japanese demonstration
 
 Use Python 3.10 or newer, FFmpeg with libx264 and AAC, and [irodori-cpu](https://github.com/nyosegawa/irodori-cpu) with the Q8 v5-Small-MF model. Run setup separately from a read-only recap.
 
@@ -25,7 +25,7 @@ The checkout helper finds this build automatically. Linux x86-64 users can also 
 
 ## Write for speech
 
-Write one short spoken sentence per scene. Lead with the outcome and explain why it matters. Keep the same facts, uncertainty and numbers as the subtitle. Spell out ambiguous readings and abbreviations for speech. Leave commands and paths on screen. Use the bundled soft, clear adult female voice throughout. Write as if telling one person what changed. Use everyday verbs and put commas only where a speaker would pause. For example, “声に合わせて、画面も切り替わります。” Listen across cuts for rushed words or long gaps. Rephrase awkward lines before changing the speaking rate.
+Send the actionable text before starting production. Write a spoken cue for each change the viewer should notice. Name the object before it moves and explain the consequence as it settles. For example, “推敲が終わると、書きかけの文は消えずに下に残ります。” Keep the subtitle and voice consistent about limits and uncertainty. Spell out ambiguous readings for speech. Keep commands and paths in the reply. Listen across cuts for rushed words or long gaps. Rephrase awkward lines before changing the speaking rate.
 
 ## Render in the fresh recap directory
 
@@ -45,7 +45,7 @@ wsl.exe --exec python3 "$helper" 4.6 3.8
 
 The helper writes `recap.mp4` and prints each hold. The helper plays the cached voice at 1.12× speed without raising its pitch. Each clip starts 80 ms after the slide appears in full and ends at least 200 ms before it fades. Reading time still sets the minimum hold. Keep `speech-gentle-v2/` for visual revisions. Move the old MP4 aside before rerendering. Start fresh if the script changes.
 
-For reduced motion, use the helper’s still-background MP4 directly. For the default moving backdrop, use it as a timing reference. Render the same foreground at 25 fps in `motion.mp4` with the printed holds and a continuous background. Allow three frames on each side of each cut for the foreground fades. Check that both videos have the same frame count, then copy the reference audio onto the moving video.
+For an aligned comparison or reduced motion, the helper's MP4 can show the change directly. For an interaction, use the subtitled key frames as timing references. Render the actual movement with subtitles in `motion.mp4` at 25 fps. Follow the printed durations, including three extra frames on each side of an internal cut. Keep the action aligned with the corresponding line and leave time to inspect the result. Check that both videos have the same frame count before copying the reference audio onto the demonstration.
 
 ```sh
 ffmpeg -n -i motion.mp4 -i recap.mp4 -map 0:v:0 -map 1:a:0 -c copy -movflags +faststart final.mp4
