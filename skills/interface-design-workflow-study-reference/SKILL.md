@@ -26,6 +26,8 @@ For a themed example, compare current leading products on the same operation. Pr
 
 ## Hand off the study
 
+When studying how a choice evolved, compare the early render and rejected rival before reading the maker's account. Predict which detail will survive. Check the finished work for that detail, not just a similar overall look. Missing stages are unknown, not proof of intent.
+
 Separate **observation** from **hypothesis**. State the conditions the explanation depends on, a counterexample that defeats it, how the relationship could transfer to another field, and what to leave behind. Test what you can. For example, two receipts can be visible at once. Perhaps aligned times help distinguish them when totals match. This requires legible originals. On a phone or with audio, simultaneous presentation may hinder comparison. Try switching recordings at a shared playhead instead of copying the two paper bays. Do not report a benefit to listeners without evidence.
 
 For research only, return the findings, sources, and available local captures. Stop without creating a preview, review page, or specification.

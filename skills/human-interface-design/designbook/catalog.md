@@ -41,6 +41,20 @@ The first column describes the local example. The other columns propose explanat
 | [Monitor Mix](design-md.md#component-rationale-for-a-live-mixer) names the disconnected route while other routes stay active. | Naming both ends may distinguish a single change from a global mute. | Turn off email for one alert without silencing its other channels. A labeled checkbox can replace the cable and meter. |
 | [Seat Plan](industry-studio.md#when-inspection-is-not-a-selection) opens a sightline without adding a seat. | A separate action may let people compare candidates without undoing accidental choices. | Inspect a room's equipment before adding it to a booking. Skip the 3D view when a capacity figure settles the choice. |
 
+### When a stronger view loses the default
+
+A workshop needs to inspect a long streak of grain, note it, visit another order and return. At 350 × 760, which view would you open first? Follow one streak across the split. Now find the next order without losing the current one.
+
+![The same oak sample below the order list and in a taller inspection view](../assets/studies/inspection-choice.webp)
+
+**Predict before looking below.** If more visible grain is decisive, the taller view should win. If the costly moment is checking several similar orders, can the short view keep enough grain visible while preserving the working list?
+
+![The short view with its note cut off at the bottom, then with the full note and a distinct order picker](../assets/studies/inspection-revision.webp)
+
+**What changed the call.** The tall view won the first comparison for following the grain. The first attempt to keep the list in reach cost the bottom of the note. The revision recovered both lines, made the current order a visible switcher and kept enlargement for long runs. That changed the recommendation for alternating orders, not the judgment about which view reveals more grain. The early pair already supported enlargement; the revision did not invent it. The dark grip separates from pale wood but should also be checked on the darkest finish.
+
+Try the shared split in [Photo Editor](examples/index.html#app=image-light) and inspect [its implementation](examples/image-light/studio.js). These captures show an adaptation, not a history of Photo Editor. Transfer the comparison, not the wood treatment: for a long scan, first ask whether the evidence survives a shorter view at all. If it doesn't, keep the full view and change how people switch records.
+
 ## Choose a Studio example by design question
 
 Open the given state and check the relationship in the last column. Use the example only for the question it answers. A good focus return does not establish that the same navigation, density, or palette suits your app.

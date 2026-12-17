@@ -6,6 +6,7 @@ Show the working preview first. Keep it mounted when switching views so selectio
 
 - **First and final renders.** Show the first capture of the chosen composition beside its final capture. Match data, state, viewport, and scale. Label the version and size. Explain what changed, why, and what stayed strong. If nothing changed, label one capture as both first and final. If a capture is missing, identify the gap rather than reconstructing it from memory.
 - **Findings.** Show what happens when one relevant fact changes. Include the [separate judgments](../../interface-design-workflow-review-appearance/SKILL.md#judge-the-result), blockers, preferences and unverified conditions. Identify simulations.
+- **Open comparisons.** Let people try the alternatives before seeing the pitch. Put the recommendation and reasons behind a reveal. If a forecast drove another pass, show the decisive before/after pair, including a failed version when it changes the decision. Say what you would offer now and whether a different study merits further work.
 
 Include these comparisons only when they informed the decision:
 

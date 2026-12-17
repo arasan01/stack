@@ -59,6 +59,8 @@ Start with [arasan01-help](../skills/arasan01-help/SKILL.md) for setup on [OMP](
 ### Supporting skills
 
 - `skill:human-interface-design` [sets the scope](../skills/human-interface-design/workflows.md#choose-the-outcome) for each part of a screen. Combine **Preserve** for approved constraints, **Adapt** for retained implementation and **Original** for new decisions. Compare [how the app works on each platform](../skills/human-interface-design/designbook/workspace-families.md#design-the-working-surface) or [choose a review workflow](../skills/arasan01-help/choose.md#choose-an-interface-workflow).
+  In an [open comparison](../skills/human-interface-design/design.md#converge-on-evidence), distinguish what is ready from which idea merits another trial. For [review without the recommendation](../skills/human-interface-design/evaluation/task-review.md#compare-without-the-pitch), `pair-review.mjs` prepares matched stills in opposite orders. A review alone does not authorize a revision.
+  A creative revision keeps its prediction and outcome with the review, or in `forecast.txt` beside the draft if extra files are allowed. A routine repair doesn't need a forecast.
 - `skill:arasan01-mode` selects [engineering principles](../skills/arasan01-help/choose.md#engineering-principles) for decisions about design, implementation and verification.
 
 ## OpenCode v2

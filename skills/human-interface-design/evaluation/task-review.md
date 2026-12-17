@@ -11,6 +11,12 @@ Choose a task where a plausible mistake produces a different result. For example
 
 Ask permission before recording a participant or capturing their data. Use screenshots to document visual hierarchy. Record the interaction to show how the app handles input, where focus moves, how the user recovers, and how the host responds. Without consent, use anonymized observations instead. For inspection without participants, use [the evaluation workflow](../../interface-design-workflow-evaluate/SKILL.md).
 
+## Compare without the pitch
+
+Show the task and comparable renders first, then the intent. Keep observations made before the reveal. For a second reading use a fresh reviewer with the order reversed. If the verdict flips, revisit the evidence rather than counting a winner. Ask what the person preferred separately from whether the predicted effect appeared.
+
+For local stills, put the same state names in two folders (for example `01-entry.png`, `02-held.png`, `03-return.png`). Check the data, scale and visible pixels yourself. Strip embedded metadata and author or version cues first. Run `node skills/human-interface-design/scripts/pair-review.mjs review first second` from the checkout. Keep its printed key private. Give each reader **only** `review/a` or `review/b`, not the parent. Each numbered pair has the same state; the final digit identifies the side. The script removes source filenames, not markings inside images. Follow with the working previews when the decision depends on interaction.
+
 ## Break the assumption behind a passing task
 
 Matching totals do not establish that two records describe the same purchase. In the [Receipt library walkthrough](../designbook/receipt-library.md), keep the Elm purchase with the different printed time. Confirm the copy with the same printed receipt number, then restore it from **Submission history**. Check which item ID each action changes. A restored row count alone cannot prove that the right receipt came back. If an action affects the wrong record, record the state on either side of the action before changing spacing, color, or copy.

@@ -24,7 +24,11 @@ Build outward from each response. Give it a [visual voice](visual-design/density
 
 ### Converge on evidence
 
-Fix access and recovery failures. Compare the strongest rival at working and minimum size. Show where it wins. Recommend the direction whose distinctive quality survives repeated use, not the one with the best opening image. If neither delivers, revisit the premise.
+Read the [rendered critique](../interface-design-workflow-review-appearance/SKILL.md#judge-the-result) before recommending. First compare the work without the pitch. What small difference changes the impression? Point to the exact moment and its counterpart in the rival. Then consider the intent and constraints. Name what you would offer **now** and the sacrifice. A beautiful opening and a satisfying return can favor different designs.
+
+Where evidence could reverse the choice, decide separately **where to invest next**. Before polishing, record for each contender: an existing effect, the relationship you think causes it, a change that might extend it, and what would prove you wrong. A missing feature is not evidence of potential. Distinguish a rough edge from a cost inherent in the idea.
+
+Within scope, give each contender a chance to demonstrate that relationship before eliminating either. Match the task and fidelity of the decisive experience, not the number of files or hours. Keep variants separate. If a rival excels in a different state, borrow only when that state needs it and the result remains coherent. Compare again at working and minimum size. Fix access and recovery failures. If neither delivers, revisit the premise.
 
 For an open creative choice, show this comparison and wait before building unless the user delegated it. If delegated, choose and include the evidence with the result. Resolve technical defects yourself.
 

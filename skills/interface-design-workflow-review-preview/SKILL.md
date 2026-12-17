@@ -19,6 +19,6 @@ Use the [review entry reference](references/review-entry.md) to package the work
 
 ## Share the review and record approval
 
-Share the local review and preview `DESIGN.md` paths. Give the user one action to try and a case where the result should differ. State what you simulated. For an open choice, show the alternatives and recommendation. For a preview-only request, stop after sharing.
+Share the local review and preview `DESIGN.md` paths. Give the user one action to try and a case where the result should differ. State what you simulated. For an open choice, let the user see the alternatives before revealing your recommendation. For a preview-only request, stop after sharing.
 
 Apply the [production approval rules](../human-interface-design/workflows.md#choose-the-outcome). Record the approved version, interaction, platforms and constraints in the existing review. When implementation is authorized, carry only approved decisions into the product specification.

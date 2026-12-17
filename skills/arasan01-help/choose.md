@@ -68,6 +68,8 @@
 
 画面の設計・実装・レビューでは `skill:human-interface-design` が[目的別の手順](../human-interface-design/workflows.md#choose-the-outcome)を選びます。[依頼例](references/recipes.md#設計と計画)のように、操作、使う環境、変えてはいけない部分を伝えます。既存部分を保つ Preserve、作例から借りる Adapt、新しく設計する Original は同じ画面でも組み合わせられます。
 
+候補で迷ったら、今使う案と、もう一度試す価値がある案を分けて比較できます。[推薦を伏せて見る](../human-interface-design/evaluation/task-review.md#compare-without-the-pitch)こともできます。批評だけなら次の試作の提案まで。実際に試す場合は変更してよい範囲を伝えます。
+
 | ここだけ頼むときの言い方 | 選ばれる手順と結果 |
 | --- | --- |
 | 「字幕と再生位置が連動する作例を調べて」 | `skill:interface-design-workflow-study-reference` で動作とソースを照合し、応用できる条件を説明 |

@@ -27,6 +27,8 @@ When native delegation allows a team per app, assign one project manager per app
 
 ## Keep the lesson with its evidence
 
+When the teaching point is a choice, let the reader judge the early pair before revealing the revision. Show a rejected attempt if it explains a boundary. Distinguish a reconstructed exercise from production history; do not invent a reversal.
+
 Link the example's guide to the runnable state, the relevant source, and the local decision in `DESIGN.md`. Keep the walkthrough out of the app. Follow the [worked lessons](../human-interface-design/designbook/catalog.md#try-a-lesson-in-another-domain):
 
 1. Name the record and action. Describe the visible change and what stays fixed. Distinguish what you saw from what the code or specification says.

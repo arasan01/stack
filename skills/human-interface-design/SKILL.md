@@ -11,6 +11,10 @@ HTML is a way to try an interface, not a platform or a style. For a new app, **p
 
 Start with [scope and stopping points](workflows.md#choose-the-outcome). One screen can **Preserve** an approved area, **Adapt** a working interaction and leave the rest **Original**. For open decisions, [frame alternatives before studying examples, then compare renders](design.md). [Build and verify](build.md) only the agreed scope. Research and review alone authorize no edits.
 
+**When asked to recommend between designs**, include two decisions in the reply, even for stills: what to offer now and what to try next. Point to the difference that matters and the result that would change your mind. The same design can win both; say when another trial isn't warranted. Use the [comparison method](design.md#converge-on-evidence) before discarding a credible rival.
+
+**For a creative revision** (including a single prototype), before editing the first working draft, save one prediction with the review evidence. If there's no review file, use `forecast.txt` beside the draft when files are allowed. After testing, append the outcome without rewriting the prediction. Skip routine repairs and respect file restrictions and approved choices.
+
 ## Interface design principles
 
 These are requirements across styles. Use the [topic and host guides](designbook/guide-index.md) for decisions the task actually raises.
