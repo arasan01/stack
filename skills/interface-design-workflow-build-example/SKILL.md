@@ -5,11 +5,11 @@ description: "Build or review a runnable example that teaches an interface decis
 
 # Build a worked example
 
-Choose what readers should learn by using the example. If the brief calls for a full app, keep the full journey. Use the design lesson to decide what to explain, not what to cut.
+For a review, report what readers can learn by performing the task. Do not change the example. For a build, deliver a runnable example, its visual decisions, and a walkthrough of the deciding case. If the brief calls for a full app, use the lesson to decide what to explain, not what to cut.
 
 ## Plan the task
 
-Use the [four design steps](../human-interface-design/SKILL.md#design-and-build-an-interface) with the example's own `DESIGN.md`. Before choosing the layout, [compare current products](../interface-design-workflow-study-reference/SKILL.md#research-a-named-product) on the main task. Name the interaction worth imitating and one reason not to copy the whole screen.
+Follow the [design steps and scope rules](../human-interface-design/SKILL.md#design-and-build-an-interface). During the reference study for a themed example, [compare current products](../interface-design-workflow-study-reference/SKILL.md#research-a-named-product) without changing live services.
 
 Give the example its own subject, records, and actions. A different title over the same sample data teaches nothing about the new task. Include a case that defeats an obvious shortcut. For example, two adjacent seats on a chart may be separated by an aisle. Derive adjacency from row and aisle geometry, not consecutive seat numbers.
 
@@ -23,15 +23,17 @@ When native delegation allows a team per app, assign one project manager per app
 
 ## Check one example at a time
 
-Use [`skill:interface-design-workflow-review-preview`](../interface-design-workflow-review-preview/SKILL.md) before replacing the example readers open. Follow [`skill:interface-design-workflow-evaluate`](../interface-design-workflow-evaluate/SKILL.md) to perform the task and check appearance. If the brief requires visual fidelity to a named product, inspect the equivalent state in that product. A similar Studio example does not establish that match.
-
-Record whether the example opens, meets the visual standard, and passes task and recovery checks. Repeat failed checks after a fix. Keep a local example that meets the brief even if you cannot verify a live product. Do not claim parity with behavior you did not observe.
+[Verify and hand off](../human-interface-design/build.md#4-critique-revise-and-verify) each running example. For parity, inspect the equivalent state in the named product. Report unverified behavior. Stop at the preview for any unapproved direction.
 
 ## Keep the lesson with its evidence
 
-In the example's existing guide, show readers which record to open, what to try, what changes, and what must not change. Link to the working entry and the code that owns the behavior. Keep visual decisions in `DESIGN.md`. Do not put the walkthrough in the app.
+Link the example's guide to the runnable state, the relevant source, and the local decision in `DESIGN.md`. Keep the walkthrough out of the app. Follow the [worked lessons](../human-interface-design/designbook/catalog.md#try-a-lesson-in-another-domain):
 
-A result from one example belongs to that example. Before recommending a pattern across tasks, try it in a different context and describe a case where it fails. If the evidence conflicts, narrow the recommendation. Update shared guidance only when that work is in scope. Never turn a local preference into a platform rule.
+1. Name the record and action. Describe the visible change and what stays fixed. Distinguish what you saw from what the code or specification says.
+2. Explain why the cue might help. State when it matters and give a counterexample. Do not present a guess as the designer's intent.
+3. Propose a task in another domain with the same constraint. Name what you would carry over, what you would leave behind, and how to tell if the transfer fails.
+
+Label an untried transfer as a proposal. Before recommending it across tasks, try the second case and narrow the recommendation if the results conflict. Update shared guidance only when in scope.
 
 ## Examples of a deciding cue
 
