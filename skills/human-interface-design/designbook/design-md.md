@@ -6,13 +6,13 @@ Use the [visual specification workflow](../../interface-design-workflow-visual-s
 
 When an image supports a rule, include the smallest capture that shows what the reader needs to notice and say how to check it. Use matched captures for changes in state, input, or layout. Credit product captures and identify original studies. Find examples in the [illustrated catalog](catalog.md).
 
-Start with the user's operation and the closest worked reference. If the reference does not settle a visual choice, use a [visual baseline](baselines/index.md) that fits the working conditions. For a specification-only setup, you can use the baseline directly.
+Specify the chosen direction, not the nearest example. For a new interface, [compare rendered compositions](../design.md) while the direction is open. For an adaptation, name the regions and properties to **Keep** and **Replace**. A [visual baseline](baselines/index.md) can help with unresolved roles or a requested specification setup. It does not decide the layout.
 
 ## Write decisions an implementer can draw
 
 In **Overview**, identify the person, opening object, and first operation. In **Layout**, name what the user must see together and why. In **Components**, give the control's target, its result, and what stays fixed. Under **Voice & Content Strategy**, quote the labels or conditional messages people will actually see. Leave research, alternatives, and testing instructions in the review. The specification's own section names, its description of the product, and its explanations of the design are not product strings.
 
-For example, "Warm, uncluttered schedule with clear status" tells an implementer little. Specify that room lanes share a time ruler and that the proposed booking keeps its full 45-minute width as the scheduler changes rooms. Name the conflicting booking at the point of overlap. Put **Move rehearsal** beside the proposed time. Leave the original booking in place until the move succeeds. These choices determine what must fit; the palette can now distinguish the saved and proposed intervals without introducing a row of status cards.
+For example, "Warm, uncluttered schedule with clear status" leaves both appearance and behavior open. A rehearsal schedule might echo a marked-up score. Thin rules join room lanes like staves. A penciled outline spans the proposed 45 minutes on the shared ruler. Name the conflicting booking at the overlap. Keep the original booking solid until **Move rehearsal** succeeds. The marks distinguish draft from saved even without color.
 
 ## Study specifications
 
@@ -78,7 +78,9 @@ In [Monitor Mix](examples/index.html#app=monitor-mix), the fader covers both rai
 
 **Track mute and send.** Select Music and toggle **Music to Broadcast send**. Do not press **Mute Music track** for this task. Check that Music still reaches Master and that Speech still reaches Broadcast. A connected send with zero gain has a dashed cable. A disconnected send has no cable.
 
-**Compact layout.** Keep the strips adjacent so their meters can be compared. At narrow widths, check that the inspector moves below the bank without making a destination switch look like it belongs to another track.
+**Why the arrangement might help.** Adjacent meters give the operator a common scale. The cable may help trace a route, but it can also cross other strips. Narrow the window until the inspector moves below the bank. Can you still name both ends of the disconnected route without inferring them from a drop in output?
+
+**Where it stops helping.** With one source and one output, a cable diagram adds nothing to a single mute. For notification settings, try alerts as rows and channels as columns instead. Disable one email subscription and check the other cells. Compare that matrix with a list of named subscriptions at phone width. Keep the relationship legible, not the fader bank.
 
 For the implementation, search for `data-mx` in [`experience-mixer.js`](examples/monitor-mix/experience/experience-mixer.js). Compare the `mute` and `route` handlers. Follow `toggleRoute` to the selected insert's `sends` state and `portMarkup` to the switch markup. Check each cue against the [Monitor mix visual specification](examples/monitor-mix/DESIGN.md).
 

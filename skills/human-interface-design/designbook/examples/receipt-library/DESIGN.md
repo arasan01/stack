@@ -90,11 +90,11 @@ The bookkeeper checks the original document against the filing record. The queue
 
 ## Duplicate review
 
-Open on the papers awaiting duplicate review. A bookkeeper can open a pair from `experience/index.html` with the keyboard or pointer. Set the thermal print apart from the dark viewing surface and give the printed time and receipt number room at 320px. Keep the separate filing record, original image controls, review decision and recovery in history.
+Open on the papers awaiting duplicate review. Let the bookkeeper open a pair by keyboard or pointer. Give the two papers equal space when both printed numbers fit. At 320px, show one readable original rather than two reduced images. Switching the visible paper must not switch the record affected by **Delete image**. See [the two Elm purchases](../../receipt-library.md#when-the-summary-cannot-settle-the-decision) for the tradeoff.
 
 ## Colors
-+
-+Light mode uses white filing surfaces. Dark mode uses slate surfaces and a burnt orange selection with light text. Keep the same paper, printed ink, and viewer in both modes so the bookkeeper can compare originals without a color shift.
+
+Light mode uses white filing surfaces. Dark mode uses slate surfaces and a burnt orange selection with light text. Keep the same paper, printed ink, and viewer in both modes so the bookkeeper can compare originals without a color shift.
 
 White keeps the queue and inspector readable. The slate viewer makes the edge of the warm paper easy to see. In `@experience/shell.css`, `.rail-row[aria-current]` uses a pale orange fill and darker bold text. The active tab uses an orange underline. The selected queue row has a different, lighter fill in `@experience/queues.css`, while the checkbox shows bulk selection. Navy fills `.button.primary`. Keyboard focus uses a 2px `#185e96` outline, distinct from the `#dae0e5` dividers. The amber `.queue-warning summary` contains an exclamation mark. Filing badges use text as well as color.
 

@@ -16,7 +16,7 @@ Use these workflows to decide what to try in your own app. The first column summ
 1. Pick a real task. Capture the interface before, during, and after the task. Include one interruption. Record the platform, version, and input mode if you know them.
 2. Identify the primary task, available commands, active context, output, and recovery path. Record the constraints and what the user can see when they make a decision.
 3. Separate documented and observed behavior from inferences and proposals. A screenshot alone does not establish state ownership, accessibility, performance, or host behavior.
-4. Identify one interaction you can adapt. State when it would be a poor fit. Write a test that would expose that mismatch.
+4. Which observation supports or challenges your proposal? Try a case where the tasks differ. If the interaction would mislead users, leave it behind.
 
 ![OBS Studio Mode with a break card in preview and another scene in program](../assets/screenshots/obs.webp)
 

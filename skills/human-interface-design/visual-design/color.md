@@ -4,7 +4,7 @@ Imagine that Mic 2 is selected, its last peak clipped, and keyboard focus is on 
 
 ![The same selected Mic 2 row in light and dark appearances, with a labeled clip warning and a focus ring around Reset](../assets/appearance/themes.webp)
 
-For the overall look of an app, start with a [visual baseline by impression and working conditions](../designbook/baselines/index.md). The ramps below serve a different purpose. They encode the values in a chart, level, or measurement.
+If the chosen direction leaves a color role open, try an [example palette](../designbook/baselines/index.md). The ramps below encode measurements, not the look of an app.
 
 ## Assign colors to pairs
 
@@ -29,17 +29,17 @@ Compare the screen at rest with the same screen when the user needs to act. Look
 
 Find the armed input. On the left, the badge color identifies the channel, while the text reports recording state. On the right, color distinguishes **Armed** from **Idle**. If people also need color to identify channels, put a small swatch beside each channel name and use the badge for state. Inspect the full list with sixteen channels. Colors that are distinct in a sample of three can compete for attention in a longer list.
 
-Hue can distinguish categories. Lightness separates a mark from its background. Chroma and area affect how much attention the mark gets. A vivid color that works on a small dot can draw too much attention when it fills a selected row. Reduce chroma or move the color to the leading edge. Then check that users can still identify the selected row. A dark border can mark a tool boundary without tinting the whole panel.
+Compare a vivid row fill with an edge of the same color. The fill may help someone track a selection across a wide table. The edge may keep an overload visible on that row. Test both tasks together. Vary the area and chroma independently to see which changes the result.
 
-For a warm or cool theme, tint adjacent neutrals slightly in the same direction and keep the differences in lightness visible. For a task accent, first try a small mark in a hue that differs from the surrounding neutrals. Complementary hues can still be hard to distinguish when their lightness is similar and their edges are thin. Establish lightness contrast between text and background before adjusting hue. Compare the same accent on the canvas, the selected row, and an elevated panel. Neighboring colors can change how it looks even when its value stays the same. Record the chosen foreground and background and how much area the accent covers.
+Compare the accent on the canvas, the selected row, and an elevated panel. Neighboring colors can change how it looks even when its value stays the same. Complementary hues can be hard to distinguish at similar lightness, especially along thin edges.
 
-Check adjacent areas before changing the entire palette. In a worklist, the selected row, active filter, and inspector can end up with the same pale blue fill. The fill then signals three different things. Try a blue edge on the selected row, an underline on the active filter, and a neutral inspector. Keep the cue at its normal size and under keyboard focus. If the work still looks washed out, increase the contrast of the text or the cue that needs emphasis. Do not darken every surface or increase saturation across the theme.
+In a worklist, the same blue fill on a row and its inspector might show that they belong together. Does the active filter now look like another selection? Try an underline on the filter. Move focus through all three regions and check which record people expect to edit.
 
 In a launcher that relies on recognizable icons, give the wallpaper, shelf, and icon backplates less visual weight than the app icons. Keep focus and selection distinct from the icon colors. Compare the full launcher with the same icons before applying a wallpaper tint to more than one layer.
 
 **Remove a color before replacing it.** Capture the same state with and without the cue. In an earlier [mixer](../designbook/examples/index.html#app=monitor-mix) treatment, matching track bands suggested groups, but the interface had no group names or group actions. Removing the bands preserved track names, selection, and routing. If your tool has groups, put a swatch beside a group name. Ask an operator to identify a group and distinguish it from the selected track before adding more emphasis.
 
-Before adapting a reference, put the normal state and the state that needs action beside each other. If a blue bar only labels the page, test the screen without the bar. The inventory row and Record action should still be easy to find. If the same hue fills both a warning and its surrounding chrome, keep the color on the warning. Read the [color rules for new interfaces](../SKILL.md#keep-color-tied-to-a-role) before adding a hue.
+Compare the normal state with the state that needs action. Try a quieter surround if it competes with the warning. A palette drawn from a recording's cover can help identify the current album. In a color proofing tool, the same shifting surround could change how the image looks. Decide which relationship the user needs.
 
 ## Choose the palette from the variable
 
@@ -51,4 +51,4 @@ Buffer use has an order. Increase lightness contrast from low to high and keep t
 
 **Adapt to the host.** On Windows, test system contrast themes and an accent close to the warning hue. On KDE, test the user's palette, including selected text. On Apple platforms, inspect increased contrast and both light and dark appearances. In a digital audio workstation, the user can supply a track color. If a full-row fill makes label contrast unpredictable, put the color on a swatch or edge. On the web, check that native focus indicators and borders remain visible in forced colors when fills or shadows disappear.
 
-**Review sequence.** Render ordinary, selected, focused, and warning states with the same data. Also render states that coincide. Inspect them at actual size, in grayscale, and with representative simulations of color vision. Check accessible names and roles with assistive technology, then repeat the task after changing the system accent. Record any failing foreground and background pair and the task it affects in `DESIGN.md`. Simulating color vision can reveal cues that depend on hue, but it cannot tell you how an individual user sees the interface.
+**Review sequence.** Render ordinary, selected, focused, and warning states with the same data, including states that coincide. Inspect them at actual size, in grayscale, and with representative simulations of color vision. Check accessible names and roles with assistive technology, then repeat the task after changing the system accent. Report any failing foreground and background pair and the task it affects. Simulations can reveal cues that depend on hue, but they cannot tell you how an individual sees the interface.

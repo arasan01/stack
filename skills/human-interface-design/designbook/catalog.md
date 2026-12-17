@@ -1,19 +1,18 @@
 # Reading design decisions from real interfaces
 
-Compare one interaction at a time. Start with a local Studio example for the work. The platform captures below link to their publishers' examples.
+Find an operation like yours, even in a different industry. Study what the user can tell before acting and what the action leaves alone. The platform captures below link to their publishers' examples.
 
-- [Find a primary reference by task](#choose-a-studio-example-for-a-visual-reference).
+- [Find a reference by task](#choose-a-studio-example-for-a-visual-reference).
+- [Try a lesson in another domain](#try-a-lesson-in-another-domain).
 - [Study a design question in a particular screen state](#choose-a-studio-example-by-design-question).
 
 Open [Interface Studio](examples/index.html) to use all 34 apps in Pearl. The [desktop and mobile shells](examples/mobile-shell/DESIGN.md) share the same windows and appearance setting. Use the [application family guide](workspace-families.md) or the [industry exercises](industry-studio.md) to find a workflow.
 
-To reuse a control or an assembled work area, try the [component library by task](../library/index.html). From the skill directory, search for an operation with `node scripts/studio-find.mjs <words>` and run the chosen [local copy command](../library/README.md#adapt-a-working-area). The copy includes the assets and, for desktop apps, the shared window.
+[Choose the outcome](../workflows.md#choose-the-outcome) before using the catalog. A reference is evidence, not a starter. Only for a region you choose to **Adapt**, find the corresponding item in the [component library](../library/index.html) and [install a local copy](../library/README.md#adapt-a-working-area).
 
 ## Choose a Studio example for a visual reference
 
-Choose the primary example by the work, evidence, and operation. Then match the host and input. Use one example when it fits both. Otherwise, use the operation example for the work area and a host example for the surrounding navigation and controls. Open both in a browser and perform the actions you plan to borrow. Read the markup, styles, and state changes for those actions. Paper batch proof can supply a comparison and row-level Undo. A browser app that needs a worklist alongside that comparison can use Support Inbox for the browser workspace.
-
-For a new preview, [adapt an installed copy of the chosen work area](../library/README.md#adapt-a-working-area). Keep the layout and interactions that support the operation. Replace the example's records, vocabulary, and unrelated actions.
+Use your design question to pick an operation below. Test your prediction in the browser. A screenshot shows where a cue sits, not what the action changes. If the host or input differs, identify what remains untested. Consult another example only if it resolves that gap.
 
 | Work to support | Open this Studio example and try the action |
 | --- | --- |
@@ -24,16 +23,27 @@ For a new preview, [adapt an installed copy of the chosen work area](../library/
 | How can the operator tell two similar records apart before changing only one? | [Receipt Manager](examples/index.html#app=receipt-library). In Overview, open a possible duplicate and [compare two receipts with the same amount](receipt-library.md#keep-two-purchases-with-the-same-total). The [captured comparison](../assets/worked-examples/receipt-library-compare-originals.png) shows the printed times and receipt numbers above the decision. |
 | How can someone compare two visual states of the same subject without mistaking a shift in crop for a change in the image? | [Photo Editor](examples/index.html#app=image-light). Move the split through the subject. In the [captured mobile comparison](../assets/worked-examples/image-light-before-after-mobile.webp), the split exposes the same point on both sides while the image keeps its position and scale. |
 | How can someone change one amount and see its contribution to an overall total? | [Accounting](examples/index.html#app=cashbook). Open **New invoice**, change the unit price, and check the row amount and draft total without submitting. The [captured draft](../assets/worked-examples/cashbook-invoice-totals.png) keeps editable amounts aligned and the resulting total in the same work area. |
-| How can someone trim a range against a time reference? | [Subtitle Editor](examples/index.html#app=subtitle-fit). Select cue 2. Drag **Selected cue end** in the waveform and check **Duration**. Install `subtitle-fit-cue-editor-synchronized-with-media`. |
-| How can someone find a moment by ear and listen to both sides of it? | Start with the [Subtitle Editor](examples/index.html#app=subtitle-fit) waveform. Seek in the signal and use **Play selected cue** for a bounded listen. For the shared ruler and playhead in a narrow view, try [Tape transfer bench](../library/media/index.html#transfer-bench). The bench has no audio output. Borrow a handheld list only for choosing a recording, not for the listening area. |
-| How can someone edit text to fit a fixed frame? | [Copyfit Editor](examples/index.html#app=type-proof). Use **File → Check Out** if the story is read only. Add text in **Galley** and check the frame in **Layout**. Install `type-proof-fixed-frame-copyfit`. |
-| How can someone assign a case without also changing its status? | [Support Inbox](examples/index.html#app=service-queue). In **Open**, select Noor's **Invoice export missing totals**. Use **Assign → Jules Ng** and check that the case stays open. Install `service-queue-case-owner-and-disposition`. |
-| How can someone match a row in a schedule to an object on a measured plan? | [Floor Planner](examples/index.html#app=room-plan). In **Linden apartment**, select **Chair (north)** in the furniture list. Find its selected footprint on the plan. Install `room-plan-measured-plan-and-furniture-schedule`. |
-| How can someone trace an aggregate chart value to the records behind it? | [Product Analytics](examples/index.html#app=cohort-lens). Open **Checkout health → First purchase**. Select a funnel bar and choose **View Events**. Install `cohort-lens-event-report-evaluation-and-visualization`. |
+| How can someone trim a range against a time reference? | [Subtitle Editor](examples/index.html#app=subtitle-fit). Select cue 2. Drag **Selected cue end** in the waveform and check **Duration**. Item: `subtitle-fit-cue-editor-synchronized-with-media`. |
+| How can someone find a moment by ear and listen to both sides of it? | In [Subtitle Editor](examples/index.html#app=subtitle-fit), seek in the signal and use **Play selected cue** for a bounded listen. Does the cue boundary cut off the context you need? [Tape transfer bench](../library/media/index.html#transfer-bench) demonstrates a shared ruler and playhead at narrow widths but has no audio output. |
+| How can someone edit text to fit a fixed frame? | [Copyfit Editor](examples/index.html#app=type-proof). Use **File → Check Out** if the story is read only. Add text in **Galley** and check the frame in **Layout**. Item: `type-proof-fixed-frame-copyfit`. |
+| How can someone assign a case without also changing its status? | [Support Inbox](examples/index.html#app=service-queue). In **Open**, select Noor's **Invoice export missing totals**. Use **Assign → Jules Ng** and check that the case stays open. Item: `service-queue-case-owner-and-disposition`. |
+| How can someone match a row in a schedule to an object on a measured plan? | [Floor Planner](examples/index.html#app=room-plan). In **Linden apartment**, select **Chair (north)** in the furniture list. Find its selected footprint on the plan. Item: `room-plan-measured-plan-and-furniture-schedule`. |
+| How can someone trace an aggregate chart value to the records behind it? | [Product Analytics](examples/index.html#app=cohort-lens). Open **Checkout health → First purchase**. Select a funnel bar and choose **View Events**. Item: `cohort-lens-event-report-evaluation-and-visualization`. |
+
+## Try a lesson in another domain
+
+The first column describes the local example. The other columns propose explanations and experiments, not evidence about the original designer's intent. Test the suggested relationship against your own case.
+
+| What to inspect | Why it might help | Where to try it and what to leave behind |
+| --- | --- | --- |
+| [Receipt Library](receipt-library.md#when-the-summary-cannot-settle-the-decision) shows two £140 purchases with different printed numbers. | Keeping the originals at the decision may prevent a false match when summaries agree. | Compare two deliveries with equal quantities by lot number. Use aligned values, not paper images, if the codes are authoritative. |
+| [Subtitle Editor](industry-studio.md#when-playback-leaves-the-edit-behind) marks the editing row and the playing row independently. | A moving cue need not look like a new typing target. | Let a dispatcher edit a later stop as the bus moves. Drop the edit mark on a passenger display with no editable stop. |
+| [Monitor Mix](design-md.md#component-rationale-for-a-live-mixer) names the disconnected route while other routes stay active. | Naming both ends may distinguish a single change from a global mute. | Turn off email for one alert without silencing its other channels. A labeled checkbox can replace the cable and meter. |
+| [Seat Plan](industry-studio.md#when-inspection-is-not-a-selection) opens a sightline without adding a seat. | A separate action may let people compare candidates without undoing accidental choices. | Inspect a room's equipment before adding it to a booking. Skip the 3D view when a capacity figure settles the choice. |
 
 ## Choose a Studio example by design question
 
-Use this index when you need to make a specific design decision. Open the given state and check the relationship in the last column. For a new app, keep the task-matched example as your primary reference. An example that answers only one design question is a secondary reference.
+Open the given state and check the relationship in the last column. Use the example only for the question it answers. A good focus return does not establish that the same navigation, density, or palette suits your app.
 
 | Design question | Open this state | What to observe |
 | --- | --- | --- |
@@ -202,7 +212,7 @@ The comparisons use the same content wherever possible. Open the [color and data
 
 ![A warm title-led archive and a dark time-led console](../assets/appearance/direction.webp)
 
-[Choose what the layout emphasizes](../visual-design/density-direction.md)
+The archive gives the title more space. The console emphasizes time. Is the difference in pace a matter of color or composition? [Vary them separately](../visual-design/density-direction.md#give-the-product-a-recognizable-visual-voice) before associating either palette with a type of product.
 
 ### Accent area and meaning
 

@@ -83,7 +83,7 @@ Keep the editing fields and waveform opaque. Reserve text shadow for the caption
 
 ## Shapes
 
-A solid row fill marks selection. The 3 px inset bar at the start of the on-frame row marks playback. When the selected cue is also on the current frame, show both marks on that row. Keep the frame clock and caption visible as separate cues.
+A solid row fill marks the typing target. The 3 px inset bar on the first cell marks the cue on the current frame. The marks can share a row without one hiding the other. In a gap, remove only the bar. A second row fill could make the [change at F096](../../industry-studio.md#when-playback-leaves-the-edit-behind) look like a change of selection.
 
 ## Motion & Micro-interaction
 

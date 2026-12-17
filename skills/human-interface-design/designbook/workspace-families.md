@@ -2,6 +2,15 @@
 
 Open [Interface Studio](examples/index.html) from a local checkout. Each study opens in a window in the same shell. Choose a study by what the operator changes, what they need to see during the change, and when the change takes effect. The Launcher groups studies under **Edit and compose**, **Navigate and operate**, and **Measure and reconcile**. The groups below describe what to compare while you work.
 
+## Design the working surface
+
+An introduction answers “what is here?” A working surface also answers “what am I changing, with which tool, and where will the result appear?” Trace a repeated action. Keep the object under the hand when precision matters. Let a view take over when it needs attention or space. Decide which selection drives each tool: navigation changes where you work, an inspector follows what you select, a command acts on a target. Omit roles the task doesn't need.
+
+- **Same content, different instruments.** [Live 12](https://www.ableton.com/en/live-manual/12/live-concepts/) lays clips along time in Arrangement and in launch slots in Session. The grid changes what you can improvise, not just the number of columns. In [Note's Instrument View](https://www.ableton.com/en/note/manual/), a narrow preview sits between sound controls and playable pads. Try [Beat Grid](examples/index.html#app=beat-grid): change Kick step 2, then preview the pattern. The neighboring hit and the project clock keep their own state. Borrow the separation of scopes, not the desktop panel count.
+- **A list can be the tool.** In the [Things Today views](https://culturedcode.com/things/features/), calendar times form a tight rhythm above more spacious checkable tasks. On iPhone, dragging Plus places a new task where you release it. Compare inserting at the intended position with adding at the end and moving it. Keep a non-drag path. The opportunity is to combine creation and placement, not to copy a floating button.
+
+Test the same loop in each environment. On desktop, compare simultaneous views with switching while keeping keyboard focus and pointer travel in mind. On touch, check what the hand hides, what the thumb can reach and what Back restores. [Android list-detail](https://developer.android.com/develop/ui/compose/layouts/adaptive/canonical-layouts) preserves the selected detail when panes collapse. [Apple layout guidance](https://developer.apple.com/design/human-interface-guidelines/layout) separates available space from platform idiom. Neither requires a split view. Keep one surface when the task depends on a continuous field.
+
 ## Edit an object in context
 
 ### CAD · Sketch plane

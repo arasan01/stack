@@ -1,6 +1,6 @@
 # Evaluate a real task
 
-Ask the participant to locate the noisy input in a 16-channel broadcast, mute only that input, and then restore it. Include two inputs with the same name and one disconnected input. Record how long the task takes, which unintended targets the participant acts on, how they check what is live, and how they recover from mistakes.
+Choose a task where a plausible mistake produces a different result. For example, ask a broadcast operator to locate a noisy input, mute only that input, then restore it. Include two inputs with the same name and one disconnected input. Record which targets the operator acts on, how they check what is live, and how they recover.
 
 | Stage | What to record |
 | --- | --- |
@@ -9,7 +9,7 @@ Ask the participant to locate the noisy input in a 16-channel broadcast, mute on
 | Vary the conditions | Where relevant, repeat with keyboard only, larger text, a narrow window, or an interruption. Note what changes. |
 | Assess the result | Record the reproduction steps and user impact. List the suspected cause, proposed fix, and conditions for the retest separately from what you observed. |
 
-Use screenshots to document visual hierarchy. Record the interaction to show how the app handles input, where focus moves, how the user recovers, and how the host responds. For inspection without participants, use [the evaluation workflow](../../interface-design-workflow-evaluate/SKILL.md).
+Ask permission before recording a participant or capturing their data. Use screenshots to document visual hierarchy. Record the interaction to show how the app handles input, where focus moves, how the user recovers, and how the host responds. Without consent, use anonymized observations instead. For inspection without participants, use [the evaluation workflow](../../interface-design-workflow-evaluate/SKILL.md).
 
 ## Break the assumption behind a passing task
 
@@ -21,4 +21,4 @@ Use the [contrast calculator](../scripts/contrast.mjs) to compare two opaque sRG
 
 ![Rename form before saving and after a connection failure with Room tone 02 retained and Retry available](../assets/studies/rename.webp)
 
-Give the participant a rename task. Interrupt the save, then restore connectivity. When the save fails, compare the screen with the right-hand example. Check whether the participant can identify the unsaved draft and choose **Retry**. After the retry succeeds, reopen the item and check that it shows the new name.
+For a rename task, interrupt the save. Can the participant identify the unsaved draft and retry without retyping it? Restore connectivity and reopen the item after a successful retry. Check the saved name, not whether the layout matches the image.

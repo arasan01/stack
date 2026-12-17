@@ -1,6 +1,6 @@
 # Web applications
 
-For a browser editor, dashboard, or admin screen, decide which state users need to keep when they navigate, refresh, or resize the window. Decide what they can still do while a request is pending.
+For a web app, start with the [working surface](workspace-families.md#design-the-working-surface). Decide which state survives navigation, refresh and resize. If HTML previews another platform, use [that platform's conventions](guide-index.md#platform-and-host-guides) for the interaction and these browser checks for the preview.
 
 ![Firefox Responsive Design Mode showing a narrow Mozilla Hacks page within a wider browser window](../assets/screenshots/web.webp)
 
