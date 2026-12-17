@@ -2,6 +2,13 @@
 
 This file is the release changelog, with one `## <version> - <title>` entry per release, newest first.
 
+## 1.12.0 - compare 3D studies, interface layouts and timed storyboards
+
+- Use `skill:three-dimensional-design` to critique a render or create an editable scene with Baku. Reopen the bundled studies to try changes to form, materials and lighting.
+- Use `skill:human-interface-design` to compare layouts by what each region does. Specify which parts to preserve, adapt or design from scratch.
+- Reorder or shorten panels in `skill:launch-video` and export a playable animatic. Sound cues move with their panels.
+- Ask `skill:ketchup` where you left off and what to do next. `skill:ketchup-video` gives you the text first and adds a subtitled demonstration when seeing the change helps.
+
 ## 1.11.0 - refine prompts in the OMP editor
 
 - Type `/refine <draft>` to rewrite a prompt using the current conversation. Edit the result before sending it, or press Esc during rewriting to restore the original input.
