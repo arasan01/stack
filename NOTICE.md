@@ -1,8 +1,6 @@
 # NOTICE
 
-This package is a port of upstream MIT-licensed work. The port's modifications and additions are (c) 2026 Michael Denyer and are also released under the [MIT license](LICENSE). All upstream copyright notices and license terms are preserved.
-
-The [arasan01/stack](https://github.com/arasan01/stack) hard fork adapts pstack for Oh My Pi (OMP) and Codex. The original port's and upstream projects' copyright notices and licenses remain unchanged.
+[arasan01/stack](https://github.com/arasan01/stack) adapts pstack, yomiyasu and imozuru for Oh My Pi (OMP), Codex and OpenCode. Michael Denyer's modifications and additions to the original pstack port are (c) 2026 Michael Denyer under the [MIT license](LICENSE). The upstream notices and terms below still apply.
 
 ## Upstream sources
 
@@ -28,6 +26,19 @@ The [arasan01/stack](https://github.com/arasan01/stack) hard fork adapts pstack 
 | `skills/reframe/` and `skills/statechart/` (Lean 4 compiler, tests, and documentation through v0.15.50) | [cursor/plugins/pstack @ eb55343](https://github.com/cursor/plugins/tree/eb55343ae3a4756eb49fee9367d1e870992414b4/pstack) | (c) 2026 Lauren Tan | MIT | [LICENSE](LICENSE) |
 | `skills/no-prose/`, the Eval playbook, and help examples adapted for OMP from v0.15.51 | [cursor/plugins/pstack @ aa9d1df](https://github.com/cursor/plugins/tree/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack) | (c) 2026 Lauren Tan | MIT | [LICENSE](LICENSE) |
 | `skills/unslop/references/japanese-prose.md` | [iKora128/stop-ai-slop-jp](https://github.com/iKora128/stop-ai-slop-jp), imported from the local skill and adapted for technical prose | (c) 2026 Daichi Nagashima | MIT | [LICENSE-stop-ai-slop-jp](LICENSE-stop-ai-slop-jp) |
+| `skills/yomiyasu/` | [nanaism/yomiyasu v3.5.1](https://github.com/nanaism/yomiyasu/tree/f0b626fd7f7a4d466e0f6c6abb31dcd282c1164b/skills/yomiyasu) | (c) 2026 nanaism | MIT | [LICENSE](skills/yomiyasu/LICENSE) |
+| Unicode data in `skills/yomiyasu/scripts/yomiyasu_lint.py` | Distributed with yomiyasu above | © 1991-2026 Unicode, Inc. | Unicode License v3 | [UNICODE-LICENSE.txt](skills/yomiyasu/UNICODE-LICENSE.txt) |
+| `skills/imozuru/` and `skills/imogui/` | [MaryCache/imozuru v3.1.0](https://github.com/MaryCache/imozuru/tree/e9088064ea1ad4bd714d65791c9619a1a856e14b/skills) | (c) 2026 MaryCache | MIT | [imozuru](skills/imozuru/LICENSE), [imogui](skills/imogui/LICENSE) |
+
+## Fork review
+
+For each fork, use the last pinned import above as the review boundary unless a later review-only commit is noted here. This identifies where to look for new changes, not a claim that every file matches upstream. Preserve earlier source rows for attribution. Paths below are relative to each repository root.
+
+- **pstack**: The v0.15.51 row records a selective port (Stack commit `83309be`, release 0.11.8). Compare `pstack/skills/` with `skills/` by name, mapping `poteto-mode` and `poteto-help` to `arasan01-mode` and `arasan01-help`, and both `automate-me` and `reflect` to `better-days`. Map `pstack/agents/comment-sicko.md` to `agents/comment-sicko.md`. Check the component rows for earlier partial imports. Exclude `cursor-team-kit` from this review. Keep Stack's own setup, interface design, model selection and delegation instead of importing `setup-pstack`, `make-bot-ui`, Cursor manifests, automations or the `poteto-agent` wrapper.
+- **yomiyasu**: Keep the skill's relative paths for `references/`, the lint, diff and check scripts, `markdown_visibility.py` and both notices. Split `SKILL.md` into the native entry point and `guide.md`. Text-only requests do not authorize saving drafts or check records. Exclude `scripts/yomiyasu_hook.py` and the sponsor image: Stack does not install editor hooks for proofreading or display sponsorship. Use the packaged tree, not duplicate root scripts or benchmark corpora.
+- **imozuru**: Map both skill directories by name, including scripts, references, runtime assets and licenses. Split each `SKILL.md` into a native entry point and `guide.md`. `imogui` uses the `imozuru` evidence and audit tools for single topics. Preserve existing originals, resolve inbox commands from the installed scripts and require a synthesis request before advancing to Gear 3. Use native delegation rather than external model commands. Leave authenticated retrieval to the user. Keep repository demos, marketing assets, development tools and tests out of the install tree. Source collection does not grant redistribution rights to collected material.
+
+Stack supplies its own plugin metadata for all three forks. The upstream releases and their host-specific installers are not dependencies.
 
 ## What changed in the port
 

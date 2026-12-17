@@ -28,12 +28,13 @@ Load helpers for the next decision. Return to the current step afterward.
 - Before authorized deployment, load the platform skill. Verify on the actual product before shipping.
 - Use `skill:show-me-your-work` for long, autonomous or multi-phase runs. Keep the decision log local unless it must accompany the change.
 
-### External helpers
+### Writing and research
 
-Use these optional plugins when applicable. If missing, tell the user and continue without installing them.
+Use the bundled skills. If a separate installation shadows one, identify the source and select the stack copy through the host. If you cannot distinguish them, report the conflict instead of installing or replacing anything.
 
 - Use `skill:yomiyasu` for requested Japanese writing and editing, including docs and PR descriptions. This explicitly invokes the skill. Skip routine progress and completion reports.
 - Use `skill:imozuru` for primary-source searches, prior work and unfamiliar fields. Look up single facts directly and search repositories locally.
+- Use `skill:imogui` to test a conclusion against collected sources or connect topics. A collection-only request stops before synthesis.
 
 ## Reporting blockers
 

@@ -25,7 +25,7 @@ export async function packageDiscovery({ repoRoot, ompBin, outputDir, timeoutMs 
     requireSuccess(install, "Isolated OMP package installation");
     const names = [
       "arasan01-mode", "resume", "ovnfs", "human-interface-design", "three-dimensional-design",
-      "principle-experience-first",
+      "yomiyasu", "imozuru", "imogui", "principle-experience-first",
       "principle-prove-it-works", "principle-explain-the-number", "interface-design-workflow-evaluate",
       "interface-design-workflow-study-reference", "interface-design-workflow-visual-specification",
       "interface-design-workflow-review-appearance", "interface-design-workflow-review-preview",

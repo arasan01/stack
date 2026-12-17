@@ -23,9 +23,9 @@ Read the skill or playbook that answers the question. Lead with the answer, then
 
 Read only the setup guide for the requested host: [OMP](references/setup-omp.md), [OpenCode v2](references/setup-opencode.md), or [ChatGPT Work / Codex](references/setup-chatgpt.md). ChatGPT Work and Codex share a personal stack plugin when the account and workspace match. Never install a second copy from a Codex marketplace to fix a missing session entry. Honor requests for stack alone on any host.
 
-For a full OpenCode v2 setup, include stack and the external skills `yomiyasu` and `imozuru`. For stack alone, skip both external skills. Distinguish the global GitHub package from a local plugin directory. Preserve pins and disabled entries. Check plugin registration separately from loading a skill in a session.
+All hosts get `yomiyasu`, `imozuru` and `imogui` with stack. Check their resolved paths in a fresh session. Exclude same-name external copies from setup and updates. Report collisions. Do not disable or remove copies without consent. In OpenCode v2, distinguish the global GitHub package from a local plugin directory. Preserve pins and disabled entries.
 
-For OMP setup, inspect the current profile and decide per plugin whether to install, update or leave it unchanged. Install missing required plugins and update all installed user plugins unless the user narrows the scope. Mention missing recommendations only in a brief note with the results. Do not ask about them or install them without an explicit request. Preserve existing settings and schedules. A question does not authorize installation, hook trust, or edits to settings or `AGENTS.md`.
+For OMP setup, inspect the current profile. Install or update stack. Update other eligible user plugins unless the user narrows the scope. Mention missing recommendations only in a brief note with the results. Do not ask about them or install them without an explicit request. Preserve existing settings and schedules. A question does not authorize installation, hook trust, or edits to settings or `AGENTS.md`.
 
 For questions about optional features, use the relevant source:
 

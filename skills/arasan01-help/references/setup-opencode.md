@@ -2,7 +2,7 @@
 
 stack は OpenCode v2 の[サーバープラグイン](https://opencode.ai/docs/build/plugins/)です。プラグイン ID は `arasan01.stack` です。導入するとサーバー上でコードが動くため、先に配布元と変更内容を確認してください。
 
-README のセットアップでは、stack に加えて日本語の推敲用の [yomiyasu](https://github.com/nanaism/yomiyasu) と資料調査用の [imozuru](https://github.com/MaryCache/imozuru) を個人用スキルとして導入・更新します。「stack だけ」と指定された場合は、外部スキルの導入・更新・確認をすべて省きます。どちらの場合も、ほかのプラグインやスキルは変更しません。
+`yomiyasu`、`imozuru`、`imogui` は stack に含まれます。導入・更新は stack だけで済みます。ほかのプラグインやスキルは変更しません。
 
 ## 導入前の確認
 
@@ -51,63 +51,11 @@ opencode plugin add github:arasan01/stack
 
 `package.json` があるディレクトリを指定してください。`opencode/index.js` 単体や `skills/` は指定しません。相対パスを使う場合は設定ファイルの場所が基準です。
 
-## 外部スキルを導入・更新する
+## 以前の外部版がある場合
 
-外部スキルは stack に含まれず、`opencode plugin update` でも更新されません。対象は `yomiyasu` と `imozuru` です。`imogui` は明示的な依頼がない限り追加も更新もしません。
+`opencode debug config` で追加の `skills` を調べ、ユーザー設定内の `.agents/skills/` と `skills/`、共有先の `~/.agents/skills/` と `~/.claude/skills/`、リンク先を確認します。以前の `skills` CLI で導入した同名のスキルは更新しません。新たな読み込み先の追加も不要です。
 
-`opencode debug config` で使用中のユーザー設定ディレクトリと追加の `skills` を確認します。以下は標準の `~/.config/opencode` を使う例です。別の場所を使っている場合は、コマンドと設定の両方を読み替えてください。
-
-まずユーザー設定内の `.agents/skills/` と `skills/`、共有先の `~/.agents/skills/` と `~/.claude/skills/`、追加の読み込み先とリンク先を確認します。共有先にあるものはそのまま使います。同じ ID を重複して導入せず、配布元が不明なもの、無効化やバージョン固定、手元の変更があるものは変更せず理由を報告します。
-
-### OpenCode 専用に導入する（既定）
-
-OpenCode のユーザー設定ディレクトリを [skills CLI](https://github.com/vercel-labs/skills) のプロジェクトとして使います。`-p` でプロジェクト内に限定します。未登録の `.agents/skills/` に対象外のスキルが混在している場合は、下の `cd` と更新時の `cd` を空の専用ディレクトリに変更し、読み込み先にもその配下の `.agents/skills/` を指定します。
-
-CLI の設定で `lockfile: false` なら導入を保留します。既存の設定と `skills-lock.json` を退避し、未導入のものだけ次の `add` を実行します。失敗した場合やロックに記録されなかった場合は、今回追加した分だけを取り消し、設定とロックを元に戻します。
-
-```sh
-cd ~/.config/opencode || exit 1
-npx --yes skills@1.11.0 add nanaism/yomiyasu -p -a opencode --skill yomiyasu -y
-npx --yes skills@1.11.0 add MaryCache/imozuru -p -a opencode --skill imozuru -y
-```
-
-`.agents/skills/<名前>/SKILL.md` と `skills-lock.json` の配布元・コミットを確認します。ユーザー設定の `skills` 配列に次のパスを一度だけ追加します。既存の `plugins` やほかの読み込み先は残してください。
-
-```json
-{
-  "skills": ["~/.config/opencode/.agents/skills"]
-}
-```
-
-[追加の読み込み先](https://opencode.ai/docs/skills/#sources)に相対パスを使うと作業ディレクトリによって参照先が変わるため、`~/` からのパスか絶対パスを使います。`opencode reload` を実行し、普段の作業ディレクトリで[読み込みを確認](#読み込みを確認する)します。
-
-### OpenCode 専用のスキルを更新する
-
-導入時と同じディレクトリで、`skills-lock.json` の記録と実際の配置が一致し、手元の変更がないものだけを名前で指定します。片方だけを更新するときは、その名前だけを残してください。実行前に対象フォルダとロックのコピーを読み込み対象外に保存します。
-
-```sh
-cd ~/.config/opencode || exit 1
-npx --yes skills@1.11.0 update -p yomiyasu imozuru
-```
-
-更新後はロックのコミットと配置を確認します。更新に失敗した場合や記録と配置が一致しない場合は、今回の対象フォルダとロックをまとめて復元します。整合が取れてから `opencode reload` を実行し、読み込み元を確認します。
-
-### 以前の手動配置から移行する
-
-`~/.config/opencode/skills/<名前>/` に直接置いたものは `update -p` の管理外です。導入済みのタグかコミットを特定し、[yomiyasu](https://github.com/nanaism/yomiyasu) または [imozuru](https://github.com/MaryCache/imozuru) の同じ版の `skills/<名前>/` と付属ファイルを含めて比較します。版が分からない場合や差分がある場合は移行を保留します。
-
-一致した場合は一つずつ、旧フォルダを読み込み対象外に退避してから上の専用導入手順を実行します。失敗したら、その作業で追加した分だけを取り消し、旧フォルダ、設定、ロックを元に戻します。
-
-### 共有先の変更を明示的に依頼された場合
-
-`skills@1.11.0` は `-g -a opencode --copy` でも `~/.agents/skills/<名前>/` に書き込みます。Codex などにも反映され、管理記録 `~/.agents/.skill-lock.json` も共有されます。`npx --yes skills@1.11.0 list -g -a opencode` で `not linked` と表示されても未導入とは限りません。実際の配置と OpenCode の読み込み元で判断してください。
-
-`-y` は上書き確認を省きます。共有先への新規導入か、同じ CLI で導入し上の手順で旧版との一致を確認できた更新に限り、依頼された行だけを実行します。一括更新の `skills update` は使いません。
-
-```sh
-npx --yes skills@1.11.0 add nanaism/yomiyasu -g -a opencode --skill yomiyasu --copy -y
-npx --yes skills@1.11.0 add MaryCache/imozuru -g -a opencode --skill imozuru --copy -y
-```
+同じ ID があれば、下の手順で実際の読み込み元を確認します。外部版と競合する場合は両方のパスと影響を報告します。本人の同意があり、旧版専用の追加パスと確認できた場合だけ、その指定を外して `opencode reload` 後に再確認します。他のスキルを含む読み込み先、共有ファイル、手元の変更、`skills-lock.json` はそのまま残します。
 
 ## 読み込みを確認する
 
@@ -130,13 +78,13 @@ stack 既定の `reviewer` は読み取り専用のサブエージェントで�
 
 セッションで `arasan01-help` の読み込みを確認します。回答だけで成功と判断しません。読めない場合は、対象エージェントの `skill` 権限と同じ ID の別のスキルがないかを調べます。権限を勝手に緩めないでください。
 
-外部スキルも対象なら、新しいセッションで次のように依頼し、それぞれの読み込み元を確認します。モデルが使えないときはファイルの配置までを報告し、本文の読み込みは未確認とします。
+次の依頼で、3つとも stack から読み込まれたか確認します。モデルが使えないときはファイルの配置までを報告し、本文の読み込みは未確認とします。
 
 ```text
-@yomiyasu と @imozuru の説明をそれぞれ一文で教えてください。推敲や調査、スクリプトの実行はしないでください。
+@yomiyasu と @imozuru と @imogui の説明をそれぞれ一文で教えてください。推敲や調査、スクリプトの実行はしないでください。
 ```
 
-`imozuru` のスクリプトには Python 3.10 以上が必要です。[追加の依存関係](https://github.com/MaryCache/imozuru#必要なもの)の有無はスキルの読み込みと分けて報告します。
+`imozuru` と `imogui` のスクリプトには Python 3.10 以上が必要です。[追加の依存関係](../../imozuru/references/tools.md)の有無はスキルの読み込みと分けて報告します。
 
 ## stack だけを更新する
 

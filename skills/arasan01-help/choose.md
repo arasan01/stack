@@ -15,6 +15,10 @@
 - どこで値が変わる？ → [処理を追う `skill:how`](references/recipes.md#調査と理解)。なぜこの仕様？ → [判断の記録を探す `skill:why`](references/recipes.md#調査と理解)。自分でも説明できるようになりたい → [一例を追って学ぶ `skill:teach`](references/recipes.md#調査と理解)。
 - 問題の発端が X の投稿で、返信と投稿者の続きが混ざっている → [公開スレッドを読む `skill:twitter`](references/recipes.md#調査と理解)。
 
+## 一次資料を調べる
+
+- 原文を探し、引用元をたどって手元に残したい → [収集する `skill:imozuru`](references/recipes.md#一次資料の収集と検証)。集めた原文から判断できることと反例を知りたい → [根拠を照合する `skill:imogui`](references/recipes.md#一次資料の収集と検証)。
+
 ## 作り方を決める
 
 - 今の保存処理に機能を足すと、誰が状態を持つか曖昧になる → [変更後の境界を決める `skill:architect`](references/recipes.md#設計の進め方)。移行をどこで区切れば再開できる？ → [手順を設計する `skill:figure-it-out`](references/recipes.md#設計の進め方)。
@@ -43,6 +47,8 @@
 
 - 週報に書く成果を拾いたい → [自分のコミットを集計する `skill:what-did-i-get-done`](references/recipes.md#文章の作成と推敲)。利用者向けに書き起こしたい → [読み手に合わせる `skill:technical-writing`](references/recipes.md#文章の作成と推敲)。原稿はあるが長い → [意味を保って直す `skill:unslop`](references/recipes.md#文章の作成と推敲)。
 
+- 日本語の案内で「できる」と「してよい」を取り違えていないか、読み手に合わせて推敲したい → [原文と比べる `skill:yomiyasu`](references/recipes.md#文章の作成と推敲)。
+
 ## 同じ注意を繰り返す
 
 - また同じミスをされた → [過去の失敗を防げる仕組みに変える `skill:correct`](references/recipes.md#エージェントへの指示を整理する)。指示が増えすぎた → [削っても困らないか試す `skill:no-prose`](references/recipes.md#エージェントへの指示を整理する)。うまくいった手順を別の案件でも使いたい → [個人スキルを提案してもらう `skill:better-days`](references/recipes.md#個人スキルの見直し)。
@@ -60,6 +66,8 @@
 | 不具合を手元で安く再現できるなら `tdd`。性能の数値で判断する前は `benchmark-checklist` | 失敗するテストだけ、または測定の妥当性だけを求める |
 | 設計への反論を検討するなら `interrogate`、厳しい構造監査は `nuclear-code-quality-review`、実装をレビューに出す準備では `no-comments` | 疑う箇所を決め、修正せず指摘だけ受け取る |
 | 公開 X 投稿の参照は `twitter`。文書作成は `technical-writing`、返答の推敲や実装差分の整理は `unslop`、PRの説明やコミット整理は `make-pr-easy-to-review` | 投稿の出典、特定の読者向けの原稿、公開しないPR本文など成果物を絞る |
+| 依頼された日本語の執筆・推敲は `yomiyasu`。普段の進捗や完了報告には使わない | 文種と読者を指定し、原文から条件や確度が変わった箇所だけを点検する |
+| 先行研究の探索は `imozuru`、手元の根拠からの検証・統合は `imogui` | 収集だけで止めるか、新たに検索せず既存の資料だけを使うかを指定する |
 | [以前の作業の引き継ぎ](../arasan01-mode/playbooks/session-pickup.md)で記録への参照がなければ `recall`。Autopilot の状況報告は `ketchup` | 作業を再開せず、過去の決定や今の判断待ちだけを聞く |
 
 圧縮後は `skill:resume` が同じ会話の目的、直近の訂正、未完了の作業を確認します。利用者への報告ではありません。[PRの状況確認](../arasan01-mode/playbooks/babysit.md)は mode 内の手順で、外で使う同名のスキルとは別です。PRを作っただけでは監視を始めません。

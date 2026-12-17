@@ -15,6 +15,8 @@ Start with [arasan01-help](../skills/arasan01-help/SKILL.md) for setup on [OMP](
 | `skill:sharpen` | deepen a prompt without expanding its scope; ask for small prototypes when an experiment can settle a choice |
 | `skill:reframe` | find the expert terms for what you are building, check the sources, and rewrite your description |
 | [`skill:twitter`](../skills/twitter/SKILL.md) | read public Twitter/X posts, threads, replies, profiles or recent posts via FxEmbed |
+| [`skill:imozuru`](../skills/imozuru/SKILL.md) | follow authors and citations, save original sources and check quotes, or watch feeds |
+| [`skill:imogui`](../skills/imogui/SKILL.md) | test conclusions and competing explanations against collected sources or connect topics in a knowledge map |
 | `skill:ketchup` | return to the task in this chat: recover the goal, decisions, last confirmed state and next safe action or no action |
 | `skill:ketchup-video` | get the same actionable text first, then a subtitled demonstration when seeing the change helps (Japanese narration by default) |
 | [`skill:launch-video`](../skills/launch-video/SKILL.md) | review a product film before production, [recut a storyboard with synced audio](../skills/launch-video/references/board.md#build-a-playable-animatic), prepare a shoot or finish the edit |
@@ -33,6 +35,7 @@ Start with [arasan01-help](../skills/arasan01-help/SKILL.md) for setup on [OMP](
 | `skill:teach` | explain a concrete case and what changes when one condition differs |
 | `skill:swarm` | check independent targets or run a race, accounting for failed or missing results |
 | `skill:technical-writing` | write or review docs, RFCs, readmes and commit messages |
+| [`skill:yomiyasu`](../skills/yomiyasu/SKILL.md) | edit Japanese for a specific reader and document type, checking claims, conditions and certainty against the original |
 | `skill:bro` | restate the last message in plain human language, no jargon |
 | `skill:figure-it-out` | design a rigorous, auditable playbook for a task no bundled playbook fits |
 | `skill:show-me-your-work` | log decisions to a reviewable tsv decision trail |
@@ -122,7 +125,7 @@ See [verification](verification.md#check-changed-skill-behavior) for the loading
 
 ## Configuration and dependencies
 
-[OMP setup](../skills/arasan01-help/references/setup-omp.md) preserves the current profile's settings. It installs missing required plugins, updates installed user plugins and lists optional additions in the results without prompting.
+[OMP setup](../skills/arasan01-help/references/setup-omp.md) installs or updates stack, updates eligible user plugins and lists optional additions without prompting. All hosts get the writing and research forks with stack. If you previously installed them separately, [check which copy loads](awesome-other-plugins.md) before using them.
 
 Dependencies vary by workflow:
 
@@ -130,10 +133,13 @@ Dependencies vary by workflow:
 | --- | --- |
 | Authenticated GitHub CLI, `gh` | PR monitoring and shipping. |
 | Bun | Bundled `watch-pr` scripts under `skills/arasan01-mode/scripts`. |
+| Python | `yomiyasu` checks use the standard library (3.9+). `imozuru` and `imogui` require 3.10+. [PDF extraction, OCR and video](../skills/imozuru/references/tools.md) have separate optional dependencies. |
 | everystate | `skill:statechart` TLA+ model checking. CI and the mise fallback use everystate 0.4.8. |
 | Lean 4 and Lake | [`skill:statechart`](../skills/statechart/SKILL.md) proof charts use Lean v4.34.1. |
 
 ## Maintenance
+
+In the Stack checkout only, use [maintain-forks](../.omp/skills/maintain-forks/SKILL.md) to compare upstream changes with [recorded imports](../NOTICE.md#fork-review) and the working tree. For example: "Use maintain-forks to compare imozuru with upstream HEAD, including imogui. Report recommendations only." This OMP project skill is not part of the shared skill catalog.
 
 ### Repository layout
 
