@@ -1418,21 +1418,6 @@ def render_md(a: Analysis) -> str:
 
 
 # --- insight.html --------------------------------------------------------------
-# imozuru の palette.py の色見本のうち、このページが使う分の写し。
-# Why: imozuru 側を import すると skills/imogui/ だけをコピーしたときに動かない。
-# 値を直接書き足さないための表で、tests/test_imogui.py が palette.py と1つずつ突き合わせて食い違いを見つける
-SWATCH = {
-    "ivory-1": "oklch(0.98 0.015 88)", "ivory-2": "oklch(0.94 0.025 85)", "ivory-4": "oklch(0.89 0.06 85)",
-    "ivory-5": "oklch(0.82 0.03 80)", "sumi-1": "oklch(0.25 0.04 58)", "sumi-3": "oklch(0.44 0.03 60)",
-    "amber-dark": "oklch(0.47 0.1 65)", "cork": "oklch(0.42 0.055 62)", "brass": "oklch(0.7 0.09 82)",
-    "umbra": "oklch(0.08 0.02 50)", "glass": "oklch(1 0 0)", "walnut-2": "oklch(0.21 0.03 50)",
-}
-# 紙の上の役割（palette.DOC_LIGHT と、skin.py の SKIN_VARS と同じ割り当て）
-ROLES = {"bg": "ivory-2", "ink": "sumi-1", "sub": "sumi-3", "accent": "amber-dark", "card": "ivory-1", "line": "ivory-5",
-         "hit": "ivory-4", "cork": "cork", "umbra": "umbra", "glass": "glass", "brass": "brass",
-         "pin-dark": "walnut-2", "on-cork": "ivory-5"}
-
-# 質感の PNG は、隣の imozuru スキルのものがあれば使う。無ければ平らな色のまま
 ASSETS = Path(__file__).resolve().parent.parent.parent / "imozuru" / "assets"
 MAX_TEXTURE_BYTES = 3 * 1024 * 1024
 
@@ -1449,96 +1434,206 @@ def _data_uri(name: str) -> str | None:
     return "data:image/png;base64," + base64.b64encode(raw).decode() if raw.startswith(b"\x89PNG\r\n\x1a\n") else None
 
 
-FONT_LINK = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500'
-             '&family=Noto+Serif+JP:wght@400;600&family=Shippori+Mincho:wght@500;700&display=swap">')
-CSP_BASE = ("default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; "
-            "img-src data:; base-uri 'none'; form-action 'none'")
+CSP_BASE = "default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"
 
 CSS = """
-:root{@@VARS@@--head:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;--serif:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;color-scheme:light}
 *{box-sizing:border-box}
-html{background:var(--cork)}
-body{margin:0;background-color:var(--cork);background-image:@@CORK@@;background-size:240px 240px;color:var(--ink);font-family:var(--serif);line-height:1.85;font-size:16px}
-main{max-width:48rem;margin:0 auto;padding:2.4rem max(14px,env(safe-area-inset-right,0px)) 6rem max(14px,env(safe-area-inset-left,0px))}
-h1,h2,h3,h4{font-family:var(--head);font-weight:700;letter-spacing:.03em}
-.sheet{position:relative;background-color:var(--bg);background-image:@@PAPER@@;color:var(--ink);border-radius:3px;padding:2.4rem 2rem 1.6rem;margin:0 0 2.2rem;
-box-shadow:0 1px 0 color-mix(in oklch,var(--glass) 50%,transparent) inset,0 0 0 1px color-mix(in oklch,var(--umbra) 16%,transparent),0 1px 2px color-mix(in oklch,var(--umbra) 45%,transparent)}
-.sheet::before{content:"";position:absolute;top:8px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;z-index:1;
-background:radial-gradient(circle at 35% 30%,color-mix(in oklch,var(--glass) 80%,transparent),var(--brass) 45%,var(--pin-dark) 100%);box-shadow:1px 2px 2px color-mix(in oklch,var(--umbra) 55%,transparent)}
-.sheet::after{content:"";position:absolute;left:3px;right:3px;top:100%;height:9px;pointer-events:none;
-background:radial-gradient(farthest-side at 0 0,color-mix(in oklch,var(--umbra) 50%,transparent),transparent) left top/44px 9px no-repeat,
-radial-gradient(farthest-side at 100% 0,color-mix(in oklch,var(--umbra) 50%,transparent),transparent) right top/44px 9px no-repeat}
-.sheet>:first-child{margin-top:0}
-h1{font-size:1.6rem;line-height:1.35;margin:0 0 .65rem}
-h2{font-size:1.2rem;margin:0 0 .65rem;padding-bottom:.28rem;border-bottom:1px solid var(--line)}
-h3{font-size:1.02rem;margin:1.2rem 0 .35rem}h4{font-size:.95rem;margin:1rem 0 .25rem}
-p{margin:.6rem 0}ul,ol{padding-left:1.3rem;margin:.45rem 0}li{margin:.22rem 0;overflow-wrap:anywhere}
-dl.meta{display:grid;grid-template-columns:max-content 1fr;gap:.18rem 1rem;font-size:.85rem;color:var(--sub);margin:.4rem 0 1.15rem}
-dl.meta dt{font-weight:600}dl.meta dd{margin:0;overflow-wrap:anywhere}
-.lead{font-size:1.06rem;padding:.35rem 0 .65rem;margin-bottom:.75rem;border-bottom:1px solid var(--line)}
-a{color:var(--accent);overflow-wrap:anywhere}
-a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
-a.fn{font-size:.72em;vertical-align:super;text-decoration:none;padding:0 .14em;font-family:ui-monospace,"Cascadia Code",monospace;font-variant-numeric:tabular-nums}
-.solo{display:inline-block;font-size:.72rem;border:1px dashed var(--sub);color:var(--sub);border-radius:3px;padding:0 .42rem;margin-left:.4rem;vertical-align:middle;white-space:nowrap}
-.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:.6rem 0}
-table{border-collapse:collapse;font-size:.85rem;min-width:100%;font-variant-numeric:tabular-nums}
-th,td{border-bottom:1px solid var(--line);padding:.38rem .52rem;text-align:left;vertical-align:top;overflow-wrap:anywhere}
-th{font-weight:600;color:var(--sub);white-space:nowrap}
-@media (max-width:600px){table{min-width:34rem}td{min-width:4.5em}}
-details{margin:.3rem 0}
-summary{cursor:pointer}
-details>summary{list-style:none}details>summary::-webkit-details-marker{display:none}
-details>summary::before{content:"";display:inline-block;width:0;height:0;margin-right:.5em;vertical-align:.08em;border-style:solid;border-width:.32em 0 .32em .5em;border-color:transparent transparent transparent currentColor;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
-details[open]>summary::before{transform:rotate(90deg)}
-@media (prefers-reduced-motion:reduce){details>summary::before{transition:none}}
-ol.notes{list-style:none;padding:0}
-ol.notes>li{border-top:1px solid var(--line);padding:.4rem 0}
-details.app{border-top:1px solid var(--line);padding:.55rem 0}
-details.app>summary{font-family:var(--head);font-weight:700}
-figure.quote{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.9rem 1.05rem;margin:.8rem 0}
-blockquote{margin:0;padding-left:.9rem;border-left:3px solid var(--accent);white-space:pre-wrap}
-figcaption{margin-top:.55rem;font-size:.8rem;color:var(--sub);display:flex;flex-wrap:wrap;gap:.5rem}
-code{font-family:ui-monospace,"Cascadia Code",monospace;font-size:.78rem}
-pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.78rem;line-height:1.6;max-height:22rem;overflow:auto;margin:.4rem 0 0}
-pre span{display:block}pre span.hit{background:var(--hit)}
-pre b{display:inline-block;min-width:3em;color:var(--sub);font-weight:400;font-variant-numeric:tabular-nums}
-.quiet{color:var(--sub);font-size:.82rem}
-footer{color:var(--on-cork);font-size:.8rem}
-html::-webkit-scrollbar{width:10px;height:10px}
-html::-webkit-scrollbar-track,html::-webkit-scrollbar-corner{background:var(--cork)}
-html::-webkit-scrollbar-button,.sheet pre::-webkit-scrollbar-button,.sheet .tablewrap::-webkit-scrollbar-button{display:none;width:0;height:0}
-html::-webkit-scrollbar-thumb{background:color-mix(in oklch,var(--on-cork) 42%,transparent);border-radius:999px;border:2px solid transparent;background-clip:padding-box}
-html::-webkit-scrollbar-thumb:hover{background-color:color-mix(in oklch,var(--brass) 70%,var(--on-cork))}
-html::-webkit-scrollbar-thumb:active{background-color:var(--brass)}
-.sheet pre::-webkit-scrollbar,.sheet .tablewrap::-webkit-scrollbar{width:8px;height:8px}
-.sheet pre::-webkit-scrollbar-track,.sheet .tablewrap::-webkit-scrollbar-track,.sheet pre::-webkit-scrollbar-corner,.sheet .tablewrap::-webkit-scrollbar-corner{background:transparent}
-.sheet pre::-webkit-scrollbar-thumb,.sheet .tablewrap::-webkit-scrollbar-thumb{background:color-mix(in oklch,var(--sub) 32%,transparent);border-radius:999px;border:2px solid transparent;background-clip:padding-box}
-.sheet pre::-webkit-scrollbar-thumb:hover,.sheet .tablewrap::-webkit-scrollbar-thumb:hover{background-color:color-mix(in oklch,var(--sub) 58%,transparent)}
-@supports not selector(::-webkit-scrollbar){html{scrollbar-width:thin;scrollbar-color:color-mix(in oklch,var(--on-cork) 48%,transparent) var(--cork)}.sheet pre,.sheet .tablewrap{scrollbar-width:thin;scrollbar-color:color-mix(in oklch,var(--sub) 38%,transparent) transparent}}
-@media (max-width:600px){.sheet{padding:2.1rem 1.1rem 1.2rem}main{padding-top:1.6rem}}
-@media print{
-@page{margin:14mm 12mm}
-html,body{background:none!important}
-main{max-width:none;padding:0}
-.sheet{background:none!important;box-shadow:none!important;border-radius:0;padding:0!important;margin:0 0 9mm}
-.sheet::before,.sheet::after,.imz-hud,figure.quote>details{display:none!important}
-figure.quote,tr{break-inside:avoid}
-h1,h2,h3,h4{break-after:avoid}
-a{color:inherit;text-decoration:none}
-.hit{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+:root{--paper:#fbfaf4;--ink:#22231e;--accent:#ad361d;--line:#cbc9bb;
+ --sans:"Noto Sans CJK JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+ --serif:"Noto Serif CJK JP","Hiragino Mincho ProN","Yu Mincho",serif}
+body{background:var(--paper);color:var(--ink);max-width:1130px;margin:auto;padding:0 44px;
+ font:16px/1.85 var(--sans);overflow-wrap:anywhere}
+header{display:flex;align-items:center;justify-content:space-between;gap:1em;
+ margin-top:20px;padding-bottom:13px;border-bottom:2px solid;font-size:14px;letter-spacing:.07em}
+header b{font:bold 32px/1.85 Georgia,serif;letter-spacing:-1px}
+main{display:grid;grid-template-columns:minmax(0,2.14fr) minmax(290px,1fr);gap:8%}
+aside{grid-column:2;grid-row:1}
+.rail{position:sticky;top:20px;max-height:calc(100dvh - 40px);overflow:auto}
+.rail svg{display:block;width:100%;color:var(--accent);margin:22px 0}
+nav a{display:flex;align-items:baseline;padding:10px 0;border-top:1px solid var(--line);
+ text-decoration:none;color:inherit;font-size:15px}
+nav a:hover,nav a[aria-current]{font-weight:bold;text-decoration:underline}
+button{background:none;border:none;font:inherit;min-height:44px}
+#menu{display:none}
+article{grid-column:1;grid-row:1;font:18px/2.02 var(--serif);line-break:strict}
+h1,h2,h3,h4,p,figure,blockquote{margin:0}
+h1,h2,h3,h4{line-height:1.45;break-after:avoid}
+h1{font-size:clamp(34px,3.45vw,52px);letter-spacing:.015em;margin:54px 0 36px}
+h2{font-size:28px}
+h3,h4,.sheet h2:not(:first-child){margin-top:32px}
+section{padding:40px 0;border-top:1px solid;scroll-margin-top:28px}
+.num{font:14px monospace;margin-right:18px;color:var(--accent)}
+p,li{margin:1em 0}
+ul,ol{padding:0;list-style:none}
+#s0{padding:0 0 28px;border:0}
+#s0 h2{font:600 14px var(--sans);color:var(--accent)}
+.lead p{margin-top:16px;font-size:1.26em;line-height:1.9;font-weight:600}
+#s0 ul{font:16px/1.85 var(--sans)}
+#s0 li{position:relative;padding:9px 0 9px 22px;border-bottom:1px solid var(--line);margin:0}
+#s0 li:before{content:'—';color:var(--accent);position:absolute;left:0}
+a,button,summary{cursor:pointer;color:var(--accent);text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.fn{display:inline-block;text-align:center;min-width:32px;font:600 14px/30px monospace;
+ text-decoration:none;vertical-align:2px}
+.fn:hover,.fn:focus,.fn[aria-expanded=true]{background:var(--accent);color:white}
+p:has(.fn[aria-expanded=true]),li:has(.fn[aria-expanded=true]),tr:target{background:#f7ecdd}
+.related a{display:inline-block;padding:10px 0;margin-right:1em}
+.related,summary,figcaption,dt,footer,.quiet,.solo{font:500 14px/1.7 var(--sans)}
+details{margin:12px 0}
+summary{padding:10px 0}
+dt,.solo{color:var(--accent)}
+dd{margin:0 0 12px}
+.notes li,.app{border-top:1px solid var(--line)}
+.notes summary,.app>summary{font-size:16px}
+.notes details:target>summary{background:#f7ecdd}
+figure{margin:20px 0}
+blockquote{font:1.15em/1.75 var(--serif);white-space:pre-wrap}
+blockquote:lang(en){font:20px/1.55 Georgia,serif}
+figcaption{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.65 monospace}
+pre span{display:block}
+.hit{background:#ffe19d;color:#262217;print-color-adjust:exact}
+#proof{position:sticky;top:20px;background:var(--paper);font:16px/1.8 var(--sans);overflow:auto;overscroll-behavior:contain;
+ padding:0 6px 18px 20px;border-top:3px solid var(--accent);border-left:1px solid var(--line);
+ max-height:calc(100dvh - 48px)}
+.close{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;
+ background:inherit;border-bottom:1px solid var(--line);margin-bottom:14px;font-size:14px;color:var(--accent)}
+.close button:focus-visible{outline-offset:-3px}
+table{width:100%;border-collapse:collapse;font:16px/1.8 var(--sans);margin:18px 0}
+td,th{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:12px 10px 12px 0}
+th{font-size:14px;color:var(--accent)}
+tr,details,.fn{scroll-margin-top:64px}
+footer{padding:32px 0;border-top:1px solid var(--line)}
+@media(max-width:900px){
+ body{padding:0 6%}
+ main{display:block}
+ header{margin:8px 0 0;padding:0;font-size:12px}
+ aside{position:sticky;top:0;background:var(--paper);z-index:2;border-bottom:1px solid var(--line)}
+ .rail{position:relative;top:auto;max-height:none;overflow:visible}
+ .rail svg{position:absolute;right:0;top:1px;width:76px;height:44px;margin:0;pointer-events:none}
+ #menu{display:block;width:100%;text-align:left;font-size:14px;min-height:46px}
+ #menu:after{content:'';display:inline-block;width:7px;height:7px;border:solid;border-width:0 1.5px 1.5px 0;
+  transform:rotate(45deg);margin:0 12px 4px}
+ #menu[aria-expanded=true]:after{transform:rotate(225deg);margin-bottom:0}
+ #menu[aria-expanded=false]+nav{display:none}
+ nav{max-height:62dvh;overflow:auto}
+ #proof{position:fixed;top:auto;bottom:0;left:0;width:100%;max-height:53dvh;padding:0 6% max(16px,env(safe-area-inset-bottom));
+  box-shadow:0 -12px 40px #17130b21}
+ h1{font-size:clamp(24px,6.7vw,38px);margin:32px 0}
+ article{font-size:17px}
+ section{scroll-margin-top:54px}
+ h2{font-size:23px}
+ .lead p{font-size:1.13em}
 }
-@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+@media(max-width:650px){
+ table,tbody,tr,td{display:block}
+ thead{position:absolute;clip-path:inset(100%)}
+ tr{border-top:1px solid var(--line);padding:16px 0}
+ td{border:0;padding:4px 0}
+ td:before{content:attr(data-key);display:block;color:var(--accent);font-size:13px}
+}
+@media print{
+ body{background:white;padding:0}
+ main{display:block}
+ aside,.notes .quiet,figure.quote>details{display:none}
+ article{font-size:11pt}
+ a{color:inherit;text-decoration:none}
+}
 """
 
-# 注への移動で、閉じている注の <details> を開く。印刷の間は注の <details> だけを開き（付録と原文前後は長いため閉じたまま）、
-# 終わったら戻す。JS が無くても、注の見出し（本文）までは移動でき、原文の引用は <details> を押して開ける
-SCRIPT = ("(function(){function o(){var h='';try{h=decodeURIComponent(location.hash.slice(1))}catch(e){return}"
-          "var e=h&&document.getElementById(h);if(e&&e.tagName==='DETAILS')e.open=true}"
-          "addEventListener('hashchange',o);document.addEventListener('click',function(v){"
-          "var a=v.target.closest&&v.target.closest('a.fn');if(a)setTimeout(o,0)});o();"
-          "var s=[];addEventListener('beforeprint',function(){document.querySelectorAll('ol.notes>li>details:not([open])')"
-          ".forEach(function(d){d.open=true;s.push(d)})});addEventListener('afterprint',function(){"
-          "s.forEach(function(d){d.open=false});s=[]})})();")
+SCRIPT = """
+(()=>{
+ const menu=document.getElementById('menu'), rail=document.querySelector('.rail');
+ const proof=document.getElementById('proof'), content=document.getElementById('excerpt');
+ const narrow=matchMedia('(max-width:900px)');
+ const links=[...document.querySelectorAll('nav a')];
+ const sections=links.map(a=>document.getElementById(a.hash.slice(1)));
+ let origin, offset;
+ function closeNote(back=true){
+   if(!origin)return;
+   const ref=origin;
+   origin=null;
+   ref.setAttribute('aria-expanded','false');
+   proof.hidden=true;
+   content.replaceChildren();
+   rail.hidden=false;
+   if(back){
+     ref.focus({preventScroll:true});
+     scrollBy(0,ref.getBoundingClientRect().top-Math.min(offset,innerHeight-ref.offsetHeight));
+   }
+ }
+ function placeNote(){
+   if(!origin)return;
+   rail.hidden=!narrow.matches;
+   if(narrow.matches)scrollBy(0,origin.getBoundingClientRect().top-innerHeight*.24);
+ }
+ function showNote(ref){
+   if(origin===ref)return closeNote();
+   const note=document.getElementById(ref.hash.slice(1));
+   closeNote(false);
+   origin=ref;
+   offset=ref.getBoundingClientRect().top;
+   ref.setAttribute('aria-expanded','true');
+   document.getElementById('number').textContent='原文 '+ref.textContent;
+   content.append(note.querySelector('summary').textContent.replace(ref.textContent,'').trim());
+   for(const figure of note.querySelectorAll('figure'))content.append(figure.cloneNode(true));
+   proof.hidden=false;
+   proof.scrollTop=0;
+   placeNote();
+   document.getElementById('back').focus({preventScroll:true});
+ }
+ document.getElementById('back').onclick=()=>closeNote();
+ narrow.addEventListener('change',placeNote);
+ function collapse(){menu.setAttribute('aria-expanded','false')}
+ menu.onclick=()=>{
+   closeNote(false);
+   menu.setAttribute('aria-expanded',menu.getAttribute('aria-expanded')!=='true');
+ };
+ document.addEventListener('click',event=>{
+   const a=event.target.closest('a');
+   if(!a||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+   if(a.classList.contains('fn')){
+     event.preventDefault();
+     collapse();
+     showNote(a);
+   }else if(a.hash&&!a.target){
+     collapse();
+     closeNote(false);
+   }
+ });
+ document.addEventListener('keydown',event=>{
+   if(event.key!=='Escape')return;
+   if(origin)closeNote();
+   else if(menu.getAttribute('aria-expanded')==='true'){collapse();menu.focus()}
+ });
+ function follow(){
+   closeNote(false);
+   const target=document.getElementById(location.hash.slice(1));
+   if(target instanceof HTMLDetailsElement)target.open=true;
+ }
+ addEventListener('hashchange',follow);
+ follow();
+ let current;
+ function mark(){
+   let index=0;
+   for(let i=1;i<sections.length&&sections[i].getBoundingClientRect().top<=innerHeight*.35;i++)index=i;
+   if(scrollY>0&&scrollY+innerHeight>=document.documentElement.scrollHeight-1)index=sections.length-1;
+   if(current===links[index])return;
+   if(current)current.removeAttribute('aria-current');
+   current=links[index];
+   current.setAttribute('aria-current','location');
+ }
+ addEventListener('scroll',mark,{passive:true});
+ addEventListener('resize',mark);
+ mark();
+ let folded=[];
+ addEventListener('beforeprint',()=>{
+   folded=[...document.querySelectorAll('#s0>details:not([open]),ol.notes>li>details:not([open])')];
+   folded.forEach(d=>d.open=true);
+ });
+ addEventListener('afterprint',()=>{folded.forEach(d=>d.open=false);folded=[]});
+})();
+"""
 
 
 # skills/imozuru/scripts/skin.py の FRAME_JS と同じ働きの写し（imozuru を import しないため、ここに持つ）。
@@ -1549,6 +1644,7 @@ FRAME_JS = ("(function(){if(window.parent===window)return;var on=false,mode='',x
             "function post(o){o.imz='touch';parent.postMessage(o,'*')}"
             "function send(k,e){var p=e.changedTouches[0];post({type:k,x:p.clientX,y:p.clientY})}"
             "addEventListener('touchstart',function(e){var w=e.target.closest&&e.target.closest('.tablewrap,pre');"
+            "if(e.target.closest('#proof,nav')){on=false;return}"
             "on=e.touches.length===1&&!(w&&w.scrollWidth>w.clientWidth);mode='';top=scrollY<=0;"
             "if(on){x0=e.touches[0].clientX;y0=e.touches[0].clientY;send('down',e)}},{passive:true});"
             "addEventListener('touchmove',function(e){if(!on)return;var p=e.touches[0],dx=p.clientX-x0,dy=p.clientY-y0;"
@@ -1560,13 +1656,13 @@ FRAME_JS = ("(function(){if(window.parent===window)return;var on=false,mode='',x
 PAGE_SCRIPT = SCRIPT + FRAME_JS
 
 
-def _css() -> str:
-    vars_ = "".join(f"--{k}:{SWATCH[v]};" for k, v in ROLES.items())
-    css = CSS.replace("@@VARS@@", vars_)
-    for name, token in (("cork", "@@CORK@@"), ("paper", "@@PAPER@@")):
-        uri = _data_uri(name)
-        css = css.replace(token, f'url("{uri}")' if uri else "none")
-    return css
+def _thread() -> str:
+    paths = "".join(
+        f'<path d="M{8+i*1.4:g} {139+i*.86:g} C{109+i*2} {226-i*4} {100+i*1.7:g} {-79+i*5} '
+        f'{208+i*1.75:g} {57+i*1.2:g} S{303-i} {156-i*3} {332-i*.9:g} {59+i*2}"/>'
+        for i in range(53))
+    return ('<svg viewBox="0 0 340 205" fill="none" stroke="currentColor" stroke-width=".85" '
+            f'aria-hidden="true">{paths}</svg>')
 
 
 _RTL = frozenset({"ar", "he", "fa", "ur"})
@@ -1601,14 +1697,19 @@ def _paragraph(text: str, notes: dict, seen: set) -> str:
             return m.group(0)
         ident = "" if n in seen else f' id="ref-{n}"'
         seen.add(n)
-        return f'<a class="fn" href="#fn-{n}"{ident}>[{n}]</a>'
+        return f'<a class="fn" href="#fn-{n}"{ident} aria-label="注{n}" aria-controls="proof">[{n}]</a>'
     return "<p>" + FOOTNOTE_CALL.sub(link, _esc(text.strip())).replace("\n", "<br>") + "</p>"
 
 
-def _table(head: list[str], rows: list[list[str]]) -> str:
+def _table(head: list[str], rows: list[list[str]], ids: list[str] | None = None) -> str:
     """セルは組み終わった HTML（呼び出し側でエスケープする）"""
-    return ('<div class="tablewrap"><table><thead><tr>' + "".join(f"<th>{h}</th>" for h in head) + "</tr></thead><tbody>"
-            + "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows) + "</tbody></table></div>")
+    body = []
+    for i, row in enumerate(rows):
+        ident = f' id="{_esc(ids[i])}"' if ids else ""
+        cells = "".join(f'<td data-key="{h}">{c}</td>' for h, c in zip(head, row, strict=True))
+        body.append(f"<tr{ident}>{cells}</tr>")
+    return ('<div class="tablewrap"><table><thead><tr>' + "".join(f'<th scope="col">{h}</th>' for h in head)
+            + "</tr></thead><tbody>" + "".join(body) + "</tbody></table></div>")
 
 
 def _quote_html(a: Analysis, fid: str) -> str:
@@ -1641,29 +1742,55 @@ def render_html(a: Analysis) -> str:
         extra_dl += f'<dt>対象トピック</dt><dd>{_esc(", ".join(a.topics))}</dd>'
     if a.category:
         extra_dl += f'<dt>カテゴリ</dt><dd>{_esc(a.category)}</dd>'
-    body = [f'<section class="sheet"><h1>{_esc(d["title"])}</h1><dl class="meta">'
+    headings = ["結論", *(s["heading"] for s in rep["sections"]), "前提と反証条件", "注と原文", "付録"]
+    labels = [f'<span class="num">{i:02}</span>{_esc(h)}' for i, h in enumerate(headings)]
+    nav = "".join(f'<a href="#s{i}">{label}</a>' for i, label in enumerate(labels))
+
+    def section(i: int) -> str:
+        return f'<section class="sheet" id="s{i}"><h2>{labels[i]}</h2>'
+
+    meta = (f'<details><summary>調査情報と中心の機構</summary><dl class="meta">'
             f'<dt>調査日</dt><dd>{_esc(d["date"])}</dd><dt>対象期間</dt><dd>{_esc(d["period"])}</dd>'
-            f'<dt>プロファイル</dt><dd>{_esc(d["profile"])}</dd>{extra_dl}<dt>中心の機構</dt><dd>{_esc(d["thesis"]["core_mechanism"])}</dd></dl>'
-            f'<h2>要約</h2><div class="lead">{_paragraph(rep["summary"]["answer"], notes, seen)}</div><ul>'
+            f'<dt>プロファイル</dt><dd>{_esc(d["profile"])}</dd>{extra_dl}'
+            f'<dt>中心の機構</dt><dd>{_esc(d["thesis"]["core_mechanism"])}</dd></dl></details>')
+    body = [f'<header><b>imogui</b><span>{_esc(d["date"].replace("-", "."))}</span></header>'
+            f'<main><aside><div class="rail">{_thread()}'
+            '<button id="menu" aria-controls="contents" aria-expanded="false">目次</button>'
+            f'<nav id="contents" aria-label="目次">{nav}</nav></div>'
+            '<div id="proof" role="region" aria-labelledby="number" hidden>'
+            '<div class="close"><b id="number"></b><button id="back">本文へ戻る ×</button></div>'
+            '<div id="excerpt"></div></div></aside>'
+            f'<article><h1>{_esc(d["title"])}</h1>{section(0)}'
+            f'<div class="lead">{_paragraph(rep["summary"]["answer"], notes, seen)}</div><ul>'
             + "".join(f"<li>{_paragraph(p, notes, seen)[3:-4]}</li>" for p in rep["summary"]["key_points"]) + "</ul>"]
     if rep["summary"].get("next"):
         body.append("<h3>次に見るもの</h3><ul>" + "".join(f"<li>{_paragraph(p, notes, seen)[3:-4]}</li>" for p in rep["summary"]["next"]) + "</ul>")
-    body.append("</section>")
-    for s in rep["sections"]:
-        body.append(f'<section class="sheet"><h2>{_esc(s["heading"])}</h2>'
-                    + "".join(_paragraph(p, notes, seen) for p in s["paragraphs"]) + "</section>")
-    assumptions = [r for r in d["assumptions"] if isinstance(r, dict) and r.get("id") in a.assumptions]
-    body.append('<section class="sheet"><h2>前提と覆しうるもの</h2>' + _table(
+    body.append(meta + "</section>")
+    destinations = {}
+    for i, s in enumerate(rep["sections"], 1):
+        destinations.setdefault(s["heading"], []).append(i)
+        refs = "".join(f'<a href="#{_esc(aid)}">前提 {_esc(aid)} と反証条件 →</a>'
+                       for aid in a.steps[s["step_id"]]["assumption_ids"])
+        body.append(section(i) + "".join(_paragraph(p, notes, seen) for p in s["paragraphs"])
+                    + (f'<div class="related">{refs}</div>' if refs else "") + "</section>")
+    assumptions = d["assumptions"]
+    coverage = []
+    for c in rep["topic_coverage"]:
+        heading = c["section_heading"]
+        matches = destinations.get(heading, [])
+        link = " / ".join(f'<a href="#s{i}">{labels[i]}</a>' for i in matches) or _esc(heading)
+        coverage.append([_esc(c["request"]), link])
+    body.append(section(len(labels) - 3) + _table(
         ["前提", "通説か", "状態", "崩れたときの結論変化"],
-        [[_esc(r["statement"]), "通説" if r["is_conventional"] else "独自", _esc(r.get("status") or "未確認"), _esc(r["if_broken"])]
-         for r in assumptions]) + "<h2>依頼の項目への対応</h2>"
-        + _table(["依頼の項目", "対応する節"], [[_esc(c["request"]), _esc(c["section_heading"])] for c in rep["topic_coverage"]]) + "</section>")
+        [[f'{_esc(r["id"])}　{_esc(r["statement"])}', "通説" if r["is_conventional"] else "独自",
+          _esc(r.get("status") or "未確認"), _esc(r["if_broken"])] for r in assumptions], [r["id"] for r in assumptions])
+        + "<h2>依頼の項目への対応</h2>" + _table(["依頼の項目", "対応する節"], coverage) + "</section>")
     items = []
     for n in sorted(notes):
         figures = "".join(_quote_html(a, f) for f in a.note_fids.get(n, []))
         items.append(f'<li><details id="fn-{n}"><summary><b>[{n}]</b> {_esc(notes[n]["text"])}</summary>{figures}'
                      f'<p class="quiet"><a href="#ref-{n}">本文へ戻る</a></p></details></li>')
-    body.append('<section class="sheet"><h2>注</h2><ol class="notes">' + "".join(items) + "</ol></section>")
+    body.append(section(len(labels) - 2) + '<ol class="notes">' + "".join(items) + "</ol></section>")
     # 付録（既定で折りたたむ）
     nq = []
     for q in d["naive_questions"]:
@@ -1693,7 +1820,7 @@ def render_html(a: Analysis) -> str:
         "<li>" + (_esc(f) if isinstance(f, str) else _esc(f.get("id") or "指摘") + "：" + _esc(f["finding"])
                   + (f" → {_esc(f['resolution'])}" if is_text(f.get("resolution")) else "")) + "</li>" for f in audit["findings"])
     body.append(
-        '<section class="sheet"><h2>付録</h2>'
+        section(len(labels) - 1) +
         '<details class="app"><summary>A. 論理の地図</summary>'
         + (f"<h4>素朴な問い</h4><ul>{''.join(nq)}</ul>" if nq else "")
         + _table(["問い", "結論", "根拠の事実", "前提", "退けた対立説明"], steps) + f"<h4>インサイト</h4><ul>{insights}</ul></details>"
@@ -1706,7 +1833,7 @@ def render_html(a: Analysis) -> str:
         footer_loc = f"原文は対象トピック（{_esc(', '.join(a.topics))}）の各 sources/ にある。"
     else:
         footer_loc = f"原文はこのページと同じ場所の {_esc(visible(a.sources_label))}/ にある。"
-    body.append(f"<footer>imogui が、原文の照合を通った統合から組んだページ。{footer_loc}</footer>")
+    body.append(f"<footer>imogui が、原文の照合を通った統合から組んだページ。{footer_loc}</footer></article></main>")
     digest = "'sha256-" + base64.b64encode(hashlib.sha256(PAGE_SCRIPT.encode()).digest()).decode() + "'"
     icon = _data_uri("favicon")
     snap_meta = (f'<meta name="imogui-sources-snapshot" content="{_esc(a.sources_snapshot)}">'
@@ -1718,8 +1845,8 @@ def render_html(a: Analysis) -> str:
             f'<meta name="format-detection" content="telephone=no">{snap_meta}{topics_meta}{cat_meta}'
             f"<title>{_esc(d['title'])}</title>"
             + (f'<link rel="icon" type="image/png" href="{icon}">' if icon else "")
-            + f"{FONT_LINK}<style>{_css()}</style>")
-    return f'<!doctype html>\n<html lang="ja"><head>{head}</head>\n<body><main>\n' + "\n".join(body) + f"\n</main><script>{PAGE_SCRIPT}</script></body></html>\n"
+            + f"<style>{CSS}</style><noscript><style>aside{{display:none}}main{{display:block}}</style></noscript>")
+    return f'<!doctype html>\n<html lang="ja"><head>{head}</head>\n<body>\n' + "\n".join(body) + f"\n<script>{PAGE_SCRIPT}</script></body></html>\n"
 
 
 # --- CLI -----------------------------------------------------------------------

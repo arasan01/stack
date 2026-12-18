@@ -2,6 +2,11 @@
 
 This file is the release changelog, with one `## <version> - <title>` entry per release, newest first.
 
+## 1.13.0 - read imogui sources alongside the argument
+
+- Open a citation in `insight.html` to read the original lines beside the article or at the bottom of a phone screen. Press Esc or use the return button to go back to the exact passage, even when the same source appears several times.
+- Follow a section's assumptions to see what would change the conclusion. Use the contents to jump between the argument, sources and audit appendix.
+
 ## 1.12.0 - compare 3D studies, interface layouts and timed storyboards
 
 - Use `skill:three-dimensional-design` to critique a render or create an editable scene with Baku. Reopen the bundled studies to try changes to form, materials and lighting.

@@ -16,7 +16,7 @@ Start with [arasan01-help](../skills/arasan01-help/SKILL.md) for setup on [OMP](
 | `skill:reframe` | find the expert terms for what you are building, check the sources, and rewrite your description |
 | [`skill:twitter`](../skills/twitter/SKILL.md) | read public Twitter/X posts, threads, replies, profiles or recent posts via FxEmbed |
 | [`skill:imozuru`](../skills/imozuru/SKILL.md) | follow authors and citations, save original sources and check quotes, or watch feeds |
-| [`skill:imogui`](../skills/imogui/SKILL.md) | test conclusions against collected sources, reject quotes that omit part of a number, or connect topics in a knowledge map |
+| [`skill:imogui`](../skills/imogui/SKILL.md) | test conclusions against collected sources, reject clipped numbers, or connect topics in a knowledge map. In `insight.html`, follow a citation to the original lines and return to the exact passage. |
 | `skill:ketchup` | return to the task in this chat: recover the goal, decisions, last confirmed state and next safe action or no action |
 | `skill:ketchup-video` | get the same actionable text first, then a subtitled demonstration when seeing the change helps (Japanese narration by default) |
 | [`skill:launch-video`](../skills/launch-video/SKILL.md) | review a product film before production, [recut a storyboard with synced audio](../skills/launch-video/references/board.md#build-a-playable-animatic), prepare a shoot or finish the edit |
