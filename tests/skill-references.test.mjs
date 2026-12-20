@@ -10,8 +10,9 @@ const names = new Set(agentSkills(skillsDir).map((s) => s.name));
 
 const EXTERNAL_SKILLS = new Set(["baku"]);
 
-// Runtime built-ins and explanatory mentions of Cursor commands.
+// Runtime and extension commands, including explanatory mentions of Cursor commands.
 const BUILT_IN_SLASH = new Set([
+  "drive",
   "loop",
   "run",
   "verify",

@@ -22,3 +22,23 @@
 For sustained improvement against a metric rather than a one-off fix, use the Hillclimb playbook (`playbooks/hillclimb.md`).
 
 **Reply:** baseline number, post-fix number, delta, artifact path.
+
+```drive
+{
+  "when": "Improve measured performance or resource use, including an optimization conditional on the baseline. Measurement alone is investigation, even when it needs a temporary script.",
+  "acceptance": {
+    "collect": "Locate the baseline metric and workload. For an authorized optimization, capture the same metric under comparable conditions and the result showing the required work still occurs. Reuse applicable measurements.",
+    "criterion": "Comparable measurements show the requested improvement without losing required work or changing required results. If the baseline rules out optimization under the brief, assess only the requested baseline finding."
+  },
+  "steps": [
+    {"role":"investigate", "skill":"how", "inputs":[], "pass":"Identify the workload, affected path and performance symptom.", "on":{}},
+    {"role":"plan", "skill":"benchmark-checklist", "inputs":["observations","findings"], "pass":"Identify comparable inputs, the metric and the check that the intended work still happens.", "on":{}},
+    {"role":"baseline", "skill":"benchmark-checklist", "inputs":["findings"], "pass":"Establish the pre-change metric and workload from existing data or an authorized measurement.", "on":{}},
+    {"role":"diagnose", "skill":"principle-explain-the-number", "inputs":["observations","baseline","findings"], "pass":"Identify the limiting work from the baseline and rule out measurement artifacts.", "on":{"evidence":"baseline"}},
+    {"role":"implement", "skill":"principle-laziness-protocol", "inputs":["observations","baseline","proposal","findings"], "pass":"Reduce the limiting work while preserving the required result.", "on":{}},
+    {"role":"verify", "skill":"benchmark-checklist", "inputs":["files","baseline","findings"], "pass":"Collect measurements and workload results. Do not change the measured implementation or judge the optimization.", "on":{"evidence":"verify"}},
+    {"role":"review", "skill":"principle-explain-the-number", "inputs":["files"], "pass":"Check the optimization for lost work, changed results or a defect in the affected path.", "on":{"defect":"implement","evidence":"verify"}},
+    {"role":"answer", "skill":"technical-writing", "inputs":["observations","proof","notes","findings"], "pass":"Report comparable measurements, their difference and any limits on interpretation.", "on":{"reply":"answer","evidence":"verify"}}
+  ]
+}
+```

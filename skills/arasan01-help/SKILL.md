@@ -48,6 +48,8 @@ Start with the user's situation in [choose.md](choose.md) or look up a known nam
 
 [Playbooks](../arasan01-mode/SKILL.md#playbooks) run inside `skill:arasan01-mode`. Describe the task rather than inventing a slash command for a playbook.
 
+In OMP, [Drive](references/recipes.md#omp-で作業の進め方を選ぶ) can run [one bundled playbook](../arasan01-mode/playbooks.md#omp-drive) for a request. Explain the difference with the same example: "Explain why empty orders fail" stops at investigation, "Propose a fix" stops at design, and "Fix it" requests a bug fix. The user chooses the mode, not the list of workers. Do not start Drive when answering a help question.
+
 - **Draft text or open a draft PR?** `skill:make-pr-easy-to-review` can return the body without publishing. Asking to open a draft PR authorizes [Opening a PR](../arasan01-mode/playbooks/opening-a-pr.md) in draft status.
 - **PR status or repair?** In [Babysit](../arasan01-mode/playbooks/babysit.md), "check PR 123" reads once and stops without writes. "Get PR 123 green" requests repairs up to merge-ready. Neither authorizes a merge. Outside the mode, use the standalone [`skill:babysit`](../babysit/SKILL.md). Route explicit landing requests to [Shipping](../arasan01-mode/playbooks/shipping.md).
 - **Plan or preview?** [Multi-phase plan](../arasan01-mode/playbooks/multi-phase-plan.md) stops at the plan. [Prototype](../arasan01-mode/playbooks/prototype.md) produces something the user can try without changing production code.

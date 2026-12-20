@@ -6,6 +6,8 @@
 
 ## 頼む前
 
+- OMP で変更後のレビューだけを自動化するなら `free`。依頼に合う手順の選択から検証、差し戻しまで Rails に任せるなら `guided`、担当ごとに使うスキルも指定するなら `restricted`。後者の 2 モードでは収集担当の `modelRoles.smol` を明示します。検証コマンドは `@smol` が選び、`ovnfs` の一時チェックアウトで実行します。→ [作業の進め方を選ぶ `/drive`](references/recipes.md#omp-で作業の進め方を選ぶ)
+
 - 相談しただけで修正が始まると困る → [依頼文を一緒に作る `skill:arasan01-help`](references/recipes.md#最初の相談と作業依頼)。直して実際に確かめてほしいなら [作業を頼む `skill:arasan01-mode`](references/recipes.md#最初の相談と作業依頼)。
 - こちらの意図が伝わったか不安 → [相手の理解を聞く `skill:in-your-own-words`](references/recipes.md#依頼のすれ違いを防ぐ)。
 - 「ちゃんと調べて」では何を確認するか曖昧 → [根拠と完了条件を補う `skill:sharpen`](references/recipes.md#依頼のすれ違いを防ぐ)。そもそも何と呼ぶのか分からない → [用語の違いを知る `skill:reframe`](references/recipes.md#依頼のすれ違いを防ぐ)。OMP の入力欄で両方使うなら [送信前の `/refine <依頼文>`](references/recipes.md#omp-で送信前に依頼文を推敲する)。

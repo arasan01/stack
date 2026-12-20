@@ -16,3 +16,22 @@ If the cleanup reveals a missing feature or a real bug, split it out and ship th
 8. For requested commits, separate removal, restructuring, and cleanup where each can pass independently. Use `skill:principle-sequence-verifiable-units`. If a PR is authorized, follow [Opening a PR](opening-a-pr.md).
 
 **Reply:** the structure that changed, the pin you held it against, the equivalence proof, the reader-load delta, what shipped and what got reverted. No new behavior.
+
+```drive
+{
+  "when": "Restructure or simplify an implementation while preserving its observable behavior and compatibility.",
+  "acceptance": {
+    "collect": "Locate the changed structure and affected callers. Capture observable results for the same inputs as the baseline, using existing characterizations where they establish compatibility.",
+    "criterion": "The requested structure is present and affected callers retain the agreed behavior and compatibility."
+  },
+  "steps": [
+    {"role":"investigate", "skill":"how", "inputs":[], "pass":"Identify the affected callers, entry points and existing behavior contract.", "on":{}},
+    {"role":"plan", "skill":"principle-redesign-from-first-principles", "inputs":["observations","findings"], "pass":"Specify the intended structure and the comparisons needed to detect behavior changes.", "on":{}},
+    {"role":"baseline", "skill":"principle-test-behavior-not-implementation", "inputs":["findings"], "pass":"Establish the original behavior using existing characterizations or authorized observations.", "on":{}},
+    {"role":"implement", "skill":"principle-subtract-before-you-add", "inputs":["observations","baseline","proposal","findings"], "pass":"Reshape the affected code and its callers without altering the pinned behavior.", "on":{}},
+    {"role":"verify", "skill":"principle-prove-it-works", "inputs":["files","baseline","findings"], "pass":"Collect structural and behavioral observations without changing the implementation or judging equivalence.", "on":{"evidence":"verify"}},
+    {"role":"review", "skill":"principle-minimize-reader-load", "inputs":["files"], "pass":"Check compatibility of affected consumers and the requested structural change.", "on":{"defect":"implement","evidence":"verify"}},
+    {"role":"answer", "skill":"technical-writing", "inputs":["observations","proof","notes","findings"], "pass":"Describe what changed structurally and the evidence for preserved behavior.", "on":{"reply":"answer","evidence":"verify"}}
+  ]
+}
+```

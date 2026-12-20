@@ -56,6 +56,8 @@ omp plugin upgrade --scope user --dry-run stack@arasan01
 
 プロバイダーの認証は別途行い、`omp models --json` で利用できるモデルを確認します。PR の監視や公開には GitHub CLI の認証（`gh auth login`）、同梱の `watch-pr` スクリプトには Bun が必要です。これらのツールは使う作業に合わせて用意します。
 
+[Drive](recipes.md#omp-で作業の進め方を選ぶ) の `guided` と `restricted` では、OMP の `modelRoles.smol` に利用を許可したモデルを明示してください。検証コマンドの実行には `ovnfs` を使います。`unbound` と `free` では、Drive のためにこの設定やツールを用意する必要はありません。
+
 ## GitHub からの定期更新
 
 OMP で [README の依頼](#readme-の依頼を受けたら)を定期実行すると、毎回その時点の導入状況から更新対象を決めます。前回の一覧を使い回すと、その後に追加したプラグインを更新できず、削除した任意のツールを再導入してしまいます。実行中は回答を待たず、本人の操作が必要な項目をまとめて報告します。
