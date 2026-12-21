@@ -1,8 +1,9 @@
 modelRoles:
-  default: openai-codex/gpt-6.3-astra:medium
-  smol: openai-codex/gpt-6.3-astra:low
-  slow: openai-codex/gpt-6.3-astra:high
-  ultra: openai-codex/gpt-6.3-astra:xhigh
+  dictation: speech-cpp/Haas-ja-v1.5
+  default: stencil/deepseek/deepseek-v4.1-flash:high
+  smol: stencil/deepseek/deepseek-v4.1-flash:low
+  slow: stencil/deepseek/deepseek-v4.1-flash:high
+  ultra: stencil/deepseek/deepseek-v4.1-flash:max
   task: "@default"
   plan: "@slow"
   advisor: "@smol"
@@ -10,7 +11,56 @@ modelRoles:
   vision: "@smol"
   commit: "@smol"
   memory: "@smol"
-  judge: openai-codex/gpt-6-luna:low
+  judge: stencil/jev-latest
+modelPresets:
+  stencil-base:
+    modelRoles:
+      dictation: speech-cpp/Haas-ja-v1.5
+      default: stencil/deepseek/deepseek-v4.1-flash:high
+      smol: stencil/deepseek/deepseek-v4.1-flash:low
+      slow: stencil/deepseek/deepseek-v4.1-flash:high
+      ultra: stencil/deepseek/deepseek-v4.1-flash:max
+      task: "@default"
+      plan: "@slow"
+      vision: "@smol"
+      commit: "@smol"
+      memory: "@smol"
+      tiny: "@smol"
+      advisor: "@smol"
+      judge: stencil/jev-latest
+    defaultThinkingLevel: auto
+  stencil-max:
+    modelRoles:
+      dictation: speech-cpp/Haas-ja-v1.5
+      default: stencil/deepseek/deepseek-v4.1-flash:high
+      smol: stencil/deepseek/deepseek-v4.1-flash:low
+      slow: stencil/google/gemini-4-neon:medium
+      ultra: stencil/openai/gpt-6.3-astra:medium
+      task: "@default"
+      plan: "@slow"
+      vision: "@smol"
+      commit: "@smol"
+      memory: "@smol"
+      tiny: "@smol"
+      advisor: "@smol"
+      judge: stencil/jev-latest
+    defaultThinkingLevel: auto
+  openai:
+    modelRoles:
+      dictation: speech-cpp/Haas-ja-v1.5
+      default: openai-codex/gpt-6.3-astra:medium
+      smol: openai-codex/gpt-6.3-astra:low
+      slow: openai-codex/gpt-6.3-astra:high
+      ultra: openai-codex/gpt-6.3-astra:xhigh
+      task: "@default"
+      plan: "@slow"
+      vision: "@smol"
+      commit: "@smol"
+      memory: "@smol"
+      tiny: "@smol"
+      advisor: "@smol"
+      judge: stencil/jev-latest
+    defaultThinkingLevel: auto
 modelRoleStorage: global
 task:
   eager: default
@@ -19,12 +69,15 @@ task:
   maxConcurrency: 32
   maxRecursionDepth: 3
   showResolvedModelBadge: true
-  structured: true
+  structured: false
   enableLsp: true
+  autoParallel: suggest
 enabledModels:
   - openai-codex/*
-  - github-copilot/mai-*
-  - github-copilot/gemini-4-*
+  - stencil/openai/*
+  - stencil/google/*
+  - stencil/deepseek/*
+  - stencil/meta/*
 disabledProviders:
   - amazon-bedrock
   - ollama-cloud
@@ -41,29 +94,45 @@ autolearn:
   enabled: false
   autoContinue: true
 display:
-  showTokenUsage: true
   shimmer: classic
-  showTurnTime: true
   cacheMissMarker: false
   smoothStreaming: true
   toolActivity: detailed
   subagentLivePreview: true
+  usage:
+    items:
+      - turn.time
+      - turn.tokens
+      - turn.cost
+      - request.stamp
+      - request.input
+      - request.output
+      - request.cache
+      - request.ttft
+      - request.rate
+      - request.delta
+  collapseCompacted: false
 power:
   sleepPrevention: idle
 features:
   unexpectedStopDetection: mechanical
 compaction:
+  experimentalContextManagement: false
   methodOrder:
     - remote
-    - snapcompact
     - shake
+    - snapcompact
     - soft
   idleEnabled: false
+  idleMethodOrder:
+    - remote
+    - shake
+    - snapcompact
 github:
   enabled: true
 security:
   enabled: true
-hideThinkingBlock: false
+hideThinkingBlock: true
 personality: pragmatic
 advisor:
   enabled: false
@@ -117,7 +186,7 @@ input:
 treeFilterMode: default
 stt:
   enabled: true
-  language: ""
+  language: ja
   submitTrigger: never
 spelling:
   typoDetection: false
@@ -141,13 +210,13 @@ retry:
       - web/ecosia
       - web/brave
 find:
-  enabled: "off"
+  enabled: "auto"
 mcp:
   notifications: true
 magicKeywords:
   jevify: true
 ttsr:
-  judge: on
+  judge: auto
   enabled: true
 bashInterceptor:
   enabled: false
@@ -161,34 +230,5 @@ update:
   auto: true
 marketplace:
   autoUpdate: auto
-modelPresets:
-  normal:
-    modelRoles:
-      default: openai-codex/gpt-6.2-sol:high
-      smol: openai-codex/gpt-6.1-terra:medium
-      slow: openai-codex/gpt-6.3-astra:medium
-      ultra: openai-codex/gpt-6.3-astra:xhigh
-      task: openai-codex/gpt-6.2-sol:medium
-      plan: "@slow"
-      vision: "@smol"
-      commit: "@smol"
-      memory: "@smol"
-      tiny: "@smol"
-      advisor: "@smol"
-      judge: openai-codex/gpt-6-luna:low
-    defaultThinkingLevel: auto
-  ultra:
-    modelRoles:
-      default: openai-codex/gpt-6.3-astra:medium
-      smol: openai-codex/gpt-6.3-astra:low
-      slow: openai-codex/gpt-6.3-astra:high
-      ultra: openai-codex/gpt-6.3-astra:xhigh
-      task: "@default"
-      plan: "@slow"
-      vision: "@smol"
-      commit: "@smol"
-      memory: "@smol"
-      tiny: "@smol"
-      advisor: "@smol"
-      judge: openai-codex/gpt-6-luna:low
-    defaultThinkingLevel: auto
+astGrep:
+  enabled: true
