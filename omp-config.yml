@@ -83,6 +83,7 @@ disabledProviders:
   - ollama-cloud
   - bedrock-mantle
   - apple
+  - huggingface
 symbolPreset: nerd
 theme:
   dark: light
@@ -133,7 +134,7 @@ github:
 security:
   enabled: true
 hideThinkingBlock: true
-personality: pragmatic
+personality: default
 advisor:
   enabled: false
   reviewInterval: 1
