@@ -117,15 +117,20 @@ power:
   sleepPrevention: idle
 features:
   unexpectedStopDetection: mechanical
+spotlight:
+  experiment:
+    enabled: true
 compaction:
   experimentalContextManagement: false
   methodOrder:
+    - spotlight
     - remote
     - shake
     - snapcompact
     - soft
-  idleEnabled: false
+  idleEnabled: true
   idleMethodOrder:
+    - spotlight
     - remote
     - shake
     - snapcompact
