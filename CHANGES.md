@@ -2,6 +2,10 @@
 
 This file is the release changelog, with one `## <version> - <title>` entry per release, newest first.
 
+## 1.13.1 - return only the rewritten prompt from /refine
+
+- `/refine` now puts only the rewritten prompt above your draft, even when the model would otherwise include `sharpen` or `reframe` explanations.
+
 ## 1.13.0 - read imogui sources alongside the argument
 
 - Open a citation in `insight.html` to read the original lines beside the article or at the bottom of a phone screen. Press Esc or use the return button to go back to the exact passage, even when the same source appears several times.
