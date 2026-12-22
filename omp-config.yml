@@ -164,6 +164,15 @@ tui:
   tight: false
   textSizing: false
   codeFrame: false
+skills:
+  manualSkills:
+    - "*aws*"
+    - "*bedrock*"
+    - "*-for-startups"
+    - agent-advisor
+    - cost-regression-check
+    - self-hosted-llm-batch-inference
+    - tf-best-practices
 commands:
   enableOpencodeProject: false
   enableClaudeProject: false
