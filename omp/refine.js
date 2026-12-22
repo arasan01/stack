@@ -80,7 +80,9 @@ async function rewrite(sdk, ctx, draft, signal) {
     await child.setActiveToolPresentation(tools, mounted, signal);
     child.setTodoPhases([]);
     signal.throwIfAborted();
-    await child.prompt(`skill:sharpen skill:reframe ${draft}`, { attribution: "user", throwOnDrop: true });
+    const outputContract =
+      "Work through both skills internally, then reply with only the final rewritten prompt for the editor. Do not include headings, explanations, teaching notes, labels, code fences, a preamble, or a closing note.";
+    await child.prompt(`skill:sharpen skill:reframe ${draft}\n\n${outputContract}`, { attribution: "user", throwOnDrop: true });
     await untilAborted(signal, child.waitForRunEnd());
     signal.throwIfAborted();
     const last = child.getLastAssistantMessage();
