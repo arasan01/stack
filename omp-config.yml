@@ -78,6 +78,9 @@ enabledModels:
   - stencil/google/*
   - stencil/deepseek/*
   - stencil/meta/*
+  - stencil/xai/*
+  - stencil/zai/*
+  - stencil/fal/**
 disabledProviders:
   - amazon-bedrock
   - ollama-cloud
