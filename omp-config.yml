@@ -207,6 +207,7 @@ spelling:
   typoDetection: false
   autocomplete: "off"
 browser:
+  relay: true
   headless: true
 generate_image:
   enabled: true
